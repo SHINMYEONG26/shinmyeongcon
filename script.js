@@ -15,15 +15,16 @@ document.addEventListener('click',event=>{
   }
 });
 
-// Three image banners, matching the reference's navigation pattern.
+// Homepage banners with a distinct credit for each image.
 (() => {
  const hero=document.querySelector('.reference-hero');if(!hero)return;
  const slides=[...(hero.closest('.hero-intro')||hero).querySelectorAll('.hero-slide')],dots=[...hero.querySelectorAll('[data-slide]')],pause=hero.querySelector('.slide-pause');
  const motion=window.matchMedia('(prefers-reduced-motion: reduce)');let index=0,paused=motion.matches,timer=null,hovering=false;
- function show(next){index=(next+slides.length)%slides.length;slides.forEach((slide,i)=>slide.classList.toggle('is-current',i===index));dots.forEach((dot,i)=>dot.setAttribute('aria-pressed',String(i===index)));}
+ const credit=hero.querySelector('.hero-photo-credit');
+ function show(next){index=(next+slides.length)%slides.length;slides.forEach((slide,i)=>slide.classList.toggle('is-current',i===index));dots.forEach((dot,i)=>dot.setAttribute('aria-pressed',String(i===index)));if(credit)credit.textContent=slides[index].dataset.photoCredit||'주식회사 신명건설 시공사진';}
  function schedule(){clearInterval(timer);if(!paused&&!hovering&&!document.hidden&&!hero.contains(document.activeElement))timer=setInterval(()=>show(index+1),6000);}
  function syncPause(){pause.textContent=paused?'▶':'Ⅱ';pause.setAttribute('aria-label',paused?'배너 자동 재생 시작':'배너 자동 재생 멈추기');schedule();}
  hero.querySelector('.slide-prev').addEventListener('click',()=>{show(index-1);schedule();});hero.querySelector('.slide-next').addEventListener('click',()=>{show(index+1);schedule();});
  dots.forEach((dot,i)=>dot.addEventListener('click',()=>{show(i);schedule();}));pause.addEventListener('click',()=>{paused=!paused;syncPause();});
- hero.addEventListener('mouseenter',()=>{hovering=true;schedule();});hero.addEventListener('mouseleave',()=>{hovering=false;schedule();});hero.addEventListener('focusin',schedule);hero.addEventListener('focusout',()=>setTimeout(schedule,0));document.addEventListener('visibilitychange',schedule);motion.addEventListener('change',()=>{paused=motion.matches;syncPause();});syncPause();
+ hero.addEventListener('mouseenter',()=>{hovering=true;schedule();});hero.addEventListener('mouseleave',()=>{hovering=false;schedule();});hero.addEventListener('focusin',schedule);hero.addEventListener('focusout',()=>setTimeout(schedule,0));document.addEventListener('visibilitychange',schedule);motion.addEventListener('change',()=>{paused=motion.matches;syncPause();});show(0);syncPause();
 })();
