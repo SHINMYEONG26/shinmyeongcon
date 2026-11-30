@@ -48,3 +48,26 @@
 .project-album-open:hover img{transform:scale(1.025)}
 .project-album-open:focus-visible,.project-album-back:focus-visible{outline:3px solid #bd9c59;outline-offset:3px}
 @media(max-width:600px){.project-album-caption{padding:8px;font-size:11px}.project-album-caption small{font-size:10px;margin-top:5px}.project-saved-panel{scroll-margin-top:90px}}
+/* Company production concept: a wide visual with a clear AI image credit. */
+.corporate-site .corporate-company-detail .company-intro-copy.company-factory-feature{max-width:none;margin:0 0 44px;background:#102d3d;color:#fff}
+.corporate-site .company-factory-visual{position:relative;margin:0;min-height:0;aspect-ratio:2.05;overflow:hidden;background:#173d50}
+.corporate-site .company-factory-visual>img{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;object-position:50% 52%}
+.corporate-site .company-factory-visual:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,28,41,.8),rgba(7,28,41,.32) 46%,rgba(7,28,41,.03) 76%),linear-gradient(0deg,rgba(7,28,41,.35),transparent 45%);pointer-events:none}
+.corporate-site .company-factory-statement{position:absolute;z-index:1;inset:auto 48px 48px;max-width:660px}
+.corporate-site .company-factory-statement .company-kicker{font-size:11px;letter-spacing:.18em;color:#d9bd80;line-height:1.6;margin:0 0 17px}
+.corporate-site .company-factory-statement h4{font-size:clamp(30px,3vw,42px);line-height:1.45;letter-spacing:-1.3px;color:#fff;margin:0;font-weight:700;text-wrap:balance}
+.corporate-site .company-factory-visual .company-factory-credit{position:absolute;z-index:2;right:18px;bottom:16px;margin:0;padding:5px 9px;font-size:11px;line-height:1.5;color:#f2f5f7;background:rgba(9,31,44,.75);letter-spacing:0}
+.corporate-site .company-factory-copy{display:grid;grid-template-columns:1fr 1fr;gap:38px;padding:32px 48px 34px;border-top:1px solid rgba(213,185,127,.32)}
+.corporate-site .company-factory-copy>p{font-size:16px;line-height:1.95;margin:0;color:#d5e0e6;word-break:keep-all;overflow-wrap:anywhere}
+@media(max-width:760px){
+ .corporate-site .corporate-company-detail .company-intro-copy.company-factory-feature{margin-bottom:32px}
+ .corporate-site .company-factory-visual{aspect-ratio:auto;background:#102d3d}
+ .corporate-site .company-factory-visual>img{position:static;aspect-ratio:16/9;height:auto;object-position:center}
+ .corporate-site .company-factory-visual:after{display:none}
+ .corporate-site .company-factory-statement{position:relative;inset:auto;padding:25px 24px 0;max-width:none}
+ .corporate-site .company-factory-statement .company-kicker{font-size:9px;letter-spacing:.12em;margin-bottom:12px}
+ .corporate-site .company-factory-statement h4{font-size:clamp(23px,6.2vw,34px);letter-spacing:-.85px;line-height:1.5}
+ .corporate-site .company-factory-visual .company-factory-credit{right:12px;top:12px;bottom:auto;font-size:10px;padding:4px 7px}
+ .corporate-site .company-factory-copy{grid-template-columns:1fr;gap:18px;padding:20px 24px 28px;border-top:0}
+ .corporate-site .company-factory-copy>p{font-size:15px;line-height:1.95}
+}
