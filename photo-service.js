@@ -50,18 +50,60 @@
     if (!client) throw new Error('온라인 사진 저장공간을 먼저 연결해 주세요.');
   };
 
+  // Provider errors must not all look like an incorrect password. Keep raw
+  // responses private and show only the relevant, fixed Korean explanation.
+  const authError = (error, fallback) => {
+    const status = Number(error?.status || error?.statusCode || 0);
+    const code = String(error?.code || '').toLowerCase();
+    const message = String(error?.message || '');
+    if (status === 402 || /quota|egress|usage.?limit|payment.?required|(?:organization|service|project).{0,40}restricted/i.test(code + ' ' + message)) {
+      return new Error('온라인 저장공간의 사용량 제한으로 로그인할 수 없습니다. 서비스 제한 해제 후 다시 시도해 주세요.');
+    }
+    if (status === 429 || /rate_limit|too_many_requests/.test(code)) {
+      return new Error('로그인 요청이 많습니다. 잠시 후 다시 시도해 주세요.');
+    }
+    if (status >= 500) {
+      return new Error('로그인 서버에 일시적인 문제가 있습니다. 잠시 후 다시 시도해 주세요.');
+    }
+    if (code === 'email_not_confirmed') {
+      return new Error('이메일 인증이 필요합니다. 가입한 이메일의 인증 안내를 확인해 주세요.');
+    }
+    if (code === 'invalid_credentials' || code === 'invalid_grant' || /invalid login credentials/i.test(message)) {
+      return new Error('이메일 또는 비밀번호를 확인해 주세요.');
+    }
+    if (error?.name === 'AuthRetryableFetchError' || /failed to fetch|fetch failed|network|load failed|timed?\s*out|timeout/i.test(message)) {
+      return new Error('로그인 서버에 연결하지 못했습니다. 인터넷 연결을 확인한 뒤 다시 시도해 주세요.');
+    }
+    return new Error(fallback);
+  };
+
   const requireAdmin = async () => {
     assertClient();
-    const { data, error } = await client.auth.getUser();
-    if (error || !data.user) throw new Error('관리자 로그인이 필요합니다.');
+    let current;
+    try {
+      current = await client.auth.getUser();
+    } catch (error) {
+      throw authError(error, '로그인 상태를 확인하지 못했습니다. 다시 로그인해 주세요.');
+    }
+    const { data, error } = current;
+    if (error) throw authError(error, '관리자 로그인이 필요합니다.');
+    if (!data?.user) throw new Error('관리자 로그인이 필요합니다.');
 
-    const member = await client
-      .from('photo_admins')
-      .select('user_id')
-      .eq('user_id', data.user.id)
-      .maybeSingle();
+    let member;
+    try {
+      member = await client
+        .from('photo_admins')
+        .select('user_id')
+        .eq('user_id', data.user.id)
+        .maybeSingle();
+    } catch (error) {
+      throw authError(error, '관리자 권한을 확인하지 못했습니다. 잠시 후 다시 시도해 주세요.');
+    }
 
-    if (member.error || !member.data) {
+    if (member.error) {
+      throw authError(member.error, '관리자 권한을 확인하지 못했습니다. 잠시 후 다시 시도해 주세요.');
+    }
+    if (!member.data) {
       throw new Error('사진을 추가할 관리자 권한이 없습니다.');
     }
     return data.user;
@@ -81,12 +123,17 @@
 
     async login(email, password) {
       assertClient();
-      const result = await client.auth.signInWithPassword({ email, password });
-      if (result.error) throw new Error('이메일 또는 비밀번호를 확인해 주세요.');
+      let result;
+      try {
+        result = await client.auth.signInWithPassword({ email, password });
+      } catch (error) {
+        throw authError(error, '로그인하지 못했습니다. 잠시 후 다시 시도해 주세요.');
+      }
+      if (result.error) throw authError(result.error, '로그인하지 못했습니다. 잠시 후 다시 시도해 주세요.');
       try {
         return await requireAdmin();
       } catch (error) {
-        await client.auth.signOut();
+        try { await client.auth.signOut(); } catch (_) { /* Keep the original sign-in or permission failure. */ }
         throw error;
       }
     },
