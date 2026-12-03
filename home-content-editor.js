@@ -14,7 +14,7 @@
   entries.set(`${prefix}:heading`,{key:`${prefix}:heading`,state,heading:true,element:heading,title:heading.querySelector('h2').textContent,description:(heading.querySelector('p:not(.corporate-eyebrow)')||heading.querySelector('p')).textContent,eyebrow:'',isAi:null,showText:true});
   const cards=section.querySelectorAll(prefix==='portfolio'?'article[data-category]':'[data-business]');
   for(const card of cards){
-   const category=prefix==='portfolio'?categoryFor(card.dataset.category):Object.keys(labels)[Number(card.dataset.business)];if(!category)continue;
+   const category=prefix==='portfolio'?({exterior:'composite-sheet',roofing:'color',tent:'tent'}[card.dataset.projectGroup]||categoryFor(card.dataset.category)):Object.keys(labels)[Number(card.dataset.business)];if(!category)continue;
    const title=card.querySelector('h3'),description=prefix==='portfolio'?card.querySelector('p:not(.photo-kind)'):card.querySelector('p');
    const image=prefix==='portfolio'?card.querySelector('.project-image'):card.querySelector('img');
    const eyebrow=prefix==='portfolio'?image.querySelector('span'):card.querySelector('span');
@@ -22,6 +22,8 @@
    if(prefix==='portfolio')description.classList.add('home-card-description');
    const entry={key:`${prefix}:${category}`,category,state,element:card,title:title.textContent,description:description.textContent,eyebrow:eyebrow.textContent,isAi:null,showText:title.style.visibility!=='hidden',url,titleNode:title,descriptionNode:description,eyebrowNode:eyebrow,image,badge:card.querySelector('.photo-kind'),more:card.querySelector('.project-more')};
    entries.set(entry.key,entry);
+   // Tent previews are public-only; preserve the existing authenticated write categories.
+   if(prefix==='portfolio'&&!labels[category])continue;
    let target=card;
    if(prefix==='materials'){const wrap=document.createElement('div');wrap.className='home-content-item';card.before(wrap);wrap.append(card);target=wrap;}
    const button=document.createElement('button');button.type='button';button.className='home-card-edit';button.hidden=true;button.textContent='수정';button.title='사진·글씨 수정';button.setAttribute('aria-label',`${prefix==='portfolio'?'PORTFOLIO':'MATERIALS'} ${labels[category]} 사진·글씨 수정`);button.addEventListener('click',()=>openEditor(entry,button));target.append(button);entry.editButton=button;
@@ -72,8 +74,8 @@
   try{const result=await service.save(entry.key,values);await load();lock(false);close();message(entry.state,result.warning||'변경을 저장했습니다. 홈페이지를 다시 열어도 유지됩니다.',Boolean(result.warning));}catch(error){editPanel.querySelector('.home-dialog-error').textContent=error.message;}finally{lock(false);}
  });
  window.addEventListener('beforeunload',event=>{if(busy){event.preventDefault();event.returnValue='';}});
- if(!photos.ready){for(const s of sections)s.toolbar.querySelector('[data-manage]').disabled=true;return;}
  // Retain the existing automatic use of the latest verified actual photograph.
- try{const list=await photos.list();await Promise.allSettled([...entries.values()].filter(e=>e.state.prefix==='portfolio'&&!e.heading).map(async entry=>{const group=entry.element.dataset.projectGroup;const item=window.ProjectCoverService&&group?ProjectCoverService.pick(list,group):list.find(p=>p.category===entry.category&&p.is_ai===false);if(!item)return;const url=new URL(item.url,location.href);if(url.protocol!=='https:')return;const image=new Image();image.src=url.href;await image.decode();entry.recentPhoto={...item,url:url.href};renderEntry(entry);}));}catch{}
+ try{const list=window.PublicPhotoLibrary?(await PublicPhotoLibrary.load()).photos:await photos.list();const tentNote=document.querySelector('#projects>.sample-note');if(tentNote&&list.some(p=>p.category==='tent'&&p.is_ai===false))tentNote.textContent='외벽·지붕·천막 분야별 최근 등록 현장의 대표 사진입니다.';await Promise.allSettled([...entries.values()].filter(e=>e.state.prefix==='portfolio'&&!e.heading).map(async entry=>{const group=entry.element.dataset.projectGroup;const item=window.ProjectCoverService&&group?ProjectCoverService.pick(list,group):list.find(p=>p.category===entry.category&&p.is_ai===false);if(!item)return;const url=new URL(item.url,location.href);if(url.protocol!=='https:')return;const image=new Image();image.src=url.href;await image.decode();entry.recentPhoto={...item,url:url.href};renderEntry(entry);}));}catch{}
+ if(!photos.ready){for(const s of sections)s.toolbar.querySelector('[data-manage]').disabled=true;return;}
  photos.client.auth.onAuthStateChange(()=>setTimeout(()=>refreshAuth(),0));await refreshAuth();await load();
 })();

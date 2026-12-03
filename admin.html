@@ -8,7 +8,7 @@
 <script defer="" src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
 <script defer="" src="photo-config.js"></script><script defer="" src="photo-service.js?v=20261130-auth-errors-v50"></script><script defer src="product-options.js?v=20261017-v30"></script><script defer src="product-service.js?v=20261203-copy-v53"></script><script defer src="site-albums.js?v=20261021-order2"></script><script defer src="photo-editor-service.js?v=20261203-copy-v53"></script><script defer src="page-content-service.js?v=20261017-v16"></script><script defer src="photo-framing.js?v=20261021-balanced"></script><script defer src="album-order-service.js?v=20261021-order3"></script><script defer src="admin.js?v=20261203-copy-v53"></script><script defer src="product-detail-editor.js?v=20261022-details-2"></script><script defer="" src="product-admin.js?v=20261203-copy-v53"></script>
 <link rel="stylesheet" href="inquiry-admin.css?v=20261017-v35"><script defer src="inquiry-service.js?v=20261017-v35"></script><script defer src="inquiry-manager.js?v=20261017-v35"></script>
-<link href="font.css?v=20261203-v55" rel="stylesheet"/></head>
+<link href="font.css?v=20261203-v55" rel="stylesheet"/><link rel="stylesheet" href="admin-upload-entry.css?v=20261203-upload-v58"/></head>
 <body>
 <header><a class='brand' href='index.html?v=20261018-v44#home'><img alt="" src="logo-symbol.svg"/>신명건설</a><a href='index.html?v=20261018-v44#home'>홈페이지 보기 ↗</a></header>
 <main>
@@ -18,6 +18,10 @@
 <section class="panel" id="login-panel">
 <h2>관리자 로그인</h2><p>등록된 관리자 계정으로 로그인해 주세요.</p>
 <form id="login-form"><label>이메일<input autocomplete="username" id="email" required="" type="email"/></label><label>비밀번호<input autocomplete="current-password" id="password" required="" type="password"/></label><button id="login-button" type="submit">로그인</button></form>
+</section>
+<section class="panel github-photo-panel" id="github-photo-panel">
+<h2>시공사진 직접 등록</h2><p>사진을 정리한 뒤 GitHub에서 등록을 확정하면 홈페이지 시공사례에 반영됩니다. 기존 사진 저장공간이 제한된 동안에도 이용할 수 있습니다.</p>
+<a class="upload-entry-button" href="photo-upload.html">사진 등록하기</a><span class="upload-entry-note">GitHub 로그인과 홈페이지 저장소의 쓰기 권한이 필요합니다. 사진 묶음 준비 후 등록 순서를 안내합니다.</span>
 </section>
 <section class="panel" hidden="" id="upload-panel">
 <div class="panel-heading"><h2>사진 추가</h2><button class="secondary" id="logout-button" type="button">로그아웃</button></div>

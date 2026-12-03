@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="description" content="신명건설 시공사진을 정리하고 GitHub를 통해 홈페이지에 등록하는 사진 준비 도구입니다.">
+  <title>시공사진 등록 준비 | 신명건설</title>
+  <link rel="icon" href="logo-symbol.svg">
+  <link rel="stylesheet" href="font.css?v=20261203-v55">
+  <link rel="stylesheet" href="photo-upload.css?v=20261203-upload-v58">
+  <script defer src="photo-upload.js?v=20261203-upload-v58"></script>
+</head>
+<body>
+  <a class="skip-link" href="#upload-main">본문으로 바로가기</a>
+  <header class="upload-header">
+    <a class="brand" href="index.html"><img src="logo-symbol.svg" width="35" height="35" alt=""><span>신명건설<small>SHINMYEONG CONSTRUCTION</small></span></a>
+    <a class="back-link" href="admin.html">관리 화면으로 </a>
+  </header>
+  <main id="upload-main">
+    <div class="intro">
+      <p class="eyebrow">PHOTO UPLOAD</p>
+      <h1>새로운 현장사진<br>차근차근 올려볼까요?</h1>
+      <p class="intro-copy">사진을 정리해 파일로 받은 뒤, GitHub에 전달하면<br class="desktop-break"> 홈페이지 시공사례에 반영됩니다.</p>
+      <p class="privacy-note"><span aria-hidden="true">✓</span> 사진 정리는 이 기기에서만 진행되며, 원본 사진은 바뀌지 않습니다.</p>
+    </div>
+    <ol class="steps" aria-label="사진 등록 순서">
+      <li><span>01</span><strong>현장·사진 정리</strong></li>
+      <li><span>02</span><strong>사진 묶음 다운로드</strong></li>
+      <li><span>03</span><strong>GitHub에 전달</strong></li>
+    </ol>
+    <noscript><p class="notice error">사진을 정리하려면 브라우저의 JavaScript를 켜 주세요.</p></noscript>
+    <form id="photo-form">
+      <section class="panel" aria-labelledby="site-heading">
+        <div class="section-heading"><span class="section-number" aria-hidden="true">01</span><div><h2 id="site-heading">어느 현장인가요?</h2><p>실제 시공한 현장명과 공사 분야를 적어 주세요.</p></div></div>
+        <div class="form-grid">
+          <label for="category">공사 분야<select id="category" name="category" required><option value="composite-sheet">외벽공사</option><option value="color">지붕공사</option><option value="tent">천막</option></select></label>
+          <label for="site-name">현장명 <span class="required-note">필수</span><input id="site-name" name="site" type="text" maxlength="80" required placeholder="예: 평택 공장 외벽공사" autocomplete="off"></label>
+        </div>
+        <p class="field-help">같은 분야·현장명으로 등록하면 기존 앨범에 사진이 추가되고, 기존 대표사진은 유지됩니다.</p>
+      </section>
+      <section class="panel" aria-labelledby="photos-heading">
+        <div class="section-heading"><span class="section-number" aria-hidden="true">02</span><div><h2 id="photos-heading">사진을 골라 주세요</h2><p>새 현장은 첫 사진이 대표사진입니다. 순서와 설명도 바꿀 수 있어요.</p></div></div>
+        <label class="dropzone" id="dropzone">
+          <input id="photos" type="file" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" multiple aria-describedby="file-help">
+          <span class="upload-icon" aria-hidden="true">＋</span>
+          <strong>사진 선택하기</strong>
+          <span>또는 이곳으로 사진을 끌어 놓으세요</span>
+        </label>
+        <p class="field-help" id="file-help">JPG · PNG · WEBP / 한 장당 최대 8MB / 한 번에 최대 12장<br>긴 변 1,920px 이하의 JPG로 정리하며, 같은 사진은 한 번만 담습니다.</p>
+        <p class="status" id="photo-status" role="status" aria-live="polite" aria-atomic="true"></p>
+        <div class="photos-toolbar" id="photos-toolbar" hidden><p><strong id="photo-count">0장</strong><span> · 새 현장은 첫 사진이 대표</span></p><button type="button" class="text-button" id="clear-photos">전체 비우기</button></div>
+        <ol class="photo-list" id="photo-list" aria-label="선택한 사진과 순서"></ol>
+      </section>
+      <section class="panel delivery-panel" aria-labelledby="download-heading">
+        <div class="section-heading"><span class="section-number" aria-hidden="true">03</span><div><h2 id="download-heading">정리한 사진을 전달해 주세요</h2><p>사진 묶음을 받은 뒤 GitHub에서 한 번 더 등록합니다.</p></div></div>
+        <div class="download-summary" id="download-summary">현장명과 사진을 입력하면 사진 묶음을 만들 수 있습니다.</div>
+        <button class="button primary" id="download-button" type="submit" disabled><span aria-hidden="true">↓</span> 사진 묶음 다운로드</button>
+        <p class="field-help">ZIP 파일에는 사진과 현장 정보가 담깁니다. 이 단계에서는 홈페이지에 게시되지 않습니다.</p>
+        <p class="status" id="download-status" role="status" aria-live="polite" aria-atomic="true"></p>
+        <div class="github-next" id="github-next" hidden>
+          <p class="ready-label">사진 묶음을 만들었습니다</p>
+          <h3>이제 GitHub에 ZIP 파일을 올려 주세요</h3>
+          <ol class="github-instructions">
+            <li><strong>아래 버튼</strong>으로 GitHub 등록 화면을 열어 로그인하세요. <span>신명건설 저장소에 쓰기 권한이 있는 계정이 필요합니다.</span></li>
+            <li>다운로드한 <strong id="package-filename">ZIP 파일</strong>을 그대로 끌어 넣으세요. <span>압축을 풀지 않아도 됩니다.</span></li>
+            <li><strong>Commit changes…</strong> 버튼을 눌러 변경사항을 저장하세요. <span>확인 창이 나오면 다시 Commit changes를 누릅니다.</span></li>
+          </ol>
+          <a class="button github-button" id="github-upload-link" href="https://github.com/SHINMYEONG26/shinmyeongcon/upload/main/photo-inbox" target="_blank" rel="noopener noreferrer">GitHub 사진 등록 화면 열기 <span class="sr-only"> (새 창)</span></a>
+          <p class="publish-note">GitHub에 저장한 뒤 자동 처리와 홈페이지 배포가 끝나면 반영됩니다. 등록 권한 오류나 처리 실패가 보이면 GitHub의 Actions에서 결과를 확인해 주세요.</p>
+          <a class="subtle-link" href="https://github.com/SHINMYEONG26/shinmyeongcon/actions" target="_blank" rel="noopener noreferrer">GitHub 처리 결과 확인 <span class="sr-only"> (새 창)</span></a>
+        </div>
+      </section>
+    </form>
+    <p class="local-note">등록 권한은 GitHub 로그인으로 확인합니다.<br>등록할 사진은 공개 홈페이지와 공개 저장소에 올라가므로, 공개해도 되는 사진만 선택해 주세요.</p>
+  </main>
+  <footer>주식회사 신명건설 <span>·</span> 현장을 담는 새로운 방법</footer>
+</body>
+</html>

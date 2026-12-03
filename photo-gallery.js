@@ -1,7 +1,7 @@
 (async () => {
-  if (!window.PhotoService?.ready) return;
+  if (!window.PublicPhotoLibrary && !window.PhotoService?.ready) return;
   try {
-    const photos = await PhotoService.list();
+    const photos = window.PublicPhotoLibrary ? (await PublicPhotoLibrary.load()).photos : await PhotoService.list();
     for (const category of Object.keys(PhotoService.labels)) {
       const grid = document.querySelector(`#gallery-${category} .gallery-photos`);
       if (!grid) continue;

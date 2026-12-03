@@ -1,0 +1,104 @@
+name: Import website photo uploads
+
+on:
+  push:
+    paths:
+      - 'photo-inbox/*.zip'
+      - '.github/workflows/photo-inbox.yml'
+      - 'scripts/process_photo_inbox.py'
+      - 'tests/test_photo_inbox.py'
+      - 'tests/test_public_photo_library.cjs'
+      - 'tests/test_photo_upload_zip.cjs'
+      - 'photo-upload.js'
+      - 'public-photo-library.js'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: website-photo-inbox
+  cancel-in-progress: false
+
+jobs:
+  import:
+    # Only repository owners/collaborators can push packages to this trusted branch.
+    if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out latest default branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          fetch-depth: 1
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+
+      - name: Install image decoder from the official package registry
+        run: python -m pip install --disable-pip-version-check --index-url https://pypi.org/simple 'Pillow==13.0.0'
+
+      - name: Verify importer
+        run: python -m unittest discover -s tests -p 'test_photo_inbox.py' -v
+
+      - name: Verify photo package and public gallery interoperability
+        env:
+          PHOTO_TEST_PYTHON: python
+        run: node --test tests/test_public_photo_library.cjs tests/test_photo_upload_zip.cjs
+
+      - name: Validate and import photo packages
+        run: python scripts/process_photo_inbox.py
+
+      - name: Commit imported photographs
+        id: commit
+        shell: bash
+        run: |
+          set -euo pipefail
+          git add -- gallery-static.json
+          for directory in gallery-media photo-inbox; do
+            if [ -d "$directory" ]; then
+              git add -A -- "$directory"
+            fi
+          done
+          if git diff --cached --quiet; then
+            echo 'changed=false' >> "$GITHUB_OUTPUT"
+            echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Import website photo upload packages'
+          git push
+          echo 'changed=true' >> "$GITHUB_OUTPUT"
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+      # GITHUB_TOKEN commits do not themselves trigger a legacy Pages rebuild.
+      - name: Request website publication
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          EXPECTED_SHA: ${{ steps.commit.outputs.sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh api --method POST "repos/$GH_REPO/pages/builds" --silent
+          for attempt in $(seq 1 48); do
+            read -r commit status < <(gh api "repos/$GH_REPO/pages/builds/latest" --jq '.commit + " " + .status')
+            if [ "$commit" = "$EXPECTED_SHA" ]; then
+              if [ "$status" = 'built' ]; then
+                echo 'Website photo publication completed.'
+                exit 0
+              fi
+              if [ "$status" = 'errored' ]; then
+                echo 'Pages publication failed. Check the Pages build log.' >&2
+                exit 1
+              fi
+            fi
+            sleep 5
+          done
+          echo 'Pages did not confirm this photo commit within four minutes.' >&2
+          exit 1

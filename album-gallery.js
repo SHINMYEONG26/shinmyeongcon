@@ -55,11 +55,12 @@
     let timer;
     let photos;
     try{
-      photos=await Promise.race([
+      photos=window.PublicPhotoLibrary?(await PublicPhotoLibrary.load()).photos:await Promise.race([
         Promise.resolve().then(()=>service.list()),
         new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('Photo service timed out')),3000);})
       ]);
-    }catch{
+    }catch(error){
+      if(window.PublicPhotoLibrary)throw error;
       photos=await getBackup();
     }finally{
       clearTimeout(timer);
@@ -82,6 +83,7 @@
     groups=groups.map(album=>({album,latest:latestUpload(album)}))
       .sort((a,b)=>b.latest-a.latest).map(({album})=>album);
 
+    const reference=document.querySelector('.empty-gallery-reference');if(reference)reference.hidden=groups.length>0;
     const id=new URLSearchParams(location.search).get('site');
     const album=groups.find(a=>a.id===id);
     grid.replaceChildren();

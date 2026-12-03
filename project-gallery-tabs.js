@@ -10,6 +10,7 @@
  let request=0,pending;
  const safeUrl=value=>{try{const u=new URL(value,location.href);return /^https?:$/.test(u.protocol)?u.href:null;}catch{return null;}};
  async function load(){
+  if(window.PublicPhotoLibrary){const result=await PublicPhotoLibrary.load();return {rows:result.photos,backup:false};}
   let timer;
   try{return {rows:await Promise.race([Promise.resolve().then(()=>PhotoService.list()),new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('timeout')),3000);})]),backup:false};}
   catch{

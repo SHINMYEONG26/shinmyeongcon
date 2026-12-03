@@ -1,0 +1,7 @@
+.github-photo-panel{border:1px solid #dbe8df;background:#f2f7f3}
+.github-photo-panel h2{color:#294a42}
+.github-photo-panel p{max-width:700px;line-height:1.8;color:#52685f}
+.github-photo-panel .upload-entry-button{display:inline-flex;align-items:center;justify-content:center;min-height:46px;margin:14px 0 8px;padding:11px 24px;border-radius:24px;background:#355f68;color:#fff;font-size:16px;font-weight:600;text-decoration:none}
+.github-photo-panel .upload-entry-button:hover{background:#274b53}
+.github-photo-panel .upload-entry-button:focus-visible{outline:3px solid #b69e69;outline-offset:4px}
+.github-photo-panel .upload-entry-note{display:block;font-size:13px;color:#64776d;line-height:1.75}
