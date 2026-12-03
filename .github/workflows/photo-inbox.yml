@@ -26,7 +26,7 @@ jobs:
     # Only repository owners/collaborators can push packages to this trusted branch.
     if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - name: Check out latest default branch
         uses: actions/checkout@v4
@@ -82,23 +82,106 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
           EXPECTED_SHA: ${{ steps.commit.outputs.sha }}
+          IMPORT_CHANGED: ${{ steps.commit.outputs.changed }}
+          TRIGGER_EVENT: ${{ github.event_name }}
         shell: bash
         run: |
-          set -euo pipefail
-          gh api --method POST "repos/$GH_REPO/pages/builds" --silent
-          for attempt in $(seq 1 48); do
-            read -r commit status < <(gh api "repos/$GH_REPO/pages/builds/latest" --jq '.commit + " " + .status')
-            if [ "$commit" = "$EXPECTED_SHA" ]; then
-              if [ "$status" = 'built' ]; then
-                echo 'Website photo publication completed.'
-                exit 0
-              fi
-              if [ "$status" = 'errored' ]; then
-                echo 'Pages publication failed. Check the Pages build log.' >&2
-                exit 1
-              fi
-            fi
-            sleep 5
-          done
-          echo 'Pages did not confirm this photo commit within four minutes.' >&2
-          exit 1
+          python - <<'PY'
+          import json
+          import os
+          import re
+          import subprocess
+          import time
+          import urllib.error
+          import urllib.request
+
+          repo = os.environ['GH_REPO']
+          expected = os.environ['EXPECTED_SHA']
+          api_root = os.environ.get('GITHUB_API_URL', 'https://api.github.com')
+          actions_url = os.environ.get('GITHUB_SERVER_URL', 'https://github.com') + '/' + repo + '/actions'
+
+          def summary(message):
+              print(message)
+              with open(os.environ['GITHUB_STEP_SUMMARY'], 'a', encoding='utf-8') as output:
+                  output.write(message + '\n\n[Pages publication status](' + actions_url + ')\n')
+
+          def fail(message):
+              print('::error::' + message)
+              raise SystemExit(1)
+
+          def git(format_string):
+              return subprocess.check_output(['git', 'log', '-1', '--format=' + format_string], text=True).strip()
+
+          # A cancelled run may already have pushed its import commit. Recognize
+          # that HEAD on rerun even when the ZIPs have already been removed.
+          import_head = (git('%ae') == '41898282+github-actions[bot]@users.noreply.github.com'
+                         and git('%s') == 'Import website photo upload packages')
+          if (os.environ['IMPORT_CHANGED'] != 'true'
+                  and os.environ['TRIGGER_EVENT'] != 'workflow_dispatch' and not import_head):
+              summary('No photo import changes. The normal Pages workflow handles this code push; no duplicate build was requested.')
+              raise SystemExit(0)
+
+          if not re.fullmatch(r'[0-9a-f]{40}', expected):
+              fail('The photo import commit is invalid.')
+
+          def api(path, method='GET'):
+              request = urllib.request.Request(api_root + '/repos/' + repo + '/' + path,
+                  data=b'{}' if method == 'POST' else None, method=method,
+                  headers={'Authorization': 'Bearer ' + os.environ['GH_TOKEN'],
+                           'Accept': 'application/vnd.github+json',
+                           'X-GitHub-Api-Version': '2022-11-28', 'Content-Type': 'application/json'})
+              try:
+                  with urllib.request.urlopen(request, timeout=30) as response:
+                      return json.load(response)
+              except urllib.error.HTTPError as error:
+                  fail('Pages API returned HTTP ' + str(error.code) + '. Check repository Pages configuration and workflow permissions.')
+              except (urllib.error.URLError, TimeoutError, ValueError):
+                  fail('Pages API could not be reached or returned an invalid response.')
+
+          def latest_build():
+              build = api('pages/builds/latest')
+              if not isinstance(build, dict) or build.get('status') not in ('queued', 'building', 'built', 'errored'):
+                  fail('Pages returned an unsupported build response.')
+              pending_commit = build['status'] in ('queued', 'building') and build.get('commit') in (None, '')
+              if not pending_commit and not re.fullmatch(r'[0-9a-f]{40}', str(build.get('commit', ''))):
+                  fail('Pages returned an invalid build commit.')
+              if pending_commit:
+                  build['commit'] = None
+              return build
+
+          ancestry = {expected: True}
+          def contains_import(commit):
+              if commit not in ancestry:
+                  status = api('compare/' + expected + '...' + commit).get('status')
+                  if status not in ('ahead', 'identical', 'behind', 'diverged'):
+                      fail('GitHub could not verify which commit contains the imported photos.')
+                  ancestry[commit] = status in ('ahead', 'identical')
+              return ancestry[commit]
+
+          build = latest_build()
+          if build['status'] == 'built' and contains_import(build['commit']):
+              summary('Pages has already built a commit containing these photos. No duplicate build was requested.')
+              raise SystemExit(0)
+
+          reused = build['commit'] == expected and build['status'] in ('queued', 'building')
+          old_error = (build['commit'], build.get('updated_at')) if build['status'] == 'errored' else None
+          if not reused:
+              accepted = api('pages/builds', method='POST')
+              if not isinstance(accepted, dict) or accepted.get('status') not in ('queued', 'building', 'built'):
+                  fail('Pages did not accept the photo publication request.')
+          deadline = time.monotonic() + 8 * 60
+          while time.monotonic() < deadline:
+              build = latest_build()
+              if build['status'] == 'built' and contains_import(build['commit']):
+                  summary('Pages built a commit containing the imported photos. Final deployment may still be finishing.')
+                  raise SystemExit(0)
+              if build['status'] == 'errored' and contains_import(build['commit']):
+                  # Immediately after POST, latest can briefly show the prior
+                  # failed attempt for the same SHA. Wait for the new request.
+                  if reused or (build['commit'], build.get('updated_at')) != old_error:
+                      fail('Pages failed to build the imported photos. Check the Pages workflow log.')
+              time.sleep(5)
+
+          print('::notice title=Pages publication pending::The photo import is committed. Pages is still queued or building; check its workflow for completion.')
+          summary('Photo import committed successfully. Pages publication is still pending after eight minutes; this is not an import failure. Last observed build status: ' + build['status'] + '.')
+          PY
