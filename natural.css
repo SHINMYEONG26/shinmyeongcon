@@ -1,0 +1,263 @@
+/* A quieter, more welcoming expression of the existing brand. */
+body.enterprise-site {
+  --navy: #243f49;
+  --blue: #3d6870;
+  --gold: #b39865;
+  --ink: #243d45;
+  --muted: #5d7075;
+  --line: #e0e8e5;
+  --soft-surface: #f1f6f3;
+  --soft-radius: 24px;
+  letter-spacing: -.02em;
+}
+body.enterprise-site h2,
+body.enterprise-site .corporate-projects .reference-title h2,
+body.enterprise-site .corporate-products .reference-title h2,
+body.enterprise-site .corporate-company-title h2,
+body.enterprise-site .corporate-contact h2,
+body.enterprise-site .corporate-faq h2 {
+  font-size: clamp(34px, 3.3vw, 49px);
+  font-weight: 600;
+  line-height: 1.48;
+  letter-spacing: -.045em;
+}
+body.enterprise-site .corporate-eyebrow,
+body.enterprise-site .company-kicker { letter-spacing: .1em; color: #657550; }
+body.enterprise-site .corporate-section-heading { gap: 60px; margin-bottom: 48px; }
+body.enterprise-site .corporate-text-link { border-color: #bfccc7; }
+body.enterprise-site .corporate-text-link:hover { color: #3d6870; border-color: #3d6870; }
+body.enterprise-site .corporate-button,
+body.enterprise-site .corporate-contact .contact-actions .button,
+body.enterprise-site .support-customer>div>a,
+body.enterprise-site .products-more,
+body.enterprise-site .project-album-back {
+  border-radius: 999px;
+  transition: background .25s ease, border-color .25s ease, box-shadow .25s ease;
+}
+body.enterprise-site .corporate-button { background: #355f68; border-color: #355f68; }
+body.enterprise-site .corporate-button:hover { background: #284c55; border-color: #284c55; }
+body.enterprise-site .corporate-button.gold { background: #e2d1a9; border-color: #e2d1a9; color: #243f49; }
+body.enterprise-site .corporate-button.gold:hover { background: #eddfc1; border-color: #eddfc1; }
+body.enterprise-site .corporate-button.light { background: #fff; color: var(--navy); border-color: #cbd8d2; }
+body.enterprise-site .corporate-button.outline-light { background: #ffffff0d; border-color: #ffffffa3; color: #fff; }
+body.enterprise-site .corporate-button.outline-light:hover { background: #fff; border-color: #fff; color: var(--navy); }
+
+/* Keep navigation calm and legible over photography and on a white surface. */
+body.enterprise-site .site-header { border-bottom-color: #e5ece7; }
+body.enterprise-home .site-header {
+  background: #ffffffef;
+  color: var(--navy);
+  border-bottom-color: #e5ece7;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+body.enterprise-home .site-header .header-consult { color: var(--navy); border-color: #bdcbbf; }
+body.enterprise-home .site-header .header-admin { border-color: #e5ece7; }
+body.enterprise-home .site-header .nav-item.is-open .nav-link { color: #355f68 !important; }
+body.enterprise-home.is-scrolled .site-header,
+body.enterprise-home .site-header:hover,
+body.enterprise-home .site-header:focus-within {
+  background: #ffffffef;
+  border-bottom-color: #e5ece7;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+body.enterprise-site .site-header .nav-submenu {
+  border: 1px solid #e4ebe6;
+  border-radius: 16px;
+  padding: 10px;
+  box-shadow: 0 16px 38px #243f4912;
+}
+body.enterprise-site .site-header #nav .nav-submenu a { border-radius: 9px; }
+body.enterprise-site .site-header #nav .nav-submenu a:hover,
+body.enterprise-site .site-header #nav .nav-submenu a:focus-visible { background: #f0f6f2; color: #355f68; }
+body.enterprise-site .site-header .header-consult { border-radius: 999px; border-color: #bdcbbf; }
+
+/* Let the photograph breathe, with a softer curve into the next section. */
+body.enterprise-site .hero-intro { border-radius: 0 0 36px 36px; }
+body.enterprise-site .hero-intro .hero-slides:after {
+  background: linear-gradient(90deg,rgba(17,43,49,.76),rgba(17,43,49,.44) 49%,rgba(17,43,49,.09)),linear-gradient(0deg,rgba(17,43,49,.3),transparent 60%);
+}
+body.enterprise-site .hero h1 {
+  font-size: clamp(64px,5.7vw,92px) !important;
+  font-weight: 600;
+  line-height: 1.27;
+  letter-spacing: -.055em;
+}
+body.enterprise-site .hero .corporate-eyebrow { letter-spacing: .13em; color: #e5d4ac; }
+body.enterprise-site .hero .hero-desc { color: #f0f4f3; line-height: 1.95; }
+body.enterprise-site .hero .hero-scope { letter-spacing: .06em; }
+body.enterprise-site .slide-dots button,
+body.enterprise-site .slide-dots button[aria-pressed=true] { border-radius: 4px; }
+body.enterprise-site .slide-pause { border-radius: 50%; background: #ffffff0d; }
+body.enterprise-site .reference-utility { border-bottom: 0; }
+body.enterprise-site .utility-card { border-right: 0; border-radius: 18px; }
+body.enterprise-site .utility-card:hover,
+body.enterprise-site .utility-card:focus-visible { background: #f1f6f3; }
+body.enterprise-site .utility-card .utility-symbol { color: #8b9d7f; }
+body.enterprise-site .corporate-strengths { border-bottom-color: #edf1ed; }
+body.enterprise-site .corporate-strengths .company-strength { border-color: #edf1ed; }
+body.enterprise-site .corporate-strengths svg { color: #83977b; }
+
+/* Generous photos and gentle edges replace the rigid rectangular panels. */
+body.enterprise-site .corporate-service-card,
+body.enterprise-site .project-grid article,
+body.enterprise-site .corporate-overview-photo>img,
+body.enterprise-site .service-detail-image,
+body.enterprise-site .company-factory-feature,
+body.enterprise-site .company-factory-visual { border-radius: var(--soft-radius); overflow: hidden; }
+body.enterprise-site .corporate-service-card:after {
+  background: linear-gradient(0deg,rgba(21,45,50,.91),rgba(21,45,50,.22) 58%,rgba(21,45,50,.03));
+}
+body.enterprise-site .corporate-service-card>div>span:first-child { color: #e8d9b6; letter-spacing: .07em; }
+body.enterprise-site .corporate-service-card h3 { font-weight: 600; }
+body.enterprise-site .corporate-service-card:hover>img,
+body.enterprise-site .corporate-service-card:focus-visible>img { transform: scale(1.025); }
+body.enterprise-site .corporate-projects { border-top-color: transparent; }
+body.enterprise-site .corporate-projects .filters { gap: 10px; border-bottom: 0; }
+body.enterprise-site .corporate-projects .filters button {
+  min-height: 46px;
+  padding: 10px 22px;
+  border: 1px solid #dfe8e2;
+  border-radius: 999px;
+  background: #fff;
+}
+body.enterprise-site .corporate-projects .filters button.selected,
+body.enterprise-site .corporate-projects .filters button:hover { background: #eaf2ed; border-color: #d2e1d6; color: #304f4e; }
+body.enterprise-site .project-grid article:after { background: linear-gradient(0deg,rgba(20,43,48,.85),rgba(20,43,48,.02) 80%); }
+body.enterprise-site .project-image>span { border: 0; border-radius: 999px; background: #ffffff24; padding: 6px 12px; letter-spacing: .08em; }
+body.enterprise-site .project-grid .photo-kind { background: #193d438c; border-radius: 7px; color: #f0e4c9; }
+body.enterprise-site .project-saved-grid figure { border-bottom: 0; }
+body.enterprise-site .project-saved-grid img { border-radius: 16px; }
+body.enterprise-site .project-album-caption,
+body.enterprise-site .project-saved-grid figcaption { padding-top: 16px; }
+body.enterprise-site .photo-annotation {
+  left: 22px;
+  bottom: 26px;
+  min-width: 0;
+  border: 0;
+  border-radius: 18px;
+  padding: 24px 29px;
+  background: #fffffff2;
+  box-shadow: 0 10px 32px #2840390c;
+}
+
+/* A light capability band joins the picture and story in one natural surface. */
+body.enterprise-site .enterprise-factory {
+  width: calc(100% - var(--page-gutter) * 2);
+  max-width: 1400px;
+  margin: 0 auto;
+  background: var(--soft-surface);
+  color: var(--ink);
+  border-radius: 30px;
+}
+body.enterprise-site .enterprise-factory-visual { margin: 18px 0 18px 18px; border-radius: 21px; overflow: hidden; }
+body.enterprise-site .enterprise-factory-content { padding: 68px clamp(32px,4vw,70px); }
+body.enterprise-site .enterprise-factory-content .corporate-eyebrow { color: #64744f; }
+body.enterprise-site .enterprise-factory-content h2 { color: var(--ink); font-weight: 600; line-height: 1.48; }
+body.enterprise-site .enterprise-factory-content>p:not(.corporate-eyebrow) { color: var(--muted); }
+body.enterprise-site .enterprise-factory-points { border-color: #d7e4da; }
+body.enterprise-site .enterprise-factory-points strong,
+body.enterprise-site .enterprise-factory-points h3 { color: #355650; }
+body.enterprise-site .enterprise-factory-points p,
+body.enterprise-site .enterprise-factory-points span { color: #617770; }
+body.enterprise-site .enterprise-factory-content .corporate-text-link { color: #355f68; border-color: #b5c9bd; }
+body.enterprise-site .enterprise-factory-content>.corporate-button { background: #fff; border-color: #c6d8cc; color: #355f68; }
+body.enterprise-site .enterprise-factory-content>.corporate-button:hover { background: #e0ece3; }
+body.enterprise-site .corporate-products { background: #f3f7f4 !important; }
+body.enterprise-site .product-search input { border-radius: 14px; border-color: #cfddd4; }
+body.enterprise-site .product-filters button { border-radius: 999px; border-color: #d7e3db; }
+body.enterprise-site .product-filters button[aria-pressed=true] { background: #3d6870; border-color: #3d6870; }
+body.enterprise-site .product-card { border-radius: 18px; overflow: hidden; box-shadow: 0 6px 24px #2e4e3c04; }
+body.enterprise-site .product-card:hover { box-shadow: 0 10px 28px #2e4e3c0c; }
+body.enterprise-site .product-body { border-top-color: #f1f5f2; }
+body.enterprise-site .product-kind { border-radius: 7px; background: #365b63; }
+
+/* Friendly guidance remains structured without dark walls or hard dividers. */
+body.enterprise-site .consultation-steps article,
+body.enterprise-site .consultation-steps article:last-child { border-top-color: #c9d9cc; }
+body.enterprise-site .consultation-steps svg { color: #829b7b; }
+body.enterprise-site .corporate-faq { background: #edf4ef; }
+body.enterprise-site .corporate-faq h2 { color: var(--ink); }
+body.enterprise-site .corporate-faq .corporate-eyebrow { color: #7c8761; }
+body.enterprise-site .corporate-faq .corporate-section>div>p:not(.corporate-eyebrow) { color: #5a7064; }
+body.enterprise-site .corporate-faq .corporate-text-link { color: #355f68; border-color: #b8cbbd; }
+body.enterprise-site .corporate-faq-list details,
+body.enterprise-site .corporate-faq-list details:first-child { margin-bottom: 12px; border: 0; border-radius: 16px; background: #fff; }
+body.enterprise-site .corporate-faq-list summary { padding: 23px 58px 23px 26px; color: #2d4949; font-size: 18px; }
+body.enterprise-site .corporate-faq-list summary:after { right: 23px; top: 21px; color: #879c78; }
+body.enterprise-site .corporate-faq-list details>p { padding: 0 26px 25px; color: #657a72; }
+body.enterprise-site .corporate-support { background: #f8faf8; }
+body.enterprise-site .corporate-support .support-inner>div { border-left-color: #e4ece5; }
+body.enterprise-site .corporate-contact .contact-info { border-top: 1px solid #c7d8ca; }
+body.enterprise-site .site-footer { background: #233d43; }
+body.enterprise-site .contact-dock .dock-call { border-radius: 22px; box-shadow: 0 7px 24px #203b4217; }
+body.enterprise-site .contact-dock .dock-top { border-radius: 18px; border-color: #e2e9e5; }
+
+/* The quieter page openings carry the same colour and image language. */
+body.enterprise-site .corporate-page-head { background: #eff5f1; color: var(--ink); }
+body.enterprise-site .corporate-page-head nav { color: #70877b; }
+body.enterprise-site .corporate-page-head .corporate-eyebrow { color: #64744f; letter-spacing: .1em; }
+body.enterprise-site .corporate-page-head h1 { color: var(--ink); font-weight: 600; }
+body.enterprise-site .corporate-page-head .enterprise-page-message { color: #355650; line-height: 1.65; }
+body.enterprise-site .corporate-page-head>.corporate-section>p:last-child,
+body.enterprise-site .corporate-page-head .enterprise-page-description { color: #5a7064; }
+body.enterprise-site .corporate-company-detail .company-intro-copy.company-factory-feature { background: #edf4ef; border-radius: 24px; overflow: hidden; }
+body.enterprise-site .corporate-company-detail .company-factory-feature .company-factory-statement h3 { color: #fff; }
+body.enterprise-site .corporate-company-detail .company-factory-feature .company-kicker { color: #ead6a9; }
+body.enterprise-site .corporate-company-detail .company-factory-feature .company-factory-copy p { color: #526b62; }
+body.enterprise-site .company-assurance,
+body.enterprise-site .service-catalog-link { border-radius: 24px; background: #f1f6f3; }
+
+@media (min-width:761px) and (max-width:1000px) {
+  body.enterprise-site .hero h1 { font-size: 62px !important; }
+  body.enterprise-site .enterprise-factory-visual { margin: 18px 18px 0; }
+  body.enterprise-site .enterprise-factory-content { padding: 55px 40px; }
+}
+@media (max-width:760px) {
+  body.enterprise-site .corporate-company-detail .company-factory-visual { background: transparent; }
+  body.enterprise-site .corporate-company-detail .company-factory-feature .company-factory-statement h3 { color: var(--ink); }
+  body.enterprise-site .corporate-company-detail .company-factory-feature .company-kicker { color: #6a7d62; }
+  body.enterprise-site .site-header,
+  body.enterprise-home .site-header { background: #fffffff5; }
+  body.enterprise-site .site-header #nav { border-radius: 0 0 22px 22px; }
+  body.enterprise-site .site-header .nav-submenu,
+  body.enterprise-site .site-header .nav-item:last-child>.nav-submenu { border-radius: 12px; background: #f0f6f2; }
+  body.enterprise-site .hero-intro { border-radius: 0 0 24px 24px; }
+  body.enterprise-site .hero-intro .hero-slides:after { background: linear-gradient(90deg,#17363dc7,#17363d7d 72%,#17363d4a),linear-gradient(0deg,#17363d70,transparent 65%); }
+  body.enterprise-site .hero h1 { font-size: clamp(36px,9.7vw,43px) !important; line-height: 1.35; letter-spacing: -.05em; }
+  body.enterprise-site .hero .hero-desc { font-size: 16px !important; }
+  body.enterprise-site h2,
+  body.enterprise-site .corporate-projects .reference-title h2,
+  body.enterprise-site .corporate-products .reference-title h2,
+  body.enterprise-site .corporate-contact h2,
+  body.enterprise-site .corporate-faq h2,
+  body.enterprise-site .enterprise-factory-content h2 { font-size: 32px; line-height: 1.5; }
+  body.enterprise-site .corporate-service-card,
+  body.enterprise-site .project-grid article { border-radius: 20px; }
+  body.enterprise-site .corporate-projects .filters { gap: 7px; }
+  body.enterprise-site .corporate-projects .filters button { padding: 10px 14px; min-height: 45px; font-size: 14px; }
+  body.enterprise-site .photo-annotation { left: 15px; bottom: 20px; padding: 21px 23px; min-width: 0; }
+  body.enterprise-site .enterprise-factory { width: calc(100% - 32px); border-radius: 24px; }
+  body.enterprise-site .enterprise-factory-visual { margin: 12px 12px 0; border-radius: 16px; }
+  body.enterprise-site .enterprise-factory-content { padding: 40px 24px 45px; }
+  body.enterprise-site .enterprise-factory-points { gap: 16px; }
+  body.enterprise-site .enterprise-factory-points h3 { font-size: 19px; }
+  body.enterprise-site .product-card { border-radius: 12px; }
+  body.enterprise-site .project-saved-grid img { border-radius: 10px; }
+  body.enterprise-site .corporate-faq-list summary { padding: 21px 47px 21px 20px; font-size: 16px; }
+  body.enterprise-site .corporate-faq-list summary:after { right: 17px; top: 18px; }
+  body.enterprise-site .corporate-faq-list details>p { padding: 0 20px 23px; }
+  body.enterprise-site .contact-dock .dock-call,
+  body.enterprise-site .contact-dock .dock-top { border-radius: 0; }
+}
+@media (max-width:360px) {
+  body.enterprise-site .corporate-projects .filters { gap: 5px; }
+  body.enterprise-site .corporate-projects .filters button { padding-inline: 11px; }
+  body.enterprise-site .enterprise-factory-content { padding-inline: 20px; }
+  body.enterprise-site .enterprise-factory-content h2 { font-size: 29px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  body.enterprise-site .corporate-service-card>img,
+  body.enterprise-site .corporate-button { transition: none; }
+}
