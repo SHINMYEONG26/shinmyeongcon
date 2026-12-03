@@ -1,0 +1,9 @@
+/* Frame the supplied square building photos separately from the wide banners. */
+body.enterprise-site .hero-intro .hero-slide.hero-project-photo {
+  background-position: center 28%;
+}
+@media (max-width: 760px) {
+  body.enterprise-site .hero-intro .hero-slide.hero-project-photo {
+    background-position: center center;
+  }
+}
