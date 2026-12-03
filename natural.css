@@ -94,10 +94,11 @@ body.enterprise-site .reference-utility { border-bottom: 0; }
 body.enterprise-site .utility-card { border-right: 0; border-radius: 18px; }
 body.enterprise-site .utility-card:hover,
 body.enterprise-site .utility-card:focus-visible { background: #f1f6f3; }
-body.enterprise-site .utility-card .utility-symbol { color: #8b9d7f; }
+body.enterprise-site .utility-card .utility-symbol { width: 56px; height: 56px; color: #7d9173; }
+body.enterprise-site .utility-card .utility-symbol svg { width: 50px; height: 50px; stroke-width: 1.45; }
 body.enterprise-site .corporate-strengths { border-bottom-color: #edf1ed; }
-body.enterprise-site .corporate-strengths .company-strength { border-color: #edf1ed; }
-body.enterprise-site .corporate-strengths svg { color: #83977b; }
+body.enterprise-site .corporate-strengths .company-strength { border-color: #edf1ed; grid-template-columns: 50px minmax(0,1fr); column-gap: 18px; }
+body.enterprise-site .corporate-strengths svg { width: 46px; height: 46px; color: #70896a; stroke-width: 1.45; }
 
 /* Generous photos and gentle edges replace the rigid rectangular panels. */
 body.enterprise-site .corporate-service-card,
@@ -223,11 +224,20 @@ body.enterprise-site .company-assurance,
 body.enterprise-site .service-catalog-link { border-radius: 24px; background: #f1f6f3; }
 
 @media (min-width:761px) and (max-width:1000px) {
+  body.enterprise-site .utility-card .utility-symbol { width: 48px; height: 48px; }
+  body.enterprise-site .utility-card .utility-symbol svg { width: 44px; height: 44px; }
+  body.enterprise-site .corporate-strengths .company-strength { grid-template-columns: 44px minmax(0,1fr); column-gap: 12px; }
+  body.enterprise-site .corporate-strengths svg { width: 40px; height: 40px; }
   body.enterprise-site .hero h1 { font-size: 62px !important; }
   body.enterprise-site .enterprise-factory-visual { margin: 18px 18px 0; }
   body.enterprise-site .enterprise-factory-content { padding: 55px 40px; }
 }
 @media (max-width:760px) {
+  body.enterprise-site .corporate-strengths .company-strength,
+  body.enterprise-site .corporate-strengths .company-strength:first-child { grid-template-columns: 36px minmax(0,1fr); column-gap: 10px; }
+  body.enterprise-site .corporate-strengths svg { width: 34px; height: 34px; }
+  body.enterprise-site .corporate-strengths .company-strength strong { font-size: 18px; line-height: 1.55; }
+  body.enterprise-site .corporate-strengths .company-strength span { font-size: 12px; line-height: 1.75; margin-top: 3px; }
   body.enterprise-site .corporate-company-detail .company-factory-visual { background: transparent; }
   body.enterprise-site .corporate-company-detail .company-factory-feature .company-factory-statement h3 { color: var(--ink); }
   body.enterprise-site .corporate-company-detail .company-factory-feature .company-kicker { color: #6a7d62; }
@@ -265,6 +275,10 @@ body.enterprise-site .service-catalog-link { border-radius: 24px; background: #f
   body.enterprise-site .contact-dock .dock-top { border-radius: 0; }
 }
 @media (max-width:360px) {
+  body.enterprise-site .corporate-strengths .company-strength,
+  body.enterprise-site .corporate-strengths .company-strength:first-child { grid-template-columns: 32px minmax(0,1fr); column-gap: 8px; }
+  body.enterprise-site .corporate-strengths svg { width: 30px; height: 30px; }
+  body.enterprise-site .corporate-strengths .company-strength strong { font-size: 16px; }
   body.enterprise-site .corporate-projects .filters { gap: 5px; }
   body.enterprise-site .corporate-projects .filters button { padding-inline: 11px; }
   body.enterprise-site .enterprise-factory-content { padding-inline: 20px; }
