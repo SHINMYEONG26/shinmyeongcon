@@ -23,8 +23,8 @@
   for(const product of shown){
    const card=document.createElement('article');card.className='product-card';const href='product.html?id='+encodeURIComponent(product.id);
    const imageWrap=document.createElement('a');imageWrap.className='product-image-wrap';imageWrap.href=href;imageWrap.setAttribute('aria-label',product.title+' 상세 보기');
-   const image=new Image();image.className='product-image';image.src=product.url;image.alt=product.title+(product.is_ai?' · AI 생성 예시':' · 제품 사진');image.loading='lazy';
-   const kind=document.createElement('span');kind.className='product-kind';kind.textContent=product.is_ai?'AI 생성 예시':'제품 사진';imageWrap.append(image,kind);
+   const image=new Image();image.className='product-image';image.src=product.url;image.alt=product.title+(product.is_ai?' · 참고 예시':' · 제품 사진');image.loading='lazy';
+   const kind=document.createElement('span');kind.className='product-kind';kind.textContent=product.is_ai?'참고 예시':'제품 사진';imageWrap.append(image,kind);
    const body=document.createElement('div');body.className='product-body';const category=document.createElement('span');category.className='product-category';category.textContent=catalogLabels[product.category];
    const title=document.createElement('h3'),titleLink=document.createElement('a');titleLink.href=href;titleLink.textContent=product.title;title.append(titleLink);
    const description=document.createElement('p');description.className='product-description';description.textContent=product.description;

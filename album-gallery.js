@@ -36,7 +36,7 @@
   };
   const categories=categoryMap[slug]||[slug];
   const originalHeading=heading?.textContent||'';
-  const kind=a=>a.isAi?'AI 생성 예시 · 실제 현장 아님':'실제 시공사진';
+  const kind=a=>a.isAi?'참고 예시 · 실제 현장 아님':'실제 시공사진';
 
   const back=make('a','← 현장 목록');
   back.href=location.pathname;
@@ -95,7 +95,7 @@
 
     if(heading)heading.textContent=album?album.name:originalHeading;
     if(intro)intro.textContent=album?'이 현장의 시공 전·중·후 사진을 함께 확인하세요.':'현장 대표사진을 누르면 해당 현장 사진만 볼 수 있습니다.';
-    if(notice)notice.textContent=album?kind(album):'실제 시공현장과 AI 생성 예시는 구분하여 안내합니다.';
+    if(notice)notice.textContent=album?kind(album):'실제 시공현장과 참고 예시는 구분하여 안내합니다.';
     status.textContent=album?album.photos.length+'장':groups.length?groups.length+'개 현장':'아직 등록된 시공사진이 없습니다.';
 
     const items=album?album.photos:groups;

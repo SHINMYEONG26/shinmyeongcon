@@ -62,7 +62,7 @@
  const card=document.createElement('section');card.className='admin-album';card.dataset.albumKey=album.orderKey;
  const header=document.createElement('div');header.className='admin-album-header';
  const coverImg=document.createElement('img');coverImg.src=album.cover.url;coverImg.alt=album.name+' 대표사진';coverImg.loading='lazy';
- const info=document.createElement('div'),title=document.createElement('h3'),count=document.createElement('p'),toggle=document.createElement('button');title.textContent=album.name;count.textContent=album.photos.length+'장 · '+(album.isAi?'AI 생성 예시':'실제 시공사진');
+ const info=document.createElement('div'),title=document.createElement('h3'),count=document.createElement('p'),toggle=document.createElement('button');title.textContent=album.name;count.textContent=album.photos.length+'장 · '+(album.isAi?'참고 예시':'실제 시공사진');
  toggle.type='button';toggle.className='secondary';toggle.textContent=openAlbums.has(album.orderKey)?'사진 접기':'사진 보기';toggle.setAttribute('aria-expanded',String(openAlbums.has(album.orderKey)));toggle.addEventListener('click',()=>{openAlbums.has(album.orderKey)?openAlbums.delete(album.orderKey):openAlbums.add(album.orderKey);renderLibrary();});
  info.append(title,count,toggle);header.append(window.SitePhotoFraming?SitePhotoFraming.frame(coverImg,album.cover.id):coverImg,info);
  const controls=document.createElement('div');controls.className='album-order-controls';const pos=orderGroups.indexOf(album);
@@ -74,7 +74,7 @@
         const figure = document.createElement('figure'), img = document.createElement('img'), caption = document.createElement('figcaption');
         figure.dataset.photoId=photo.id;
         img.src = photo.url; img.alt = SiteAlbums.parse(photo).site; img.loading = 'lazy';
-        caption.textContent = `${SiteAlbums.parse(photo).caption || album.name} · ${photo.is_ai ? 'AI 생성 예시' : '실제 시공사진'}`;
+        caption.textContent = `${SiteAlbums.parse(photo).caption || album.name} · ${photo.is_ai ? '참고 예시' : '실제 시공사진'}`;
         const remove = document.createElement('button');
         remove.type = 'button'; remove.className = 'delete-photo'; remove.textContent = '삭제';
         remove.disabled = busy || Boolean(window.adminOperationBusy);

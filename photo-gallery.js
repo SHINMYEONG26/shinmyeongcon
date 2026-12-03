@@ -12,7 +12,7 @@
         const link = document.createElement('a');
         link.href = photo.url; link.target = '_blank'; link.rel = 'noopener';
         const image = document.createElement('img');
-        const kind = photo.is_ai ? 'AI 생성 예시 · 실제 시공사진 아님' : '실제 시공사진';
+        const kind = photo.is_ai ? '참고 예시 · 실제 시공사진 아님' : '실제 시공사진';
         image.src = photo.url; image.alt = `${photo.title} · ${kind}`; image.loading = 'lazy';
         const caption = document.createElement('figcaption');
         caption.textContent = `${photo.title} · ${kind}`;

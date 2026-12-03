@@ -12,7 +12,7 @@
     const image = figure.querySelector('img'), caption = figure.querySelector('figcaption');
     const source = image.getAttribute('src');
     const text = caption.textContent;
-    return {key:`${page}:${source}`,category,source,title:caption.childNodes[0]?.textContent.trim() || image.alt,isAi:text.includes('AI') ? true : null};
+    return {key:`${page}:${source}`,category,source,title:caption.childNodes[0]?.textContent.trim() || image.alt,isAi:(figure.dataset.exampleImage==='true' || text.includes('AI')) ? true : null};
   });
   let photos = [], overrides = [], samplesAvailable = false, admin = false, busy = false;
   let authVersion = 0, loadVersion = 0, selected = [], previewUrls = [], editing = null, editUrl = null, editTrigger = null;
@@ -23,7 +23,7 @@
   panel.innerHTML=`<div class="manager-heading"><h2>이 분야 사진 관리</h2><button type="button" data-close aria-label="사진 관리 닫기">×</button></div>
     <div data-login><p>기존 관리자 계정으로 로그인하면 사진 추가·수정·삭제를 할 수 있습니다.</p><form data-login-form><div class="manager-row"><label>이메일<input name="email" type="email" autocomplete="username" required></label><label>비밀번호<input name="password" type="password" autocomplete="current-password" required></label></div><div class="manager-buttons"><button type="submit">관리자 로그인</button></div></form></div>
     <div data-admin hidden><div class="manager-account"><span>관리자 로그인 상태</span><div class="manager-buttons"><button type="button" class="secondary" data-refresh>새로고침</button><button type="button" class="secondary" data-logout>로그아웃</button></div></div><p data-category></p>
-    <form data-upload-form><fieldset><div class="manager-row"><label>사진 설명<input name="title" maxlength="80" placeholder="예: 공장 지붕 칼라강판 마감"></label><label>사진 종류<select name="kind" required><option value="">선택해 주세요</option><option value="actual">실제 시공사진</option><option value="ai">AI 생성 예시</option></select></label></div><label>추가할 사진<input name="photos" type="file" accept="image/jpeg,image/png,image/webp" multiple required><span class="manager-file-help">JPG · PNG · WEBP / 사진당 8MB 이하 / 한 번에 최대 10장</span></label><div class="manager-preview"></div><div class="manager-buttons"><button type="submit">이 분야에 사진 추가</button></div></fieldset></form>
+    <form data-upload-form><fieldset><div class="manager-row"><label>사진 설명<input name="title" maxlength="80" placeholder="예: 공장 지붕 칼라강판 마감"></label><label>사진 종류<select name="kind" required><option value="">선택해 주세요</option><option value="actual">실제 시공사진</option><option value="ai">참고 예시</option></select></label></div><label>추가할 사진<input name="photos" type="file" accept="image/jpeg,image/png,image/webp" multiple required><span class="manager-file-help">JPG · PNG · WEBP / 사진당 8MB 이하 / 한 번에 최대 10장</span></label><div class="manager-preview"></div><div class="manager-buttons"><button type="submit">이 분야에 사진 추가</button></div></fieldset></form>
     <p class="manager-setup" hidden>기본 안내사진까지 수정·삭제하려면 함께 제공된 Supabase 설정 SQL을 한 번 적용해 주세요.</p><div class="hidden-samples" hidden><h3>삭제한 기본 안내사진</h3><div data-hidden-list></div></div></div>`;
   const status = document.createElement('p');status.className='manager-status';status.hidden=true;status.setAttribute('role','status');status.setAttribute('aria-live','polite');
   section.before(toolbar,panel,status);
@@ -31,7 +31,7 @@
   const loginForm=panel.querySelector('[data-login-form]'), uploadForm=panel.querySelector('[data-upload-form]');
   panel.querySelector('[data-category]').textContent=`${label} 사진을 관리합니다. 아래 사진의 수정·삭제 버튼을 이용하세요.`;
   const dialog=document.createElement('dialog');dialog.className='gallery-edit';dialog.setAttribute('aria-labelledby','gallery-edit-heading');
-  dialog.innerHTML=`<div class="manager-heading"><h2 id="gallery-edit-heading">사진 수정</h2><button type="button" data-cancel aria-label="사진 수정 닫기">×</button></div><img class="edit-preview" alt="수정할 사진"><form><fieldset><label>사진 설명<input name="title" maxlength="80" required></label><label>사진 종류<select name="kind" required><option value="actual">실제 시공사진</option><option value="ai">AI 생성 예시</option><option value="guide">분야 안내용 이미지</option></select></label><label>사진 바꾸기 <span class="manager-file-help">기존 사진을 유지하려면 선택하지 마세요.</span><input name="photo" type="file" accept="image/jpeg,image/png,image/webp"></label><p class="edit-status" role="status" aria-live="polite"></p><div class="manager-buttons"><button type="submit">수정 저장</button><button type="button" class="secondary" data-cancel>취소</button></div></fieldset></form>`;
+  dialog.innerHTML=`<div class="manager-heading"><h2 id="gallery-edit-heading">사진 수정</h2><button type="button" data-cancel aria-label="사진 수정 닫기">×</button></div><img class="edit-preview" alt="수정할 사진"><form><fieldset><label>사진 설명<input name="title" maxlength="80" required></label><label>사진 종류<select name="kind" required><option value="actual">실제 시공사진</option><option value="ai">참고 예시</option><option value="guide">분야 안내용 이미지</option></select></label><label>사진 바꾸기 <span class="manager-file-help">기존 사진을 유지하려면 선택하지 마세요.</span><input name="photo" type="file" accept="image/jpeg,image/png,image/webp"></label><p class="edit-status" role="status" aria-live="polite"></p><div class="manager-buttons"><button type="submit">수정 저장</button><button type="button" class="secondary" data-cancel>취소</button></div></fieldset></form>`;
   document.body.append(dialog);
   const editForm=dialog.querySelector('form'), editStatus=dialog.querySelector('.edit-status');
   function message(text,error=false){status.textContent=text;status.classList.toggle('error',error);}
@@ -44,7 +44,7 @@
   }
   function clearPreviews(){previewUrls.forEach(URL.revokeObjectURL);previewUrls=[];panel.querySelector('.manager-preview').replaceChildren();}
   function closeEditor(){if(busy)return;dialog.close();if(editUrl)URL.revokeObjectURL(editUrl);editUrl=null;editing=null;editForm.reset();editTrigger?.focus();}
-  function kindText(isAi){return isAi===null?'분야 안내용 이미지':isAi?'AI 생성 예시 · 실제 시공사진 아님':'실제 시공사진';}
+  function kindText(isAi){return isAi===null?'분야 안내용 이미지':isAi?'참고 예시 · 실제 시공사진 아님':'실제 시공사진';}
   function currentSample(base){const row=overrides.find(x=>x.sample_key===base.key);return {...base,...(row?{title:row.title,isAi:row.is_ai,hidden:row.hidden,url:editor.imageUrl(row.storage_path)||base.source}:{}),url:(row&&editor.imageUrl(row.storage_path))||base.source,sample:true};}
   function render(){
     const fragment=document.createDocumentFragment();

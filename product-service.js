@@ -118,7 +118,7 @@
       const values=validate(category,title,description,variants,unit);await photos.requireAdmin();
       const current=await client.from('products').select('image_source,storage_path,variants').eq('id',id).single();
       if(current.error||!current.data)throw new Error('수정할 상품을 찾지 못했습니다. 새로고침해 주세요.');
-      if(!file&&current.data.image_source==='sample'&&!isAi)throw new Error('AI 예시를 실제 제품 사진으로 바꾸려면 실제 사진도 함께 선택해 주세요.');
+      if(!file&&current.data.image_source==='sample'&&!isAi)throw new Error('참고 예시를 실제 제품 사진으로 바꾸려면 실제 사진도 함께 선택해 주세요.');
       const detailImages=current.data.variants?.[0]?.__detailImages;if(detailImages?.length){if(!values.variants.length)values.variants=[{}];values.variants[0]={...values.variants[0],__detailImages:detailImages};}
       const path=file?await upload(file):null;
       const result=await client.from('products').update({...values,is_ai:Boolean(isAi),...(path?{image_source:'upload',storage_path:path}:{})}).eq('id',id).select('id').single();

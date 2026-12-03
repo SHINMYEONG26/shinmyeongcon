@@ -109,7 +109,7 @@
       if(!orderedProducts.length){el('product-library').textContent='등록된 상품이 없습니다. 위에서 첫 상품을 추가해 주세요.';return;}
       for(const [index,product] of visible.entries()){
         const figure=document.createElement('figure'),image=new Image(),caption=document.createElement('figcaption'),remove=document.createElement('button');
-        image.src=product.url;image.alt=product.title;image.loading='lazy';caption.textContent=`${categoryLabel(categoryOf(product))} · ${product.title}\n${product.is_ai?'AI 생성 예시':'제품 사진'}`;
+        image.src=product.url;image.alt=product.title;image.loading='lazy';caption.textContent=`${categoryLabel(categoryOf(product))} · ${product.title}\n${product.is_ai?'참고 예시':'제품 사진'}`;
         remove.type='button';remove.className='delete-product';remove.textContent='삭제';remove.setAttribute('aria-label',product.title+' 상품 삭제');
         remove.addEventListener('click',async()=>{
           if(window.adminOperationBusy||!confirm(`「${product.title}」 상품을 삭제할까요?\n홈페이지에서 사라지며 되돌릴 수 없습니다.`))return;
