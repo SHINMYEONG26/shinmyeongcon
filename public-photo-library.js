@@ -4,6 +4,7 @@
   const backupOrigin = 'https://shinmyeongcon.pages.dev/';
   const hashPattern = /^[0-9a-f]{64}$/i;
   const controlCharacters = /[\u0000-\u001f\u007f]/;
+  const orderSuffix = / ⟦([0-9a-z]+)\.([0-9a-z]+)\.([01])⟧$/;
   // These two photographs were verified in the existing public project gallery.
   // They supplement only a failed live listing; a successful listing owns deletions.
   const verified = [
@@ -28,6 +29,21 @@
     } catch (_) { return null; }
   }
 
+  function selectionTime(value) {
+    if (typeof value !== 'string') return null;
+    const match = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2}):(\d{2})(?:\.(\d{1,9}))?(Z|[+-]\d{2}:\d{2})$/.exec(value);
+    if (!match) return null;
+    const [, year, month, day, hour, minute, second, fraction = '', zone] = match;
+    const leap = Number(year) % 4 === 0 && (Number(year) % 100 !== 0 || Number(year) % 400 === 0);
+    const days = [31, leap ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+    if (Number(month) < 1 || Number(month) > 12 || Number(day) < 1 || Number(day) > days[Number(month) - 1] ||
+        Number(hour) > 23 || Number(minute) > 59 || Number(second) > 59 ||
+        (zone !== 'Z' && (Number(zone.slice(1, 3)) > 23 || Number(zone.slice(4)) > 59))) return null;
+    const milliseconds = Date.parse(value);
+    // Keep server microseconds when several choices fall within one millisecond.
+    return Number.isFinite(milliseconds) ? { seconds: Math.floor(milliseconds / 1000), fraction: fraction.padEnd(9, '0') } : null;
+  }
+
   function normalize(row, base) {
     if (!row || typeof row !== 'object' || Array.isArray(row) ||
         typeof row.id !== 'string' || !row.id.trim() || row.id.length > 256 ||
@@ -43,6 +59,9 @@
       raw_title: row.raw_title ?? row.title, is_ai: row.is_ai,
       storage_path: row.storage_path, created_at: row.created_at, url };
     if (row.source === 'github') result.source = 'github';
+    if (row.source === 'github' && row.is_ai === false && selectionTime(row.album_cover_selected_at)) {
+      result.album_cover_selected_at = row.album_cover_selected_at;
+    }
     for (const key of ['content_sha256', 'image_sha256']) {
       if (row[key] !== undefined) {
         if (typeof row[key] !== 'string' || !hashPattern.test(row[key])) return null;
@@ -59,11 +78,38 @@
 
   function finish(rows) {
     const ids = new Set(), hashes = new Set();
-    return rows.filter(row => {
+    const unique = rows.filter(row => {
       if (ids.has(row.id) || (row.content_sha256 && hashes.has(row.content_sha256))) return false;
       ids.add(row.id);
       if (row.content_sha256) hashes.add(row.content_sha256);
       return true;
+    });
+    const albumKey = row => JSON.stringify([row.category,
+      (row.raw_title || row.title).replace(orderSuffix, '').split('｜', 1)[0].normalize('NFC').trim(), row.is_ai]);
+    const choices = new Map();
+    for (const row of unique) {
+      const time = selectionTime(row.album_cover_selected_at);
+      // The importer always encodes the selected photo's order. Never invent an
+      // album/photo order for an unrelated legacy record with no such metadata.
+      if (row.source !== 'github' || row.is_ai !== false || !time ||
+          !(orderSuffix.test(row.raw_title) || orderSuffix.test(row.title))) continue;
+      const key = albumKey(row), previous = choices.get(key);
+      if (!previous || time.seconds > previous.time.seconds ||
+          (time.seconds === previous.time.seconds && (time.fraction > previous.time.fraction ||
+            (time.fraction === previous.time.fraction && row.id > previous.row.id)))) {
+        choices.set(key, { row, time });
+      }
+    }
+    const coverTitle = (title, selected, metadata) => {
+      if (orderSuffix.test(title)) return title.replace(orderSuffix, (_, album, photo) => ` ⟦${album}.${photo}.${selected ? 1 : 0}⟧`);
+      return selected ? `${title} ⟦${metadata[1]}.${metadata[2]}.1⟧` : title;
+    };
+    return unique.map(row => {
+      const choice = choices.get(albumKey(row));
+      if (!choice) return row;
+      const selected = choice.row.id === row.id;
+      const metadata = orderSuffix.exec(choice.row.raw_title) || orderSuffix.exec(choice.row.title);
+      return { ...row, title: coverTitle(row.title, selected, metadata), raw_title: coverTitle(row.raw_title, selected, metadata) };
     }).sort((a, b) => Date.parse(b.created_at) - Date.parse(a.created_at));
   }
 

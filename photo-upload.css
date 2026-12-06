@@ -48,6 +48,9 @@ input:focus,select:focus{border-color:var(--sage)}
 .dropzone strong{font-size:17px;font-weight:650}
 .dropzone>span:last-child{font-size:14px;font-weight:400;color:var(--muted)}
 .field-help{font-size:14px;line-height:1.8;color:var(--muted);margin:13px 0 0}
+.cover-option{display:flex;align-items:flex-start;gap:11px;margin-top:20px;padding:15px 16px;background:#f1f5ed;border:1px solid #d9e3d1;border-radius:9px;cursor:pointer;font-size:15px;line-height:1.7}
+.cover-option input{width:20px;height:20px;flex:0 0 20px;margin:3px 0 0;accent-color:var(--navy);cursor:pointer}
+.cover-help{margin-top:9px}
 .status{font-size:14px;line-height:1.75;margin:12px 0 0;color:#456749;white-space:pre-line;overflow-wrap:anywhere}
 .status:empty{display:none}
 .status.is-error{color:var(--error)}

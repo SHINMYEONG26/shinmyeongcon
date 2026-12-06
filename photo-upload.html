@@ -8,8 +8,8 @@
   <title>시공사진 등록 준비 | 신명건설</title>
   <link rel="icon" href="logo-symbol.svg">
   <link rel="stylesheet" href="font.css?v=20261203-v55">
-  <link rel="stylesheet" href="photo-upload.css?v=20261203-upload-v58">
-  <script defer src="photo-upload.js?v=20261203-upload-v58"></script>
+  <link rel="stylesheet" href="photo-upload.css?v=20261206-cover-v60">
+  <script defer src="photo-upload.js?v=20261206-cover-v60"></script>
 </head>
 <body>
   <a class="skip-link" href="#upload-main">본문으로 바로가기</a>
@@ -35,12 +35,15 @@
         <div class="section-heading"><span class="section-number" aria-hidden="true">01</span><div><h2 id="site-heading">어느 현장인가요?</h2><p>실제 시공한 현장명과 공사 분야를 적어 주세요.</p></div></div>
         <div class="form-grid">
           <label for="category">공사 분야<select id="category" name="category" required><option value="composite-sheet">외벽공사</option><option value="color">지붕공사</option><option value="tent">천막</option></select></label>
-          <label for="site-name">현장명 <span class="required-note">필수</span><input id="site-name" name="site" type="text" maxlength="80" required placeholder="예: 평택 공장 외벽공사" autocomplete="off"></label>
+          <label for="site-name">현장명 <span class="required-note">필수</span><input id="site-name" name="site" type="text" maxlength="80" required placeholder="현장명 입력 또는 목록에서 선택" autocomplete="off" list="site-names" aria-describedby="site-help"></label>
         </div>
-        <p class="field-help">같은 분야·현장명으로 등록하면 기존 앨범에 사진이 추가되고, 기존 대표사진은 유지됩니다.</p>
+        <datalist id="site-names"></datalist>
+        <p class="field-help" id="site-help">기존 현장에 사진을 추가하려면 같은 공사 분야를 고르고, 홈페이지에 표시된 현장명을 그대로 입력하거나 목록에서 선택해 주세요.</p>
+        <label class="cover-option" for="replace-cover"><input id="replace-cover" name="replace-cover" type="checkbox" aria-describedby="cover-help"><span>기존 현장의 대표사진도 첫 사진으로 변경</span></label>
+        <p class="field-help cover-help" id="cover-help">선택하면 이번에 담은 첫 사진으로 대표사진을 바꿉니다. 선택하지 않으면 기존 대표사진은 유지되며, 새 현장은 첫 사진이 대표사진이 됩니다.</p>
       </section>
       <section class="panel" aria-labelledby="photos-heading">
-        <div class="section-heading"><span class="section-number" aria-hidden="true">02</span><div><h2 id="photos-heading">사진을 골라 주세요</h2><p>새 현장은 첫 사진이 대표사진입니다. 순서와 설명도 바꿀 수 있어요.</p></div></div>
+        <div class="section-heading"><span class="section-number" aria-hidden="true">02</span><div><h2 id="photos-heading">사진을 골라 주세요</h2><p id="photos-intro">새 현장은 첫 사진이 대표사진입니다. 기존 현장은 위의 변경 항목을 선택하면 바뀝니다.</p></div></div>
         <label class="dropzone" id="dropzone">
           <input id="photos" type="file" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" multiple aria-describedby="file-help">
           <span class="upload-icon" aria-hidden="true">＋</span>
@@ -49,7 +52,7 @@
         </label>
         <p class="field-help" id="file-help">JPG · PNG · WEBP / 한 장당 최대 8MB / 한 번에 최대 12장<br>긴 변 1,920px 이하의 JPG로 정리하며, 같은 사진은 한 번만 담습니다.</p>
         <p class="status" id="photo-status" role="status" aria-live="polite" aria-atomic="true"></p>
-        <div class="photos-toolbar" id="photos-toolbar" hidden><p><strong id="photo-count">0장</strong><span> · 새 현장은 첫 사진이 대표</span></p><button type="button" class="text-button" id="clear-photos">전체 비우기</button></div>
+        <div class="photos-toolbar" id="photos-toolbar" hidden><p><strong id="photo-count">0장</strong><span id="cover-summary"> · 기존 대표사진 유지</span></p><button type="button" class="text-button" id="clear-photos">전체 비우기</button></div>
         <ol class="photo-list" id="photo-list" aria-label="선택한 사진과 순서"></ol>
       </section>
       <section class="panel delivery-panel" aria-labelledby="download-heading">

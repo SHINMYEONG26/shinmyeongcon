@@ -155,3 +155,92 @@ test('a hung live listing falls back after 3 seconds without waiting indefinitel
   assert.equal((await pending).staticOnly, true);
   assert.equal(timers.size, 0);
 });
+
+const coverSelectedAt = '2026-12-06T10:20:30.123456+00:00';
+const coverBit = photo => / ⟦[0-9a-z]+\.[0-9a-z]+\.1⟧$/.test(photo.raw_title || photo.title);
+const coverIds = photos => Array.from(photos.filter(coverBit), photo => photo.id).sort();
+
+test('a GitHub cover choice overrides an old healthy live cover without changing live metadata', async () => {
+  const live = Object.freeze(row('old', { title: '현장｜기존 사진', raw_title: '현장｜기존 사진 ⟦a.3.1⟧' }));
+  const selected = Object.freeze(row('new', { source: 'github', title: '현장｜새 대표 ⟦a.4.1⟧',
+    album_cover_selected_at: coverSelectedAt }));
+  const { library } = page({ liveRows: [live], staticRows: [row('old'), selected] });
+  const result = await library.load();
+  assert.equal(result.staticOnly, false);
+  assert.deepEqual(coverIds(result.photos), ['new']);
+  const old = result.photos.find(photo => photo.id === 'old');
+  assert.equal(old.title, '현장｜기존 사진');
+  assert.equal(old.raw_title, '현장｜기존 사진 ⟦a.3.0⟧');
+  assert.equal(result.photos.find(photo => photo.id === 'new').album_cover_selected_at, coverSelectedAt);
+  assert.equal(live.raw_title, '현장｜기존 사진 ⟦a.3.1⟧');
+  assert.equal(selected.title, '현장｜새 대표 ⟦a.4.1⟧');
+});
+
+test('fallback applies one selected cover and preserves both title texts and encoded orders', async () => {
+  const old = row('old', { title: '현장｜예전 설명 ⟦2.7.1⟧', raw_title: '현장｜원본 설명 ⟦2.7.1⟧' });
+  const selected = row('selected', { source: 'github', title: '현장｜선택 사진 ⟦2.8.0⟧',
+    album_cover_selected_at: coverSelectedAt });
+  const input = JSON.stringify([old, selected]);
+  const { library } = page({ liveError: Error('402'), staticRows: [old, selected] });
+  const result = await library.load();
+  const photos = result.photos.filter(photo => ['old', 'selected'].includes(photo.id));
+  assert.deepEqual(coverIds(photos), ['selected']);
+  assert.equal(photos.find(photo => photo.id === 'old').title, '현장｜예전 설명 ⟦2.7.0⟧');
+  assert.equal(photos.find(photo => photo.id === 'old').raw_title, '현장｜원본 설명 ⟦2.7.0⟧');
+  assert.equal(photos.find(photo => photo.id === 'selected').title, '현장｜선택 사진 ⟦2.8.1⟧');
+  assert.equal(JSON.stringify([old, selected]), input);
+});
+
+test('cover grouping normalizes site Unicode and whitespace but isolates category, site and AI', async () => {
+  const selected = row('new', { source: 'github', title: '가 현장｜추가 ⟦1.2.1⟧',
+    album_cover_selected_at: coverSelectedAt });
+  const same = row('same', { title: ' 가 현장 ｜기존 ⟦1.1.1⟧' });
+  const category = row('category', { category: 'composite-sheet', storage_path: 'composite-sheet/category.jpg',
+    title: '가 현장｜다른 분야 ⟦1.1.1⟧' });
+  const site = row('site', { title: '다른 현장｜기존 ⟦1.1.1⟧' });
+  const ai = row('ai', { is_ai: true, title: '가 현장｜참고 ⟦1.1.1⟧' });
+  const noMetadata = row('plain', { title: '가 현장｜메타데이터 없음' });
+  const { library } = page({ liveRows: [same, category, site, ai, noMetadata], staticRows: [selected] });
+  const result = await library.load();
+  assert.deepEqual(coverIds(result.photos), ['ai', 'category', 'new', 'site']);
+  assert.equal(result.photos.find(photo => photo.id === 'plain').raw_title, noMetadata.title);
+  assert.equal(result.photos.find(photo => photo.id === 'same').title, ' 가 현장 ｜기존 ⟦1.1.0⟧');
+});
+
+test('invalid or ineligible selection markers are ignored rather than dropping photographs', async () => {
+  for (const marker of ['invalid', '2026-12-06', 'December 6, 2026', '2026-12-06T10:00:00',
+    '2026-02-30T10:00:00Z', '2026-12-06T24:00:00Z', '2026-12-06T10:00:00+99:00', 42, null]) {
+    const { library } = page({ liveRows: [row('old')], staticRows: [row('new', { source: 'github',
+      title: '현장｜새 사진 ⟦1.2.0⟧', album_cover_selected_at: marker })] });
+    const result = await library.load();
+    assert.deepEqual(coverIds(result.photos), ['old']);
+    assert.equal(result.photos.find(photo => photo.id === 'new').album_cover_selected_at, undefined);
+  }
+  const { library } = page({ liveRows: [row('old', { album_cover_selected_at: coverSelectedAt })],
+    staticRows: [row('ai', { source: 'github', is_ai: true, album_cover_selected_at: coverSelectedAt })] });
+  const result = await library.load();
+  assert.ok(result.photos.every(photo => photo.album_cover_selected_at === undefined));
+});
+
+test('multiple valid choices use newest microsecond timestamp then a deterministic ID tie-break', async () => {
+  const choices = [row('older', { source: 'github', title: '현장｜먼저 ⟦1.2.1⟧',
+    album_cover_selected_at: '2026-12-06T10:20:30.123455+00:00' }),
+  row('tie-a', { source: 'github', title: '현장｜동시 선택 A ⟦1.3.1⟧', album_cover_selected_at: coverSelectedAt }),
+  row('tie-z', { source: 'github', title: '현장｜동시 선택 Z ⟦1.4.1⟧', album_cover_selected_at: coverSelectedAt })];
+  for (const rows of [choices, choices.slice().reverse()]) {
+    const { library } = page({ liveRows: [row('old')], staticRows: rows });
+    assert.deepEqual(coverIds((await library.load()).photos), ['tie-z']);
+  }
+});
+
+test('a future cover choice is adopted on the next page load while existing page stays cached', async () => {
+  const first = row('first', { source: 'github', title: '현장｜첫 선택 ⟦1.2.1⟧',
+    album_cover_selected_at: coverSelectedAt });
+  const firstPage = page({ liveRows: [row('old')], staticRows: [first] });
+  assert.deepEqual(coverIds((await firstPage.library.load()).photos), ['first']);
+  const future = row('future', { source: 'github', title: '현장｜다음 선택 ⟦1.3.1⟧',
+    album_cover_selected_at: '2026-12-06T10:20:30.123457+00:00' });
+  const nextPage = page({ liveRows: [row('old')], staticRows: [first, future] });
+  assert.deepEqual(coverIds((await nextPage.library.load()).photos), ['future']);
+  assert.deepEqual(coverIds((await firstPage.library.load()).photos), ['first']);
+});

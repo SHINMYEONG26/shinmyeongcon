@@ -59,6 +59,7 @@ class Package:
     category: str
     site: str
     photos: tuple[Photo, ...]
+    replace_cover: bool = False
 
 
 def text(value: object, limit: int, field: str, *, empty: bool = False) -> str:
@@ -161,7 +162,7 @@ def read_package(path: Path) -> Package:
                 raise ValidationError("ZIP is missing manifest.json")
             manifest = json.loads(read_member(archive, names["manifest.json"], MAX_MANIFEST_BYTES).decode("utf-8"),
                                   object_pairs_hook=no_duplicate_keys)
-            if not isinstance(manifest, dict) or set(manifest) - {"version", "site", "category", "created_at", "photos"}:
+            if not isinstance(manifest, dict) or set(manifest) - {"version", "site", "category", "created_at", "photos", "replace_cover"}:
                 raise ValidationError("Manifest has unsupported fields")
             if type(manifest.get("version")) is not int or manifest["version"] != 1:
                 raise ValidationError("Unsupported manifest version")
@@ -169,6 +170,9 @@ def read_package(path: Path) -> Package:
             category = manifest.get("category")
             if not isinstance(category, str) or category not in CATEGORIES:
                 raise ValidationError("Unsupported photo category")
+            replace_cover = manifest.get("replace_cover", False)
+            if type(replace_cover) is not bool:
+                raise ValidationError("replace_cover must be a boolean")
             if "created_at" in manifest:
                 stamp = manifest["created_at"]
                 if not isinstance(stamp, str) or len(stamp) > 40:
@@ -198,7 +202,7 @@ def read_package(path: Path) -> Package:
                 used.add(filename)
             if set(names) != used:
                 raise ValidationError("ZIP contains unlisted photos")
-            return Package(path, category, site, tuple(photos))
+            return Package(path, category, site, tuple(photos), replace_cover)
     except (zipfile.BadZipFile, UnicodeError, json.JSONDecodeError, RuntimeError, EOFError) as error:
         raise ValidationError("ZIP or manifest is damaged") from error
 
@@ -234,6 +238,28 @@ def row_metadata(row: dict) -> tuple[str, int, int, bool]:
             bool(match and match[3] == "1"))
 
 
+def in_album(row: dict, package: Package) -> bool:
+    return (row.get("category") == package.category and row.get("is_ai") is False
+            and row_metadata(row)[0] == package.site)
+
+
+def select_cover(rows: list[dict], selected: dict, package: Package, stamp: str) -> None:
+    # Imported rows always have an order suffix. Refuse an ambiguous manually
+    # edited record instead of guessing its album/photo order or changing captions.
+    if not ORDER_SUFFIX.search(str(selected.get("raw_title") or selected.get("title") or "")):
+        raise ValidationError("The selected photo has no valid album ordering metadata")
+    for row in rows:
+        if not in_album(row, package):
+            continue
+        row.pop("album_cover_selected_at", None)
+        for field in ("title", "raw_title"):
+            value = row.get(field)
+            match = ORDER_SUFFIX.search(value) if isinstance(value, str) else None
+            if match:
+                row[field] = value[:match.start(3)] + ("1" if row is selected else "0") + value[match.end(3):]
+    selected["album_cover_selected_at"] = stamp
+
+
 def process_inbox(root: Path, *, remove_archives: bool = True) -> dict[str, int]:
     root = root.resolve(strict=True)
     inbox = safe_path(root, "photo-inbox")
@@ -252,25 +278,37 @@ def process_inbox(root: Path, *, remove_archives: bool = True) -> dict[str, int]
     rows = json.loads(index.read_text(encoding="utf-8"))
     if not isinstance(rows, list) or any(not isinstance(row, dict) for row in rows):
         raise ValidationError("Gallery index must be an array of records")
-    known = {row["content_sha256"] for row in rows if isinstance(row.get("content_sha256"), str)}
+    known_rows: dict[str, list[dict]] = {}
+    for row in rows:
+        digest = row.get("content_sha256")
+        if isinstance(digest, str):
+            known_rows.setdefault(digest, []).append(row)
     for row in rows:
         url = row.get("url", "")
         if isinstance(url, str) and LOCAL_IMAGE.fullmatch(url):
             existing = safe_path(root, url)
             if existing.is_file() and existing.stat().st_size <= MAX_PHOTO_BYTES:
-                known.add(hashlib.sha256(existing.read_bytes()).hexdigest())
+                digest = hashlib.sha256(existing.read_bytes()).hexdigest()
+                known_rows.setdefault(digest, []).append(row)
     outputs: dict[str, bytes] = {}
     added = duplicates = 0
+    index_changed = False
     stamp = datetime.now(timezone.utc).isoformat(timespec="microseconds")
     for package in packages:
         metadata = [(row, row_metadata(row)) for row in rows]
         matching = [(row, meta) for row, meta in metadata
-                    if row.get("category") == package.category and row.get("is_ai") is False and meta[0] == package.site]
+                    if in_album(row, package)]
         album_order = matching[0][1][1] if matching else max((meta[1] for _, meta in metadata), default=0) + 1
         next_order = max((meta[2] for _, meta in matching), default=0) + 1
-        for photo in package.photos:
-            if photo.source_sha256 in known:
+        selected = None
+        for photo_index, photo in enumerate(package.photos):
+            if photo.source_sha256 in known_rows:
                 duplicates += 1
+                if package.replace_cover and photo_index == 0:
+                    selected = next((row for row in known_rows[photo.source_sha256]
+                                     if row.get("source") == "github" and in_album(row, package)), None)
+                    if selected is None:
+                        raise ValidationError("The selected cover photo already belongs to another album or photo source")
                 continue
             storage = f"{package.category}/{photo.source_sha256}.jpg"
             url = f"gallery-media/{storage}"
@@ -279,18 +317,25 @@ def process_inbox(root: Path, *, remove_archives: bool = True) -> dict[str, int]
                 raise ValidationError("Refusing to overwrite an existing gallery image")
             title = (f"{package.site}｜{photo.caption} ⟦{base36(album_order)}."
                      f"{base36(next_order)}.{1 if not matching and next_order == 1 else 0}⟧")
-            rows.append({"id": str(uuid.uuid5(uuid.NAMESPACE_URL, "shinmyeong-photo:" + photo.source_sha256)),
-                         "category": package.category, "title": title, "raw_title": title,
-                         "is_ai": False, "source": "github", "storage_path": storage, "url": url,
-                         "created_at": stamp, "content_sha256": photo.source_sha256,
-                         "image_sha256": hashlib.sha256(photo.jpeg).hexdigest()})
+            row = {"id": str(uuid.uuid5(uuid.NAMESPACE_URL, "shinmyeong-photo:" + photo.source_sha256)),
+                   "category": package.category, "title": title, "raw_title": title,
+                   "is_ai": False, "source": "github", "storage_path": storage, "url": url,
+                   "created_at": stamp, "content_sha256": photo.source_sha256,
+                   "image_sha256": hashlib.sha256(photo.jpeg).hexdigest()}
+            rows.append(row)
             outputs[url] = photo.jpeg
-            known.add(photo.source_sha256)
+            known_rows.setdefault(photo.source_sha256, []).append(row)
+            if package.replace_cover and photo_index == 0:
+                selected = row
             added += 1
+            index_changed = True
             next_order += 1
+        if package.replace_cover:
+            select_cover(rows, selected, package, stamp)
+            index_changed = True
     # Stage on the same filesystem. All image publication precedes the one atomic
     # index swap. A failure can leave an unreferenced new image, never a broken row.
-    if added:
+    if index_changed:
         with tempfile.TemporaryDirectory(prefix=".photo-stage-", dir=root) as staging:
             stage = Path(staging)
             staged_index = stage / "gallery-static.json"

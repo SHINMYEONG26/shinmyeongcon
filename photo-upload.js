@@ -11,6 +11,10 @@
   const form = document.getElementById('photo-form');
   const category = document.getElementById('category');
   const site = document.getElementById('site-name');
+  const siteNames = document.getElementById('site-names');
+  const replaceCover = document.getElementById('replace-cover');
+  const coverSummary = document.getElementById('cover-summary');
+  const photosIntro = document.getElementById('photos-intro');
   const fileInput = document.getElementById('photos');
   const dropzone = document.getElementById('dropzone');
   const list = document.getElementById('photo-list');
@@ -27,6 +31,7 @@
   let busy = false;
   let nextId = 1;
   let packageReady = false;
+  let existingSites = [];
 
   function setStatus(element, message, error = false) {
     element.textContent = message;
@@ -56,6 +61,7 @@
     clearButton.disabled = busy;
     site.disabled = busy;
     category.disabled = busy;
+    replaceCover.disabled = busy;
     dropzone.classList.toggle('is-busy', busy);
     dropzone.setAttribute('aria-busy', String(busy));
     list.setAttribute('aria-busy', String(busy));
@@ -64,9 +70,11 @@
     });
     toolbar.hidden = !photos.length;
     count.textContent = `${photos.length}장`;
+    coverSummary.textContent = replaceCover.checked ? ' · 기존 현장도 첫 사진으로 대표 변경' : ' · 기존 대표사진 유지';
+    photosIntro.textContent = replaceCover.checked ? '첫 사진으로 대표사진을 변경합니다. 원하는 사진의 ‘대표로’를 누르면 맨 앞으로 옮겨집니다.' : '새 현장은 첫 사진이 대표사진입니다. 기존 현장은 위의 변경 항목을 선택하면 바뀝니다.';
     if (hasSite && photos.length) {
       const totalBytes = photos.reduce((sum, photo) => sum + photo.blob.size, 0);
-      summary.textContent = `${CATEGORY_LABELS[category.value]} · ${site.value.trim()} · 사진 ${photos.length}장 (약 ${formatSize(totalBytes)})`;
+      summary.textContent = `${CATEGORY_LABELS[category.value]} · ${site.value.trim()} · 사진 ${photos.length}장 (약 ${formatSize(totalBytes)}) · ${replaceCover.checked ? '기존 대표사진도 첫 사진으로 변경' : '기존 대표사진 유지'}`;
     } else {
       summary.textContent = '현장명과 사진을 입력하면 사진 묶음을 만들 수 있습니다.';
     }
@@ -74,6 +82,22 @@
 
   function formatSize(bytes) {
     return bytes < 1024 * 1024 ? `${Math.max(1, Math.round(bytes / 1024))}KB` : `${(bytes / (1024 * 1024)).toFixed(1)}MB`;
+  }
+
+  function refreshSiteSuggestions() {
+    const names = new Set();
+    for (const row of existingSites) {
+      if (!row || row.category !== category.value || row.is_ai !== false) continue;
+      const title = row.raw_title || row.title;
+      if (typeof title !== 'string') continue;
+      const name = title.replace(/ ⟦([0-9a-z]+)\.([0-9a-z]+)\.([01])⟧$/, '').split('｜', 1)[0].normalize('NFC').trim();
+      if (name && name.length <= 80 && !INVALID_TEXT.test(name)) names.add(name);
+    }
+    siteNames.replaceChildren(...Array.from(names).sort((a, b) => a.localeCompare(b, 'ko')).map(name => {
+      const option = document.createElement('option');
+      option.value = name;
+      return option;
+    }));
   }
 
   function element(tag, className, text) {
@@ -105,7 +129,7 @@
       image.width = photo.width;
       image.height = photo.height;
       imageWrap.append(image);
-      if (index === 0) imageWrap.append(element('span', 'cover-label', '대표사진'));
+      if (index === 0) imageWrap.append(element('span', 'cover-label', replaceCover.checked ? '대표로 변경' : '첫 사진'));
       const info = element('div', 'photo-info');
       const name = element('p', 'photo-name');
       name.append(element('strong', '', `${index + 1}. ${photo.name}`), element('span', '', formatSize(photo.blob.size)));
@@ -123,7 +147,7 @@
       actions.append(
         actionButton('앞으로', 'up', photo, index, index === 0),
         actionButton('뒤로', 'down', photo, index, index === photos.length - 1),
-        actionButton('대표로', 'cover', photo, index, index === 0),
+        actionButton(replaceCover.checked ? '대표로' : '첫 사진으로', 'cover', photo, index, index === 0),
         actionButton('삭제', 'remove', photo, index)
       );
       info.append(name, captionLabel, actions);
@@ -300,6 +324,18 @@
     return new Blob([...localParts, ...centralParts, end], { type: 'application/zip' });
   }
 
+  function buildManifest({ site, category, createdAt, photos, replaceCover = false }) {
+    const manifest = {
+      version: 1,
+      site: site.trim(),
+      category,
+      created_at: createdAt,
+      photos: photos.map(photo => ({ file: `photos/${photo.sha256}.jpg`, caption: photo.caption.trim(), sha256: photo.sha256 }))
+    };
+    if (replaceCover === true) manifest.replace_cover = true;
+    return manifest;
+  }
+
   form.addEventListener('submit', async event => {
     event.preventDefault();
     if (busy || !photos.length || !site.value.trim()) return;
@@ -311,13 +347,7 @@
       // Let the button and progress text paint before computing ZIP checksums.
       await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
       const createdAt = new Date().toISOString();
-      const manifest = {
-        version: 1,
-        site: site.value.trim(),
-        category: category.value,
-        created_at: createdAt,
-        photos: photos.map(photo => ({ file: `photos/${photo.sha256}.jpg`, caption: photo.caption.trim(), sha256: photo.sha256 }))
-      };
+      const manifest = buildManifest({ site: site.value, category: category.value, createdAt, photos, replaceCover: replaceCover.checked });
       const manifestBytes = new TextEncoder().encode(`${JSON.stringify(manifest, null, 2)}\n`);
       const entries = [{ name: 'manifest.json', bytes: manifestBytes }, ...photos.map(photo => ({ name: `photos/${photo.sha256}.jpg`, bytes: photo.bytes }))];
       const zip = makeZip(entries);
@@ -359,7 +389,8 @@
   }));
   dropzone.addEventListener('drop', event => addPhotos(Array.from(event.dataTransfer?.files || [])));
   site.addEventListener('input', () => { validateSite(); invalidatePackage(); });
-  category.addEventListener('change', invalidatePackage);
+  category.addEventListener('change', () => { refreshSiteSuggestions(); invalidatePackage(); });
+  replaceCover.addEventListener('change', () => { invalidatePackage(); renderPhotos(); });
   list.addEventListener('input', event => {
     const input = event.target.closest('[data-caption-id]');
     if (!input || busy) return;
@@ -382,7 +413,7 @@
     } else if (action === 'cover' && index > 0) {
       const [cover] = photos.splice(index, 1);
       photos.unshift(cover);
-      setStatus(photoStatus, '선택한 사진을 맨 앞으로 옮겨 대표사진으로 정했습니다.');
+      setStatus(photoStatus, replaceCover.checked ? '선택한 사진을 맨 앞으로 옮겼습니다. GitHub에 등록하면 이 사진으로 대표사진을 바꿉니다.' : '선택한 사진을 맨 앞으로 옮겼습니다. 기존 현장의 대표사진을 바꾸려면 위의 변경 항목을 선택해 주세요.');
     } else if (action === 'up' && index > 0) {
       [photos[index - 1], photos[index]] = [photos[index], photos[index - 1]];
       setStatus(photoStatus, `사진을 ${index}번째로 옮겼습니다.`);
@@ -404,4 +435,10 @@
     fileInput.focus();
   });
   refreshControls();
+  const suggestionOptions = { cache: 'no-store' };
+  if (typeof AbortSignal !== 'undefined' && typeof AbortSignal.timeout === 'function') suggestionOptions.signal = AbortSignal.timeout(8000);
+  fetch('./gallery-static.json', suggestionOptions)
+    .then(response => response.ok ? response.json() : [])
+    .then(rows => { if (Array.isArray(rows)) { existingSites = rows; refreshSiteSuggestions(); } })
+    .catch(() => { /* Suggestions are optional; free entry always remains available. */ });
 })();

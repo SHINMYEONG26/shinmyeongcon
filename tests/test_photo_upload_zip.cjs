@@ -18,8 +18,8 @@ const start = source.indexOf('  const crcTable =');
 const end = source.indexOf("  form.addEventListener('submit'", start);
 assert.ok(start >= 0 && end > start, 'Locate the actual frontend ZIP helpers without executing the UI');
 const zipContext = vm.createContext({ Blob, TextEncoder });
-vm.runInContext(`${source.slice(start, end)}\nglobalThis.zipTools = { makeZip, crc32 };`, zipContext, { timeout: 1000 });
-const { makeZip, crc32 } = zipContext.zipTools;
+vm.runInContext(`${source.slice(start, end)}\nglobalThis.zipTools = { makeZip, crc32, buildManifest };`, zipContext, { timeout: 1000 });
+const { makeZip, crc32, buildManifest } = zipContext.zipTools;
 const sha256 = bytes => crypto.createHash('sha256').update(bytes).digest('hex');
 
 function runPython(args) {
@@ -55,13 +55,13 @@ test('actual frontend ZIP imports real JPEGs with Korean captions, order and cov
       return { bytes, digest, filename: `photos/${digest}.jpg`, caption: captions[index] };
     });
     assert.notEqual(photos[0].digest, photos[1].digest, 'Use two distinct existing JPEGs');
-    const manifest = {
-      version: 1,
+    const manifest = buildManifest({
       site: '한글 사진 ZIP 연동검사 현장',
       category: 'composite-sheet',
-      created_at: '2026-12-03T06:00:00.000Z',
-      photos: photos.map(photo => ({ file: photo.filename, caption: photo.caption, sha256: photo.digest }))
-    };
+      createdAt: '2026-12-03T06:00:00.000Z',
+      photos: photos.map(photo => ({ caption: photo.caption, sha256: photo.digest }))
+    });
+    assert.equal(Object.hasOwn(manifest, 'replace_cover'), false, 'Unchecked cover option keeps the compatible default manifest');
     const archive = makeZip([
       { name: 'manifest.json', bytes: new TextEncoder().encode(`${JSON.stringify(manifest, null, 2)}\n`) },
       ...photos.map(photo => ({ name: photo.filename, bytes: photo.bytes }))
@@ -137,6 +137,84 @@ with zipfile.ZipFile(sys.argv[1]) as archive:
       assert.equal(photo.isCover, index === 0);
       assert.equal(photo.content_sha256, photos[index].digest);
     });
+  } finally {
+    const resolvedTempRoot = path.resolve(tempRoot);
+    assert.equal(path.dirname(resolvedTempRoot), path.resolve(os.tmpdir()));
+    assert.ok(path.basename(resolvedTempRoot).startsWith('shinmyeong-frontend-zip-'));
+    fs.rmSync(resolvedTempRoot, { recursive: true, force: true });
+    protectedFiles.forEach(file => assert.equal(sha256(fs.readFileSync(path.join(root, file))), before.get(file), `${file} remains unchanged`));
+  }
+});
+
+test('checked frontend cover option appends a new photo and replaces the existing cover', { timeout: 60000 }, async () => {
+  const fixtures = ['assets/corporate/exterior.jpg', 'assets/corporate/latest-exterior.jpg'];
+  const protectedFiles = [...fixtures, 'gallery-static.json'];
+  const before = new Map(protectedFiles.map(file => [file, sha256(fs.readFileSync(path.join(root, file)))]));
+  const tempRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'shinmyeong-frontend-zip-'));
+  try {
+    const inbox = path.join(tempRoot, 'photo-inbox');
+    fs.mkdirSync(inbox);
+    fs.writeFileSync(path.join(tempRoot, 'gallery-static.json'), '[]\n');
+    const photos = fixtures.map((fixture, index) => {
+      const bytes = fs.readFileSync(path.join(root, fixture));
+      return { bytes, sha256: sha256(bytes), caption: index === 0 ? '기존 대표사진' : '새로 선택한 대표사진' };
+    });
+    const makePackage = async (photo, replaceCover, filename) => {
+      const manifest = buildManifest({
+        site: '기존 현장 대표사진 변경 검사', category: 'composite-sheet',
+        createdAt: '2026-12-06T06:00:00.000Z', photos: [photo], replaceCover
+      });
+      const zip = makeZip([
+        { name: 'manifest.json', bytes: new TextEncoder().encode(`${JSON.stringify(manifest, null, 2)}\n`) },
+        { name: manifest.photos[0].file, bytes: photo.bytes }
+      ]);
+      const archivePath = path.join(inbox, filename);
+      fs.writeFileSync(archivePath, Buffer.from(await zip.arrayBuffer()));
+      return { manifest, archivePath };
+    };
+    const initial = await makePackage(photos[0], false, 'initial.zip');
+    assert.equal(Object.hasOwn(initial.manifest, 'replace_cover'), false);
+    assert.deepEqual(runPython([path.join(root, 'scripts', 'process_photo_inbox.py'), '--root', tempRoot]),
+      { added: 1, duplicates: 0, packages: 1 });
+    const initialRows = JSON.parse(fs.readFileSync(path.join(tempRoot, 'gallery-static.json'), 'utf8'));
+    const originalPhotoPath = path.join(tempRoot, ...initialRows[0].url.split('/'));
+    const originalPhotoHash = sha256(fs.readFileSync(originalPhotoPath));
+
+    const replacement = await makePackage(photos[1], true, 'replace-cover.zip');
+    assert.equal(replacement.manifest.replace_cover, true);
+    const inspected = runPython(['-c', String.raw`
+import json, sys, zipfile
+with zipfile.ZipFile(sys.argv[1]) as archive:
+    assert archive.testzip() is None
+    manifest = json.loads(archive.read('manifest.json').decode('utf-8'))
+    assert manifest['replace_cover'] is True
+    print(json.dumps({'replace_cover': manifest['replace_cover'], 'photos': len(manifest['photos'])}))
+`, replacement.archivePath]);
+    assert.deepEqual(inspected, { replace_cover: true, photos: 1 });
+    assert.deepEqual(runPython([path.join(root, 'scripts', 'process_photo_inbox.py'), '--root', tempRoot]),
+      { added: 1, duplicates: 0, packages: 1 });
+    const rows = JSON.parse(fs.readFileSync(path.join(tempRoot, 'gallery-static.json'), 'utf8'));
+    assert.equal(rows.length, 2, 'New photo appends to the exact existing album');
+    assert.equal(rows[0].id, initialRows[0].id);
+    assert.match(rows[0].raw_title, / ⟦1\.1\.0⟧$/);
+    assert.match(rows[1].raw_title, / ⟦1\.2\.1⟧$/);
+    assert.equal(rows[1].source, 'github');
+    assert.equal(rows[1].content_sha256, photos[1].sha256);
+    assert.ok(Number.isFinite(Date.parse(rows[1].album_cover_selected_at)));
+    assert.equal(Object.hasOwn(rows[0], 'album_cover_selected_at'), false);
+    assert.equal(sha256(fs.readFileSync(originalPhotoPath)), originalPhotoHash, 'Changing cover preserves original JPEG bytes');
+
+    const albumContext = vm.createContext({ window: {} });
+    vm.runInContext(fs.readFileSync(path.join(root, 'site-albums.js'), 'utf8'), albumContext);
+    albumContext.SiteAlbums = albumContext.window.SiteAlbums;
+    vm.runInContext(fs.readFileSync(path.join(root, 'album-order-service.js'), 'utf8'), albumContext);
+    await albumContext.window.SiteAlbumOrder.load(rows);
+    const [album] = albumContext.window.SiteAlbumOrder.apply(albumContext.SiteAlbums.group(rows));
+    assert.equal(album.name, replacement.manifest.site);
+    assert.equal(album.photos.length, 2);
+    assert.equal(album.cover.content_sha256, photos[1].sha256);
+    assert.equal(album.photos[0].caption, photos[0].caption);
+    assert.equal(album.photos[1].caption, photos[1].caption);
   } finally {
     const resolvedTempRoot = path.resolve(tempRoot);
     assert.equal(path.dirname(resolvedTempRoot), path.resolve(os.tmpdir()));
