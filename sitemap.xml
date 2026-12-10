@@ -1,23 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://shinmyeongcon.co.kr/</loc>
-    <lastmod>2026-11-11</lastmod>
-  </url>
-  <url>
-    <loc>https://shinmyeongcon.co.kr/gallery-composite-sheet.html</loc>
-    <lastmod>2026-11-11</lastmod>
-  </url>
-  <url>
-    <loc>https://shinmyeongcon.co.kr/gallery-color.html</loc>
-    <lastmod>2026-11-11</lastmod>
-  </url>
-  <url>
-    <loc>https://shinmyeongcon.co.kr/gallery-tent.html</loc>
-    <lastmod>2026-11-11</lastmod>
-  </url>
-  <url>
-    <loc>https://shinmyeongcon.co.kr/inquiry.html</loc>
-    <lastmod>2026-11-11</lastmod>
-  </url>
-<url><loc>https://shinmyeongcon.co.kr/company.html</loc><lastmod>2026-11-26</lastmod></url><url><loc>https://shinmyeongcon.co.kr/services.html</loc><lastmod>2026-11-26</lastmod></url><url><loc>https://shinmyeongcon.co.kr/products.html</loc><lastmod>2026-11-26</lastmod></url></urlset>
+  <url><loc>https://shinmyeongcon.co.kr/</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://shinmyeongcon.co.kr/company.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://shinmyeongcon.co.kr/services.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://shinmyeongcon.co.kr/products.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://shinmyeongcon.co.kr/gallery-color.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://shinmyeongcon.co.kr/gallery-composite-sheet.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://shinmyeongcon.co.kr/gallery-exterior.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://shinmyeongcon.co.kr/gallery-gutter-materials.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://shinmyeongcon.co.kr/gallery-interior-exterior.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://shinmyeongcon.co.kr/gallery-metal-siding.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://shinmyeongcon.co.kr/gallery-real.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://shinmyeongcon.co.kr/gallery-sandwich-panel.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://shinmyeongcon.co.kr/gallery-temba-zinc.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://shinmyeongcon.co.kr/gallery-tent.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://shinmyeongcon.co.kr/inquiry.html</loc><lastmod>2026-12-10</lastmod></url>
+</urlset>

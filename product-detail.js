@@ -4,6 +4,13 @@
  try{
   const product=(await ProductService.list({allowFallback:true})).map(ProductService.catalogProduct).filter(Boolean).find(p=>String(p.id)===id);if(!product){status.textContent='상품을 찾을 수 없습니다. 목록에서 다른 상품을 선택해 주세요.';return}
   document.title=product.title+' | 주식회사 신명건설';const label=ProductService.catalogLabels[product.category];q('[data-detail-category]').textContent=label;
+  // Keep each product's ID in its canonical URL; options and tracking parameters
+  // do not create duplicate product pages. Never combine all products into one URL.
+  const canonical='https://shinmyeongcon.co.kr/product.html?'+new URLSearchParams({id:String(product.id)});
+  let canonicalNode=q('link[rel="canonical"]');if(!canonicalNode){canonicalNode=document.createElement('link');canonicalNode.rel='canonical';document.head.append(canonicalNode);}canonicalNode.href=canonical;
+  const summary=(label+' · '+product.title+'. '+product.description).replace(/\s+/g,' ').trim().slice(0,180);
+  function metadata(attribute,key,value){let node=q(`meta[${attribute}="${key}"]`);if(!node){node=document.createElement('meta');node.setAttribute(attribute,key);document.head.append(node);}node.content=value;}
+  metadata('name','description',summary);metadata('property','og:title',document.title);metadata('property','og:description',summary);metadata('property','og:url',canonical);metadata('property','og:image',product.url);metadata('property','og:image:alt',product.title);
   q('#detail-product-title').textContent=product.title;q('[data-spec-category]').textContent=label;q('[data-spec-description]').textContent=product.description;
   const image=q('.detail-photo');image.src=product.url;image.alt=product.title+(product.is_ai?' · 참고 예시':' · 제품 사진');q('.detail-photo-link').href=product.url;q('.detail-photo-link').setAttribute('aria-label',product.title+' 사진 크게 보기 (새 창)');q('.detail-image-kind').textContent=product.is_ai?'참고 예시':'제품 사진';
   let variants=[];try{variants=ProductOptions.normalize(product.variants||[])}catch{}

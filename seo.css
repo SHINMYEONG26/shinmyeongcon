@@ -1,0 +1,22 @@
+/* Utility headings remain grouped without changing their visible proportions. */
+.seo-visually-hidden {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip-path: inset(50%) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+body.enterprise-site .corporate-support .support-heading {
+  font-size: 25px;
+  line-height: 1.5;
+  letter-spacing: -.7px;
+  margin: 0 0 15px;
+  color: #222;
+}
+@media (max-width: 760px) {
+  body.enterprise-site .corporate-support .support-heading { margin-bottom: 14px; }
+}
