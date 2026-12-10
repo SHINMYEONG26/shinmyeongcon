@@ -27,6 +27,40 @@
     return {...product,category,title:rename(product.title),description:rename(product.description),variants:cleanVariants(product.variants),...(catalogImages[product.id]?{url:catalogImages[product.id],is_ai:true}:{})};
   };
   const categoryRank=category=>['temba-zinc','real'].includes(category)?0:category==='color'?1:2;
+  if (window.SITE_PUBLIC_MODE) {
+    const assetUrl = value => {
+      if (typeof value !== 'string' || !/^assets\/(?:[A-Za-z0-9_-]+\/)*[A-Za-z0-9._-]+\.(?:jpe?g|png|webp|gif|svg)$/i.test(value)) return null;
+      try { return new URL(value, window.location.href).href; } catch (_) { return null; }
+    };
+    let pending;
+    const read = () => (pending ||= (async () => {
+      const response = await fetch('products-catalog.json', { cache: 'no-store', signal: AbortSignal.timeout(8000) });
+      if (!response.ok) throw new Error('자재 안내를 불러오지 못했습니다. 다시 시도해 주세요.');
+      const catalog = await response.json();
+      if (!Array.isArray(catalog.products)) throw new Error('상품 자료를 확인해 주세요.');
+      return catalog.products.filter(p => p && typeof p.id === 'string' && /^[a-f0-9-]{36}$/i.test(p.id) &&
+        labels[p.category] && typeof p.title === 'string' && typeof p.description === 'string' && assetUrl(p.url))
+        .map(p => ({ ...p, variants: cleanVariants(p.variants || []), url: assetUrl(p.url), catalog_fallback: false }))
+        .sort((a, b) => {
+          const aSaved = Number.isInteger(a.display_order) && a.display_order > 0;
+          const bSaved = Number.isInteger(b.display_order) && b.display_order > 0;
+          if (aSaved || bSaved) return aSaved && bSaved ? a.display_order - b.display_order : aSaved ? -1 : 1;
+          return categoryRank(a.category) - categoryRank(b.category) || (Date.parse(b.created_at) || 0) - (Date.parse(a.created_at) || 0);
+        });
+    })());
+    const unavailable = async () => { throw new Error('상품 수정은 관리자 화면에서 진행해 주세요.'); };
+    window.ProductService = Object.freeze({ ready: false, labels, catalogLabels, catalogProduct, list: read,
+      detailImageUrl: assetUrl,
+      async readDetailImages(id) {
+        const product = (await read()).find(p => p.id === id);
+        const items = product?.variants?.[0]?.__detailImages || [];
+        return Array.isArray(items) ? items.slice(0, 20).filter(item => item && assetUrl(item.image_path))
+          .map(item => ({ image_path: item.image_path, alt_text: String(item.alt_text || '').slice(0, 250) })) : [];
+      },
+      saveOrder: unavailable, add: unavailable, update: unavailable, remove: unavailable,
+      uploadDetailImage: unavailable, saveDetailImages: unavailable });
+    return;
+  }
   async function readCatalogFallback(){
     const response=await fetch('products-catalog.json?v=20261118',{signal:AbortSignal.timeout(8000)});
     if(!response.ok)throw new Error('자재 안내를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.');

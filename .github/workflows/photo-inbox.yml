@@ -9,6 +9,12 @@ on:
       - 'tests/test_photo_inbox.py'
       - 'tests/test_public_photo_library.cjs'
       - 'tests/test_photo_upload_zip.cjs'
+      - 'tests/test_public_mode.cjs'
+      - 'tests/test_inquiry_service.cjs'
+      - 'inquiry-service.js'
+      - 'public-mode.js'
+      - 'public-content.js'
+      - 'product-service.js'
       - 'photo-upload.js'
       - 'public-photo-library.js'
   workflow_dispatch:
@@ -48,7 +54,7 @@ jobs:
       - name: Verify photo package and public gallery interoperability
         env:
           PHOTO_TEST_PYTHON: python
-        run: node --test tests/test_public_photo_library.cjs tests/test_photo_upload_zip.cjs
+        run: node --test tests/test_public_photo_library.cjs tests/test_photo_upload_zip.cjs tests/test_public_mode.cjs tests/test_inquiry_service.cjs
 
       - name: Validate and import photo packages
         run: python scripts/process_photo_inbox.py

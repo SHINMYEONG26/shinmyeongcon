@@ -11,9 +11,9 @@ const row = (id = 'one', changes = {}) => ({ id, category: 'color', title: 'í˜„ì
   is_ai: false, storage_path: `color/${id}.jpg`, created_at: '2026-11-01T01:00:00Z',
   url: `gallery-media/color/${id}.jpg`, ...changes });
 
-function page({ staticRows = [], liveRows = [], staticError, liveError, ready = true, list, timers } = {}) {
+function page({ staticRows = [], liveRows = [], staticError, liveError, ready = true, list, timers, legacyLive = true, publicMode = false } = {}) {
   const calls = { fetch: 0, list: 0, requests: [] };
-  const window = { location: { href: primary + 'products.html' }, PhotoService: {
+  const window = { location: { href: primary + 'products.html' }, PUBLIC_PHOTO_LIVE_READS: legacyLive, SITE_PUBLIC_MODE: publicMode, PhotoService: {
     ready, list: async () => { calls.list++; if (liveError) throw liveError; return list ? list() : liveRows; }
   } };
   const context = vm.createContext({ window, URL, AbortController, Promise,
@@ -43,6 +43,24 @@ test('lazy shared promise issues one no-store fetch and one live read for four c
   assert.equal(calls.requests[0].url, './gallery-static.json');
   assert.equal(calls.requests[0].options.cache, 'no-store');
   assert.equal(await library.load(), result);
+});
+
+test('default static mode makes no live call and respects absent/deleted legacy photos', async () => {
+  const { library, calls } = page({ legacyLive: false, liveRows: [row('deleted')], staticRows: [row('new', { source: 'github' })] });
+  const result = await library.load();
+  assert.equal(calls.list, 0);
+  assert.equal(result.staticOnly, true);
+  assert.deepEqual(Array.from(result.photos, photo => photo.id), ['new']);
+});
+
+test('public mode cannot opt into live and resolves exported local gallery assets on the primary origin', async () => {
+  const { library, calls } = page({ publicMode: true, legacyLive: true, staticRows: [
+    row('local', { url: 'assets/public-gallery/local.jpg' }),
+    row('remote', { url: 'https://project.supabase.co/storage/v1/object/public/photos/photo.jpg' })] });
+  const result = await library.load();
+  assert.equal(calls.list, 0);
+  assert.equal(result.photos.length, 1);
+  assert.equal(result.photos[0].url, primary + 'assets/public-gallery/local.jpg');
 });
 
 test('healthy live list owns metadata, keeps only live IDs, and takes matching backup image', async () => {

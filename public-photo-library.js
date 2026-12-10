@@ -25,7 +25,8 @@
     if (typeof value !== 'string' || !value.trim() || controlCharacters.test(value)) return null;
     try {
       const url = new URL(value, base);
-      return /^https?:$/.test(url.protocol) && !url.username && !url.password ? url.href : null;
+      return /^https?:$/.test(url.protocol) && !url.username && !url.password &&
+        !(window.SITE_PUBLIC_MODE && /(^|\.)supabase\.(co|in)$/i.test(url.hostname)) ? url.href : null;
     } catch (_) { return null; }
   }
 
@@ -119,7 +120,7 @@
     try {
       const response = await fetch('./gallery-static.json', { cache: 'no-store', signal: controller.signal });
       if (!response.ok) throw new Error('Public photo backup unavailable');
-      return normalizeList(await response.json(), row => row?.source === 'github' ? primaryOrigin : backupOrigin);
+      return normalizeList(await response.json(), row => row?.source === 'github' || /^assets\//.test(row?.url || '') ? primaryOrigin : backupOrigin);
     } finally { clearTimeout(timer); }
   }
 
@@ -138,6 +139,11 @@
 
   async function loadPhotos() {
     const primaryOrigin = new URL('/', window.location.href).href;
+    // Static data is authoritative, including deletions. Live reads require an
+    // explicit legacy opt-in and can never be enabled on a public-mode page.
+    if (window.SITE_PUBLIC_MODE || window.PUBLIC_PHOTO_LIVE_READS !== true) {
+      return { photos: finish(await readStatic(primaryOrigin)), staticOnly: true };
+    }
     const [backup, live] = await Promise.allSettled([readStatic(primaryOrigin), readLive(primaryOrigin)]);
     if (live.status === 'fulfilled') {
       const staticRows = backup.status === 'fulfilled' ? backup.value : [];
