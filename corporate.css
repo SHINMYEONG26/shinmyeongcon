@@ -71,3 +71,6 @@
  .corporate-site .company-factory-copy{grid-template-columns:1fr;gap:18px;padding:20px 24px 28px;border-top:0}
  .corporate-site .company-factory-copy>p{font-size:15px;line-height:1.95}
 }
+
+/* Public navigation omits administrator entry points; authenticated editing retains its own controls. */
+body.corporate-site .site-header a.header-admin:not(.header-photo-manager),body.corporate-site footer a[href^="admin.html"],body.corporate-site footer a[href^="admin-legacy.html"]{display:none!important}
