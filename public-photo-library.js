@@ -167,6 +167,40 @@
     return { photos: finish(photos), staticOnly: true };
   }
 
+
+  async function managedPhotos(result) {
+    const response = await fetch('https://shinmyeong-contact-receiver-20261206.fmzfrjqpkv.chatgpt.site/api/photo-overrides', {
+      cache: 'no-store', signal: AbortSignal.timeout(12000)
+    });
+    if (!response.ok) throw new Error('Photo management settings unavailable');
+    const data = await response.json();
+    if (!Array.isArray(data.overrides)) throw new Error('Invalid photo management settings');
+    const edits = new Map(data.overrides.filter(row => row && typeof row.id === 'string' &&
+      typeof row.title === 'string' && typeof row.hidden === 'boolean' && typeof row.coverAt === 'string').map(row => [row.id, row]));
+    const photos = result.photos.filter(row => !edits.get(row.id)?.hidden).map(row => {
+      const edit = edits.get(row.id);
+      return edit ? { ...row, title: edit.title, raw_title: edit.title, managedCoverAt: edit.coverAt } : { ...row };
+    });
+    const groups = new Map();
+    for (const row of photos) {
+      const site = (row.raw_title || row.title).replace(orderSuffix, '').split('｜', 1)[0].normalize('NFC').trim();
+      const key = JSON.stringify([row.category, site, row.is_ai]);
+      if (!groups.has(key)) groups.set(key, []);
+      groups.get(key).push(row);
+    }
+    for (const group of groups.values()) {
+      const selected = group.filter(row => selectionTime(row.managedCoverAt)).sort((a,b) =>
+        b.managedCoverAt.localeCompare(a.managedCoverAt) || b.id.localeCompare(a.id))[0] ||
+        group.find(row => orderSuffix.exec(row.raw_title || row.title)?.[3] === '1') || group[0];
+      group.forEach((row, index) => {
+        const rewrite = title => orderSuffix.test(title) ? title.replace(orderSuffix, (_,a,p) => ' ⟦' + a + '.' + p + '.' + (row === selected ? '1' : '0') + '⟧') :
+          title + ' ⟦0.' + index.toString(36) + '.' + (row === selected ? '1' : '0') + '⟧';
+        row.title = rewrite(row.title); row.raw_title = rewrite(row.raw_title);
+      });
+    }
+    return { ...result, photos };
+  }
+
   // Share only this page's pending/result promise. Never persist public listings.
-  window.PublicPhotoLibrary = Object.freeze({ load: () => (pending ||= loadPhotos()) });
+  window.PublicPhotoLibrary = Object.freeze({ load: () => (pending ||= loadPhotos().then(managedPhotos)) });
 })();
