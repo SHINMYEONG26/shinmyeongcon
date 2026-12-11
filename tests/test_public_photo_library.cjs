@@ -11,14 +11,18 @@ const row = (id = 'one', changes = {}) => ({ id, category: 'color', title: '현�
   is_ai: false, storage_path: `color/${id}.jpg`, created_at: '2026-11-01T01:00:00Z',
   url: `gallery-media/color/${id}.jpg`, ...changes });
 
-function page({ staticRows = [], liveRows = [], staticError, liveError, ready = true, list, timers, legacyLive = true, publicMode = false } = {}) {
-  const calls = { fetch: 0, list: 0, requests: [] };
+function page({ staticRows = [], liveRows = [], staticError, liveError, ready = true, list, timers, legacyLive = true, publicMode = false, overrides = [], managementError = false } = {}) {
+  const calls = { fetch: 0, managedFetch: 0, list: 0, requests: [], managedRequests: [] };
   const window = { location: { href: primary + 'products.html' }, PUBLIC_PHOTO_LIVE_READS: legacyLive, SITE_PUBLIC_MODE: publicMode, PhotoService: {
     ready, list: async () => { calls.list++; if (liveError) throw liveError; return list ? list() : liveRows; }
   } };
-  const context = vm.createContext({ window, URL, AbortController, Promise,
+  const context = vm.createContext({ window, URL, AbortController, AbortSignal, Promise,
     setTimeout: timers?.setTimeout || setTimeout, clearTimeout: timers?.clearTimeout || clearTimeout,
     fetch: async (url, options) => {
+      if (String(url).endsWith('/api/photo-overrides')) {
+        calls.managedFetch++; calls.managedRequests.push({ url, options });
+        return { ok: !managementError, json: async () => ({ overrides }) };
+      }
       calls.fetch++; calls.requests.push({ url, options });
       if (staticError) throw staticError;
       return { ok: true, json: async () => staticRows };
@@ -30,7 +34,7 @@ function page({ staticRows = [], liveRows = [], staticError, liveError, ready = 
   return { library: window.PublicPhotoLibrary, calls };
 }
 
-test('lazy shared promise issues one no-store fetch and one live read for four callers', async () => {
+test('lazy shared promise issues one static fetch, one management fetch and one live read for four callers', async () => {
   const { library, calls } = page({ liveRows: [row()] });
   assert.equal(calls.fetch, 0);
   assert.equal(calls.list, 0);
@@ -40,6 +44,7 @@ test('lazy shared promise issues one no-store fetch and one live read for four c
   assert.equal(result.photos.length, 1);
   assert.equal(calls.fetch, 1);
   assert.equal(calls.list, 1);
+  assert.equal(calls.managedFetch, 1);
   assert.equal(calls.requests[0].url, './gallery-static.json');
   assert.equal(calls.requests[0].options.cache, 'no-store');
   assert.equal(await library.load(), result);
@@ -261,4 +266,29 @@ test('a future cover choice is adopted on the next page load while existing page
   const nextPage = page({ liveRows: [row('old')], staticRows: [first, future] });
   assert.deepEqual(coverIds((await nextPage.library.load()).photos), ['future']);
   assert.deepEqual(coverIds((await firstPage.library.load()).photos), ['first']);
+});
+
+test('saved edits update captions and deleted photographs stay out of the gallery', async () => {
+  const { library, calls } = page({ legacyLive: false, staticRows: [row('one'), row('two')], overrides: [
+    { id: 'one', title: '기존 현장｜숨김 ⟦1.1.1⟧', hidden: true, coverAt: '' },
+    { id: 'two', title: '수정한 현장｜새 설명 ⟦1.2.0⟧', hidden: false, coverAt: '' }
+  ] });
+  const result = await library.load();
+  assert.deepEqual(Array.from(result.photos, p => p.id), ['two']);
+  assert.match(result.photos[0].title, /수정한 현장｜새 설명/);
+  assert.equal(calls.managedFetch, 1);
+  assert.equal(calls.managedRequests[0].options.cache, 'no-store');
+});
+test('manager cover selection replaces only covers in the affected album', async () => {
+  const { library } = page({ legacyLive: false, staticRows: [row('old'), row('new', {title:'현장｜새 사진 ⟦1.2.0⟧'}),
+    row('unrelated', {title:'다른 현장｜기존 사진',raw_title:'다른 현장｜기존 사진'})], overrides:[
+    {id:'new',title:'현장｜새 사진 ⟦1.2.0⟧',hidden:false,coverAt:'2026-12-11T01:00:00Z'}
+  ] });
+  const result = await library.load();
+  assert.deepEqual(coverIds(result.photos), ['new']);
+  assert.equal(result.photos.find(p=>p.id==='unrelated').raw_title,'다른 현장｜기존 사진');
+});
+test('management outage rejects rather than reviving deleted photographs',async()=>{
+  const {library}=page({legacyLive:false,staticRows:[row()],managementError:true});
+  await assert.rejects(library.load(),/Photo management settings unavailable/);
 });

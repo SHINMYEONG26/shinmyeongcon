@@ -177,9 +177,16 @@
     if (!Array.isArray(data.overrides)) throw new Error('Invalid photo management settings');
     const edits = new Map(data.overrides.filter(row => row && typeof row.id === 'string' &&
       typeof row.title === 'string' && typeof row.hidden === 'boolean' && typeof row.coverAt === 'string').map(row => [row.id, row]));
+    const groupKey = row => JSON.stringify([row.category,
+      (row.raw_title || row.title).replace(orderSuffix, '').split('｜', 1)[0].normalize('NFC').trim(), row.is_ai]);
+    const affected = new Set(result.photos.filter(row => edits.has(row.id)).map(groupKey));
+    if (!affected.size) return result;
     const photos = result.photos.filter(row => !edits.get(row.id)?.hidden).map(row => {
       const edit = edits.get(row.id);
-      return edit ? { ...row, title: edit.title, raw_title: edit.title, managedCoverAt: edit.coverAt } : { ...row };
+      if (!edit) return { ...row };
+      const changed = { ...row, title: edit.title, raw_title: edit.title, managedCoverAt: edit.coverAt };
+      affected.add(groupKey(changed));
+      return changed;
     });
     const groups = new Map();
     for (const row of photos) {
@@ -188,13 +195,14 @@
       if (!groups.has(key)) groups.set(key, []);
       groups.get(key).push(row);
     }
-    for (const group of groups.values()) {
+    for (const [key, group] of groups) {
+      if (!affected.has(key)) continue;
       const selected = group.filter(row => selectionTime(row.managedCoverAt)).sort((a,b) =>
         b.managedCoverAt.localeCompare(a.managedCoverAt) || b.id.localeCompare(a.id))[0] ||
         group.find(row => orderSuffix.exec(row.raw_title || row.title)?.[3] === '1') || group[0];
       group.forEach((row, index) => {
         const rewrite = title => orderSuffix.test(title) ? title.replace(orderSuffix, (_,a,p) => ' ⟦' + a + '.' + p + '.' + (row === selected ? '1' : '0') + '⟧') :
-          title + ' ⟦0.' + index.toString(36) + '.' + (row === selected ? '1' : '0') + '⟧';
+          row === selected ? title + ' ⟦0.' + index.toString(36) + '.1⟧' : title;
         row.title = rewrite(row.title); row.raw_title = rewrite(row.raw_title);
       });
     }
