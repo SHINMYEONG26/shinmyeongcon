@@ -19,7 +19,10 @@
   const catalogImages={};
   const cleanVariantText=text=>String(text||'').replace(/^(?:메탈렉스|HN\s*메탈릭|에이치엔메탈릭|HN\s*METALLIC|Metalex)[_\s-]*/i,'').replace(/메탈렉스|HN\s*메탈릭|에이치엔메탈릭|HN\s*METALLIC|Metalex/gi,'신명건설');
   const cleanVariants=rows=>Array.isArray(rows)?rows.map(row=>({...row,...Object.fromEntries(['color','thickness','length'].map(key=>[key,cleanVariantText(row[key])]))})):rows;
+  // Temporarily unpublish every product; keep source data and photos for restoration.
+  const catalogPublished=false;
   const catalogProduct=product=>{
+    if(!catalogPublished)return null;
     if(excludedCatalogCategories.has(product.category))return null;
     const combined=['temba-zinc','real'].includes(product.category);
     const category=combined?(/템바|루버/.test(product.title)?'louver-steel':'zinc'):product.category;
@@ -33,7 +36,7 @@
       try { return new URL(value, window.location.href).href; } catch (_) { return null; }
     };
     let pending;
-    const read = () => (pending ||= (async () => {
+    const read = () => !catalogPublished ? Promise.resolve([]) : (pending ||= (async () => {
       const response = await fetch('products-catalog.json', { cache: 'no-store', signal: AbortSignal.timeout(8000) });
       if (!response.ok) throw new Error('자재 안내를 불러오지 못했습니다. 다시 시도해 주세요.');
       const catalog = await response.json();
