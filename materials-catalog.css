@@ -1,0 +1,65 @@
+
+.materials-page{background:#fff;color:#203c46}
+.materials-wrap{width:min(1280px,calc(100% - 160px));margin-inline:auto}
+.materials-hero{padding:70px 0 42px;background:linear-gradient(135deg,#f1f5f1,#fff 75%);border-bottom:1px solid #e3eae5}
+.materials-breadcrumb{font-size:12px;color:#6b7b76;margin-bottom:28px}
+.materials-eyebrow{font-size:11px;letter-spacing:2px;color:#6a786d;font-weight:700;margin-bottom:12px}
+.materials-hero h1{font-size:38px;line-height:1.35;letter-spacing:-1.6px}
+.materials-hero .materials-lead{font-size:21px;line-height:1.6;letter-spacing:-.6px;margin-top:17px}
+.materials-hero p.materials-copy{font-size:15px;color:#637570;max-width:660px;margin-top:13px;line-height:1.9}
+.materials-assurance{display:flex;flex-wrap:wrap;gap:9px;margin-top:26px}
+.materials-assurance span{padding:9px 15px;background:#fff;border:1px solid #d9e3da;border-radius:5px;font-size:13px;font-weight:700;color:#385849}
+.materials-overview{padding:38px 0 50px}
+.materials-overview-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.materials-shortcut{display:flex;align-items:center;gap:22px;border:1px solid #e0e7e2;padding:22px;background:#fff;min-width:0;border-radius:8px;transition:border-color .2s,box-shadow .2s}
+.materials-shortcut:hover{border-color:#6b897b;box-shadow:0 6px 24px #17372d09}
+.materials-shortcut img{width:92px;height:118px;object-fit:contain;flex:none}
+.materials-shortcut h2{font-size:21px;line-height:1.5;letter-spacing:-.6px}
+.materials-shortcut p{font-size:12px;line-height:1.8;color:#65766d;margin-top:4px}
+.materials-shortcut .materials-view{display:block;font-size:12px;margin-top:12px;color:#3d6251;font-weight:700}
+.material-section{padding:52px 0 58px;border-top:1px solid #dde6df;scroll-margin-top:110px}
+.material-heading{max-width:800px}
+.material-index{font-size:11px;letter-spacing:1.7px;color:#7b8d80;font-weight:700;margin-bottom:9px}
+.material-heading h2{font-size:29px;line-height:1.45;letter-spacing:-1px}
+.material-heading>p:last-child{font-size:15px;line-height:1.9;color:#63746c;margin-top:13px}
+.material-spec-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid #dfe7e1;border-radius:6px;margin:25px 0 24px;overflow:hidden}
+.material-spec-summary div{padding:17px 20px;background:#f7f9f6;border-right:1px solid #dfe7e1;min-width:0}
+.material-spec-summary div:last-child{border-right:0}
+.material-spec-summary dt{font-size:12px;color:#6c7d70;margin-bottom:3px}
+.material-spec-summary dd{margin:0;font-size:15px;font-weight:700;line-height:1.6;overflow-wrap:anywhere}
+.material-tabs{display:flex;gap:7px;flex-wrap:wrap;border-bottom:1px solid #dfe6e0;padding-bottom:15px;margin-bottom:27px}
+.material-tabs button{border:1px solid #d6e0d8;background:#fff;color:#566d5f;font-size:14px;padding:11px 21px;min-height:46px;border-radius:5px;font-weight:600}
+.material-tabs button[aria-selected="true"]{background:#385f4d;border-color:#385f4d;color:#fff}
+.material-tabs button:focus-visible{outline:3px solid #d6b35e;outline-offset:3px}
+.material-panel[hidden]{display:none!important}
+.material-panel>p{font-size:13px;line-height:1.8;color:#697d70;margin-bottom:17px;text-align:center}
+.material-image{margin:0 auto;max-width:840px}
+.material-image-button{display:block;width:100%;padding:0;border:1px solid #e4e8e4;border-radius:5px;background:#fff;cursor:zoom-in;overflow:hidden}
+.material-image-button img{display:block;width:100%;height:auto}
+.material-image figcaption{font-size:12px;color:#718174;text-align:center;line-height:1.8;margin-top:12px}
+.material-panel .material-image-button:focus-visible{outline:3px solid #b9964b;outline-offset:4px}
+.material-consult{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px;margin-top:30px;border:1px solid #dfe7df;background:#f7f9f5;padding:22px 25px;border-radius:6px}
+.material-consult p{font-size:14px;line-height:1.8;color:#516b58}
+.material-consult a{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:11px 22px;background:#385f4d;color:#fff;border-radius:5px;font-size:14px;font-weight:700}
+.material-seaming{max-width:840px;margin:30px auto 0;padding-top:27px;border-top:1px solid #dfe7df}
+.material-seaming h3{font-size:20px;line-height:1.5;text-align:center;margin-bottom:10px}
+.material-seaming>p{font-size:13px;line-height:1.8;color:#697d70;text-align:center;margin-bottom:17px}
+.material-seaming .material-image{max-width:520px}
+.materials-bottom{background:#f2f6f0;padding:49px 0 52px;border-top:1px solid #dce5da}
+.materials-bottom h2{font-size:27px;line-height:1.5;letter-spacing:-.9px}
+.materials-bottom p{font-size:15px;line-height:1.9;color:#5b715f;margin-top:13px}
+.materials-bottom .materials-assurance{margin-top:20px}
+.materials-bottom .materials-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.materials-actions a{display:inline-flex;min-height:48px;align-items:center;justify-content:center;background:#385f4d;color:#fff;padding:12px 23px;border:1px solid #385f4d;border-radius:5px;font-size:14px;font-weight:700}
+.materials-actions a:last-child{background:#fff;color:#385f4d}
+#catalog-image-dialog{border:1px solid #d9e2db;border-radius:8px;padding:0;width:min(1160px,calc(100vw - 32px));max-width:none;max-height:calc(100dvh - 32px);background:#fff;color:#233f30;box-shadow:0 20px 80px #0003}
+#catalog-image-dialog::backdrop{background:#12271fbb}
+.catalog-dialog-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:13px 17px;border-bottom:1px solid #dfe7df}
+.catalog-dialog-bar p{font-size:14px;font-weight:700}
+.catalog-dialog-controls{display:flex;gap:8px;flex:none}
+.catalog-dialog-controls button{min-width:52px;min-height:42px;border:1px solid #d4ded5;background:#fff;color:#385a43;padding:7px 13px;border-radius:5px;font-size:13px;font-weight:700}
+.catalog-dialog-body{overflow:auto;max-height:calc(100dvh - 125px);padding:12px;background:#f5f7f4;overscroll-behavior:contain}
+.catalog-dialog-body img{width:100%;max-width:100%;height:auto;display:block;margin:auto;background:#fff}
+.catalog-dialog-body.is-zoomed img{width:1086px;max-width:none;margin:0 auto}
+@media(max-width:1100px){.materials-wrap{width:calc(100% - 64px)}.materials-shortcut{padding:18px;gap:15px}.materials-shortcut img{width:68px;height:100px}.materials-shortcut h2{font-size:19px}.materials-shortcut p{font-size:11px}}
+@media(max-width:760px){.materials-wrap{width:calc(100% - 40px)}.materials-hero{padding:35px 0 28px}.materials-breadcrumb{font-size:11px;margin-bottom:20px}.materials-hero h1{font-size:29px;letter-spacing:-1.1px}.materials-hero .materials-lead{font-size:18px;margin-top:14px}.materials-hero p.materials-copy{font-size:13px;margin-top:10px}.materials-assurance{gap:7px;margin-top:20px}.materials-assurance span{font-size:11px;padding:8px 10px}.materials-overview{padding:24px 0 33px}.materials-overview-grid{grid-template-columns:1fr;gap:11px}.materials-shortcut{padding:15px 18px;gap:22px}.materials-shortcut img{width:63px;height:82px}.materials-shortcut h2{font-size:19px}.materials-shortcut p{font-size:12px}.materials-shortcut .materials-view{margin-top:6px}.material-section{padding:35px 0 39px;scroll-margin-top:90px}.material-heading h2{font-size:25px}.material-heading>p:last-child{font-size:13px;margin-top:10px}.material-spec-summary{grid-template-columns:1fr;margin:20px 0}.material-spec-summary div{display:grid;grid-template-columns:75px 1fr;gap:10px;padding:11px 14px;border-right:0;border-bottom:1px solid #dfe7e1;align-items:center}.material-spec-summary div:last-child{border-bottom:0}.material-spec-summary dt{margin:0;font-size:12px}.material-spec-summary dd{font-size:13px}.material-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;padding-bottom:12px;margin-bottom:20px}.material-tabs button{font-size:11px;padding:10px 3px;min-height:44px}.material-panel>p{font-size:12px;text-align:left}.material-image figcaption{font-size:11px}.material-consult{display:block;padding:18px}.material-consult p{font-size:13px}.material-consult a{width:100%;margin-top:14px;font-size:13px}.material-seaming{margin-top:24px;padding-top:22px}.material-seaming h3{font-size:18px}.material-seaming>p{font-size:12px;text-align:left}.materials-bottom{padding:34px 0 39px}.materials-bottom h2{font-size:23px}.materials-bottom p{font-size:13px}.materials-actions a{font-size:13px;flex:1;padding:12px}.catalog-dialog-bar{padding:10px;gap:8px}.catalog-dialog-bar p{font-size:12px}.catalog-dialog-controls{gap:5px}.catalog-dialog-controls button{min-width:45px;padding:6px 9px;font-size:12px}.catalog-dialog-body{padding:6px}}

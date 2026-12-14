@@ -46,27 +46,6 @@
 .support-inner>.support-list+.support-list{border-left:1px solid #eee;padding-left:35px;min-width:0}
 @media(max-width:760px){.support-inner>.support-list+.support-list{border-left:0;border-top:1px solid #eee;padding:30px 0 0}}
 
-/* Temporarily hide all public catalog entry points while retaining product data. */
-a[href*="products.html"],
-a[href*="product.html"],
-a[href="#products"],
-a[href$="index.html#products"],
-.nav-item:has(a[href*="products.html"]),
-.support-list:has(a[href*="products.html"]),
-#products {
-  display: none !important;
-}
-body .reference-utility .utility-cards:has(a[href*="products.html"]),
-body .corporate-support .support-inner:has(.support-list a[href*="products.html"]) {
-  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-}
-@media (max-width: 760px) {
-  body .reference-utility .utility-cards:has(a[href*="products.html"]),
-  body .corporate-support .support-inner:has(.support-list a[href*="products.html"]) {
-    grid-template-columns: 1fr !important;
-  }
-}
-
 /* Show the two active construction fields without empty grid cells. */
 body .corporate-service-cards {
   grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
