@@ -66,3 +66,23 @@ body .corporate-support .support-inner:has(.support-list a[href*="products.html"
     grid-template-columns: 1fr !important;
   }
 }
+
+/* Show the two active construction fields without empty grid cells. */
+body .corporate-service-cards {
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+}
+body #projects .project-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  grid-template-rows: auto !important;
+}
+body #projects .project-grid article,
+body #projects .project-grid article:first-child {
+  grid-row: auto !important;
+  min-height: 420px;
+}
+@media (max-width: 760px) {
+  body .corporate-service-cards,
+  body #projects .project-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
