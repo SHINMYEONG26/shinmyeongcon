@@ -1,5 +1,31 @@
 
 (() => {
+  const materialSections = [...document.querySelectorAll('.material-section')];
+  const materialCards = [...document.querySelectorAll('.materials-shortcut')];
+  const selectionNote = document.getElementById('materials-selection-note');
+  function showMaterial(id) {
+    const selected = materialSections.find(section => section.id === id);
+    for (const section of materialSections) section.hidden = section !== selected;
+    for (const card of materialCards) {
+      const active = !!selected && card.getAttribute('href') === '#' + selected.id;
+      card.setAttribute('aria-expanded', String(active));
+      card.classList.toggle('is-selected', active);
+      if (active) card.setAttribute('aria-current', 'true');
+      else card.removeAttribute('aria-current');
+    }
+    if (selectionNote) selectionNote.hidden = !!selected;
+    return selected;
+  }
+  for (const card of materialCards) card.addEventListener('click', event => {
+    if (!event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey)
+      showMaterial(card.getAttribute('href').slice(1));
+  }, true);
+  for (const back of document.querySelectorAll('[data-material-back]'))
+    back.addEventListener('click', () => showMaterial(''), true);
+  window.addEventListener('hashchange', () => showMaterial(location.hash.slice(1)));
+  const initialMaterial = showMaterial(location.hash.slice(1));
+  if (initialMaterial) requestAnimationFrame(() => initialMaterial.scrollIntoView({block: 'start'}));
+
   for (const group of document.querySelectorAll('.material-tabs')) {
     const tabs = [...group.querySelectorAll('[role="tab"]')];
     function select(tab, focus = false) {
