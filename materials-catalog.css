@@ -70,3 +70,20 @@ body.enterprise-site.materials-page .materials-bottom h2{font-size:27px;line-hei
 .material-back-link{display:inline-flex;align-items:center;min-height:44px;border:1px solid #d9e3da;border-radius:5px;padding:9px 15px;margin-bottom:22px;font-size:13px;color:#385f4d;background:#fff;font-weight:600}
 #material-list{scroll-margin-top:110px}
 @media(max-width:760px){.materials-selection-note{font-size:12px;text-align:left}.material-back-link{font-size:12px;margin-bottom:18px}#material-list{scroll-margin-top:90px}}
+
+/* Material overview uses full portrait posters. */
+.materials-shortcut.material-poster-card{display:flex;flex-direction:column;align-items:stretch;gap:0;padding:0;overflow:hidden;border-radius:8px;background:#fff}
+.material-poster-visual{width:100%;margin:0;background:#f2efe8;overflow:hidden}
+.materials-shortcut.material-poster-card img{display:block;width:100%;height:auto;aspect-ratio:auto;object-fit:contain;flex:none}
+.material-poster-info{padding:20px 22px 23px;flex:1}
+.materials-shortcut.material-poster-card .material-poster-info h2{font-size:21px}
+.materials-shortcut.material-poster-card .material-poster-info p{font-size:13px;margin-top:5px}
+.materials-shortcut.material-poster-card .materials-view{margin-top:13px;font-size:12px}
+.materials-shortcut.material-poster-card.is-selected{background:#f5f8f3}
+.materials-shortcut.material-poster-card:focus-visible{outline:3px solid #b9964c;outline-offset:4px}
+@media(max-width:1100px){.material-poster-info{padding:17px 18px 20px}.materials-shortcut.material-poster-card .material-poster-info h2{font-size:19px}}
+@media(max-width:760px){.materials-overview-grid{gap:22px}.material-poster-info{padding:18px 19px 21px}.materials-shortcut.material-poster-card .material-poster-info h2{font-size:21px}.materials-shortcut.material-poster-card .material-poster-info p{font-size:13px}.materials-shortcut.material-poster-card .materials-view{font-size:12px;margin-top:11px}}
+
+.materials-shortcut.material-poster-card{border-color:#dddcd6;box-shadow:0 5px 22px #1c2b2406}
+.materials-shortcut.material-poster-card:hover{border-color:#a58b5b;box-shadow:0 10px 30px #1c2b2410}
+.materials-shortcut.material-poster-card.is-selected{border-color:#3d5b4c;box-shadow:0 0 0 1px #3d5b4c}
