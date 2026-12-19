@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "site": "강화도 도장리 후레씽 외벽",
+  "category": "composite-sheet",
+  "created_at": "2026-12-19T07:49:48.247Z",
+  "photos": [
+    {
+      "file": "photos/b91469180e4bcc9ed798fbe08fd5a097495000b795bea2b29c47f895091e95df.jpg",
+      "caption": "",
+      "sha256": "b91469180e4bcc9ed798fbe08fd5a097495000b795bea2b29c47f895091e95df"
+    },
+    {
+      "file": "photos/600d3e41fcf490f5025d986d8297e57ff8dc083f8abeddb60e9fa23223cb952e.jpg",
+      "caption": "",
+      "sha256": "600d3e41fcf490f5025d986d8297e57ff8dc083f8abeddb60e9fa23223cb952e"
+    },
+    {
+      "file": "photos/5e27e89ee866fd86d4bd74808672ee9d961e5f5f8dffb5d6b1dd2bf600cc6e78.jpg",
+      "caption": "",
+      "sha256": "5e27e89ee866fd86d4bd74808672ee9d961e5f5f8dffb5d6b1dd2bf600cc6e78"
+    },
+    {
+      "file": "photos/739b07d9b627d59a4094a90352a2d76ae92e39165d56075d43ea5942183d9d97.jpg",
+      "caption": "",
+      "sha256": "739b07d9b627d59a4094a90352a2d76ae92e39165d56075d43ea5942183d9d97"
+    },
+    {
+      "file": "photos/48a29056ce860f0f46de024bc4df6cdbb7d9664331c64f18701958de87c83350.jpg",
+      "caption": "",
+      "sha256": "48a29056ce860f0f46de024bc4df6cdbb7d9664331c64f18701958de87c83350"
+    },
+    {
+      "file": "photos/e5d42cbfc56538a7dd8906b06a70aafd0f502e3fecaa1df728d28d4caacbe48e.jpg",
+      "caption": "",
+      "sha256": "e5d42cbfc56538a7dd8906b06a70aafd0f502e3fecaa1df728d28d4caacbe48e"
+    },
+    {
+      "file": "photos/27a2a8d398885815079f9e0410bec253649ded9045fb374a19321846e16ec8e8.jpg",
+      "caption": "",
+      "sha256": "27a2a8d398885815079f9e0410bec253649ded9045fb374a19321846e16ec8e8"
+    },
+    {
+      "file": "photos/c807f7136d55673df8e724344d9c4e360272efbf410be6aab316bdd200ecf17c.jpg",
+      "caption": "",
+      "sha256": "c807f7136d55673df8e724344d9c4e360272efbf410be6aab316bdd200ecf17c"
+    }
+  ]
+}
