@@ -11,14 +11,17 @@ const product = (n, changes = {}) => ({ id: id(n), category: 'color', title: `�
   is_ai: false, url: `assets/public-products/${id(n)}.jpg`, created_at: '2026-12-06T01:00:00Z',
   variants: [{ color: '흰색', thickness: '0.5T', length: '3m', price: 22500 }], price_unit: '원/장', ...changes });
 
-function catalogPage(products) {
+function catalogPage(products, { published = false } = {}) {
   const calls = { fetch: 0, database: 0, requests: [] };
   const client = new Proxy({}, { get() { calls.database++; throw Error('public database access'); } });
   const window = { SITE_PUBLIC_MODE: true, location: { href: primary + 'product.html' }, PhotoService: { client } };
   const context = vm.createContext({ window, URL, AbortSignal, fetch: async (url, options) => {
     calls.fetch++; calls.requests.push({ url, options }); return { ok: true, json: async () => ({ sourceDate: '2026-12-06', products }) };
   } });
-  vm.runInContext(script('product-service.js'), context);
+  // Published fixtures exercise the retained reader without changing production visibility.
+  const source = script('product-service.js');
+  assert.match(source, /const catalogPublished=false;/);
+  vm.runInContext(published ? source.replace('const catalogPublished=false;', 'const catalogPublished=true;') : source, context);
   return { service: window.ProductService, calls };
 }
 
@@ -28,7 +31,7 @@ test('public product snapshot preserves exact membership, saved order, actual pr
       { image_path: 'assets/public-products/detail-2.png', alt_text: '등록 상세사진' },
       { image_path: 'https://example.supabase.co/public/private.jpg', alt_text: 'blocked' }
     ] }] })];
-  const before = JSON.stringify(raw), { service, calls } = catalogPage(raw);
+  const before = JSON.stringify(raw), { service, calls } = catalogPage(raw, { published: true });
   const [rows, same] = await Promise.all([service.list({ allowFallback: true }), service.list()]);
   assert.equal(rows, same);
   assert.deepEqual(Array.from(rows, p => p.id), [id(2), id(1)]);
@@ -48,9 +51,18 @@ test('public product snapshot preserves exact membership, saved order, actual pr
 });
 
 test('a valid empty static catalog does not resurrect any fallback/deleted product', async () => {
-  const { service, calls } = catalogPage([]);
+  const { service, calls } = catalogPage([], { published: true });
   assert.equal((await service.list({ allowFallback: true })).length, 0);
   assert.equal(calls.fetch, 1);
+  assert.equal(calls.database, 0);
+});
+
+test('unpublished production catalog never fetches or resurrects saved products', async () => {
+  const { service, calls } = catalogPage([product(1)]);
+  assert.equal((await service.list({ allowFallback: true })).length, 0);
+  assert.equal((await service.readDetailImages(id(1))).length, 0);
+  assert.equal(service.catalogProduct(product(1)), null);
+  assert.equal(calls.fetch, 0);
   assert.equal(calls.database, 0);
 });
 
@@ -133,8 +145,17 @@ test('all fifteen public HTMLs load only read-only mode/readers while admin and 
     'gallery-real.html', 'gallery-gutter-materials.html', 'gallery-metal-siding.html', 'gallery-sandwich-panel.html', 'gallery-temba-zinc.html'];
   for (const page of pages) {
     const html = script(page), scripts = [...html.matchAll(/<script[^>]*src=["']([^"']+)/g)].map(match => match[1].split('?')[0]);
-    assert.equal(scripts[0], 'public-mode.js', page);
-    assert.ok(scripts.includes('public-content.js') && scripts.includes('public-photo-library.js'), page);
+    const localScripts = scripts.filter(src => !src.startsWith('http') && !src.startsWith('//'));
+    if (page === 'products.html') {
+      // The replacement material catalog uses local content, without database readers.
+      assert.ok(scripts.includes('materials-catalog.js'), page);
+      assert.match(html, /루버강판/);
+      assert.match(html, /리얼징크/);
+      assert.ok(!scripts.includes('product-service.js'), page);
+    } else {
+      assert.equal(localScripts[0], 'public-mode.js', page);
+      assert.ok(scripts.includes('public-content.js') && scripts.includes('public-photo-library.js'), page);
+    }
     assert.ok(scripts.every(src => !/supabase|photo-config|photo-service|(?:^|-)editor\.js|gallery-manager\.js|header-admin-access/.test(src)), page);
     for (const src of scripts.filter(src => !src.startsWith('http') && !src.startsWith('//'))) assert.ok(fs.existsSync(path.join(root, src)), `${page}: ${src}`);
   }
