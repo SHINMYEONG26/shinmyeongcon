@@ -7,3 +7,13 @@ body.enterprise-site .hero-intro .hero-slide.hero-project-photo {
     background-position: center center;
   }
 }
+
+/* Keep construction galleries compact on every screen. */
+.project-pagination{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;margin:32px 0 8px}
+.project-pagination[hidden]{display:none}
+.project-pagination button{min-width:42px;min-height:44px;padding:8px 12px;border:1px solid #d5dfdb;border-radius:10px;background:#fff;color:#24434c;font:inherit;cursor:pointer}
+.project-pagination button[aria-current="page"]{background:#294d57;border-color:#294d57;color:#fff;font-weight:700}
+.project-pagination button:disabled{opacity:.4;cursor:default}
+.project-pagination button:focus-visible{outline:3px solid #b59b64;outline-offset:3px}
+.project-pagination span{color:#647578}
+@media(max-width:480px){.project-pagination{gap:4px}.project-pagination button{min-width:34px;padding:8px}.project-saved-panel{scroll-margin-top:100px}}
