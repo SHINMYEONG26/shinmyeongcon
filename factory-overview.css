@@ -1,0 +1,10 @@
+body.enterprise-site .corporate-overview-photo.factory-photo-gallery{min-height:0;height:auto;align-self:center;overflow:visible;border-radius:0}
+body.enterprise-site .corporate-overview-photo.factory-photo-gallery:after{display:none}
+.factory-photo-stage{aspect-ratio:16/9;border-radius:22px;overflow:hidden;background:#eef1f2}
+.factory-photo-stage>img{display:block;width:100%;height:100%;object-fit:contain}
+.factory-photo-thumbnails{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:12px}
+.factory-photo-thumbnails>button{display:block;padding:3px;min-width:0;min-height:44px;border:2px solid transparent;border-radius:10px;background:transparent;cursor:pointer}
+.factory-photo-thumbnails>button[aria-pressed="true"]{border-color:#294d57}
+.factory-photo-thumbnails>button:focus-visible{outline:3px solid #b59b64;outline-offset:3px}
+.factory-photo-thumbnails img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:5px}
+@media(max-width:600px){.factory-photo-stage{border-radius:16px}.factory-photo-thumbnails{gap:6px;margin-top:8px}}
