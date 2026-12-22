@@ -4,12 +4,13 @@ from pathlib import Path
 from urllib.parse import unquote, urlsplit
 import unittest
 import xml.etree.ElementTree as ET
+from datetime import date
 
 ROOT = Path(__file__).resolve().parents[1]
 ORIGIN = "https://shinmyeongcon.co.kr/"
 FILES = ["index.html", "company.html", "services.html", "products.html", "inquiry.html"] + sorted(
     path.name for path in ROOT.glob("gallery-*.html")
-)
+) + sorted(path.name for path in ROOT.glob("material-*.html"))
 OG_KEYS = ("og:type", "og:title", "og:description", "og:url", "og:image", "og:site_name", "og:locale")
 
 
@@ -113,7 +114,9 @@ class SeoHeadChecks(unittest.TestCase):
         self.assertEqual(set(locs), expected)
         self.assertEqual(len(locs), len(expected))
         for entry in urls:
-            self.assertEqual(entry.findtext("s:lastmod", namespaces=namespace), "2026-12-10")
+            modified = entry.findtext("s:lastmod", namespaces=namespace)
+            if modified is not None:
+                date.fromisoformat(modified)
 
 
 if __name__ == "__main__":

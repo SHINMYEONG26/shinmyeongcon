@@ -1,3 +1,7 @@
+/* Crisp, higher-contrast type across public company pages. */
+body.enterprise-site{font-weight:500;--ink:#17323c!important;--muted:#3c5159!important}
+body.enterprise-site :is(h1,h2,h3,h4){font-weight:700!important}
+body.enterprise-site :is(.corporate-page-head nav,.enterprise-page-description,.enterprise-factory-points span,.corporate-company-detail .company-factory-copy p,.corporate-faq-list details>p,.corporate-faq .corporate-section>div>p:not(.corporate-eyebrow),.enterprise-factory-content>p:not(.corporate-eyebrow)){color:#3c5159!important;font-weight:500}
 /* A quieter, more welcoming expression of the existing brand. */
 body.enterprise-site {
   --navy: #243f49;

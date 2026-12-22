@@ -3,6 +3,12 @@
   const materialSections = [...document.querySelectorAll('.material-section')];
   const materialCards = [...document.querySelectorAll('.materials-shortcut')];
   const selectionNote = document.getElementById('materials-selection-note');
+  const detailId = document.body.dataset.materialId;
+  const isCatalogIndex = document.body.dataset.materialIndex === 'true';
+  if (isCatalogIndex && ['louver','bit','zinc','interlock','thermal','zinc250','color045'].includes(location.hash.slice(1))) {
+    location.replace('material-' + location.hash.slice(1) + '.html');
+    return;
+  }
   function showMaterial(id) {
     const selected = materialSections.find(section => section.id === id);
     for (const section of materialSections) section.hidden = section !== selected;
@@ -17,14 +23,15 @@
     return selected;
   }
   for (const card of materialCards) card.addEventListener('click', event => {
+    if (!card.getAttribute('href').startsWith('#')) return;
     if (!event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey)
       showMaterial(card.getAttribute('href').slice(1));
   }, true);
   for (const back of document.querySelectorAll('[data-material-back]'))
     back.addEventListener('click', () => showMaterial(''), true);
-  window.addEventListener('hashchange', () => showMaterial(location.hash.slice(1)));
-  const initialMaterial = showMaterial(location.hash.slice(1));
-  if (initialMaterial) requestAnimationFrame(() => initialMaterial.scrollIntoView({block: 'start'}));
+  window.addEventListener('hashchange', () => showMaterial(detailId || location.hash.slice(1)));
+  const initialMaterial = showMaterial(detailId || location.hash.slice(1));
+  if (initialMaterial && !detailId) requestAnimationFrame(() => initialMaterial.scrollIntoView({block: 'start'}));
 
   for (const group of document.querySelectorAll('.material-tabs')) {
     const tabs = [...group.querySelectorAll('[role="tab"]')];
@@ -37,6 +44,7 @@
       }
       if (focus) tab.focus();
     }
+    select(tabs.find(tab => tab.getAttribute('aria-selected') === 'true') || tabs[0]);
     for (const tab of tabs) {
       tab.addEventListener('click', () => select(tab));
       tab.addEventListener('keydown', event => {
