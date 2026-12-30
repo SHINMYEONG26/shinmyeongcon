@@ -1,0 +1,1114 @@
+/* ==========================================================================
+   SHINMYEONG CONSTRUCTION — 2027 CATALOG / BUSINESS CARD CONCEPT REDESIGN
+   Local preview stylesheet (redesign/catalog-concept). Loaded last so it
+   overrides the existing 2026 styles without touching any script or link.
+   Palette (extracted from 신명건설_카탈로그_8p_2027.pdf / build_catalog_8p.py):
+     NAVY_D #0C1F3A · NAVY #162A4C · NAVY_2 #1E3A63 · NAVY_LINE #2E4D77
+     GOLD #C9A24B · GOLD_LT #E4C98B · GOLD_PALE #F4EBD7 · GOLD_DK #8F6C28
+     STEEL #2E5F92 · INK #17222F · MUTED #5A6878 · FAINT #8A96A4
+     LINE #D9E0E8 · LINE_LT #E8EDF3 · TINT #F4F7FA · CARD_BG #F7F9FC
+   Type: Noto Serif KR (display) + Pretendard Variable (body)
+   ========================================================================== */
+
+body.redesign-2027{
+  --rdx-navy-d:#0C1F3A; --rdx-navy:#162A4C; --rdx-navy-2:#1E3A63; --rdx-navy-ln:#2E4D77;
+  --rdx-gold:#C9A24B; --rdx-gold-lt:#E4C98B; --rdx-gold-pale:#F4EBD7; --rdx-gold-dk:#8F6C28;
+  --rdx-steel:#2E5F92; --rdx-ink:#17222F; --rdx-muted:#5A6878; --rdx-faint:#8A96A4;
+  --rdx-line:#D9E0E8; --rdx-line-lt:#E8EDF3; --rdx-tint:#F4F7FA; --rdx-card:#F7F9FC;
+  --rdx-light:#C7D6E6; --rdx-light-2:#D5E0EC;
+  --rdx-serif:"Noto Serif KR","Nanum Myeongjo",serif;
+  --rdx-sans:"Pretendard Variable",Pretendard,"Noto Sans KR","Malgun Gothic",sans-serif;
+  --rdx-wrap:1240px;
+  background:#fff !important;
+  color:var(--rdx-ink);
+  font-family:var(--rdx-sans);
+  word-break:keep-all;
+  -webkit-font-smoothing:antialiased;
+}
+body.redesign-2027 main{display:block}
+body.redesign-2027 .rdx-wrap{width:min(var(--rdx-wrap),calc(100% - 96px));margin:0 auto}
+body.redesign-2027 main h1,
+body.redesign-2027 main h2,
+body.redesign-2027 main h3{font-family:var(--rdx-serif);font-weight:700;letter-spacing:-.02em}
+body.redesign-2027 .corporate-button{border-radius:3px !important;font-family:var(--rdx-sans) !important;letter-spacing:-.01em !important}
+body.redesign-2027 .corporate-text-link{font-family:var(--rdx-sans) !important}
+
+/* --------------------------------------------------------------------------
+   1. HEADER  (deep navy bar + gold hairline, like the catalogue cover)
+   -------------------------------------------------------------------------- */
+body.redesign-2027 .site-header,
+body.redesign-2027.enterprise-home .site-header,
+body.redesign-2027.enterprise-home.is-scrolled .site-header,
+body.redesign-2027 .site-header:hover,
+body.redesign-2027 .site-header:focus-within,
+body.redesign-2027.enterprise-home .site-header:hover,
+body.redesign-2027.enterprise-home .site-header:focus-within{
+  position:fixed !important;
+  height:86px !important;
+  padding:0 clamp(24px,4.4vw,76px) !important;
+  background:#0C1F3A !important;
+  color:#fff !important;
+  border-bottom:1px solid rgba(201,162,75,.55) !important;
+  box-shadow:none !important;
+  -webkit-backdrop-filter:none !important; backdrop-filter:none !important;
+}
+body.redesign-2027 .site-header .brand{color:#fff !important}
+body.redesign-2027 .site-header .brand-symbol{
+  width:40px !important;height:48px !important;
+  background:#fff;border-radius:4px;padding:3px 4px;box-sizing:border-box;
+  box-shadow:0 0 0 1px rgba(201,162,75,.55);
+}
+body.redesign-2027 .site-header .brand>span{color:#fff !important;font-weight:700 !important;letter-spacing:-.03em !important}
+body.redesign-2027 .site-header .brand small{color:#C9A24B !important;letter-spacing:.14em !important}
+body.redesign-2027 .site-header .nav-item{flex:0 0 auto !important}
+body.redesign-2027 .site-header #nav{gap:6px !important}
+body.redesign-2027 .site-header #nav .nav-link,
+body.redesign-2027 .site-header #nav .nav-link:after{color:#DCE6F1 !important}
+body.redesign-2027 .site-header #nav .nav-link{
+  height:86px !important;padding:0 16px !important;
+  font-family:var(--rdx-sans) !important;font-size:16px !important;font-weight:600 !important;letter-spacing:-.01em !important;
+}
+body.redesign-2027 .site-header #nav .nav-link:hover,
+body.redesign-2027 .site-header #nav .nav-link:focus-visible,
+body.redesign-2027 .site-header #nav .nav-link[aria-current="page"]{color:#fff !important}
+body.redesign-2027 .site-header #nav .nav-item.is-open .nav-link{color:#E4C98B !important}
+body.redesign-2027 .site-header #nav .nav-link::after{background:#C9A24B !important;height:2px !important;bottom:0 !important}
+body.redesign-2027 .site-header .nav-expand{color:#C7D6E6 !important}
+body.redesign-2027 .site-header .nav-submenu,
+body.redesign-2027 .site-header .nav-item:last-child>.nav-submenu{
+  border:1px solid #D9E0E8 !important;border-top:3px solid #C9A24B !important;
+  background:#fff !important;border-radius:2px !important;box-shadow:0 18px 34px rgba(12,31,58,.16) !important;
+}
+body.redesign-2027 .site-header #nav .nav-submenu a{color:#17222F !important;font-size:14px !important}
+body.redesign-2027 .site-header #nav .nav-submenu a:hover{background:#F4F7FA !important;color:#8F6C28 !important}
+body.redesign-2027 .site-header .header-consult{
+  border-radius:2px !important;font-size:13.5px !important;font-weight:700 !important;
+  letter-spacing:0 !important;padding:10px 18px !important;
+}
+body.redesign-2027 .site-header .header-consult:not(.header-online-consult){
+  background:#C9A24B !important;border:1px solid #C9A24B !important;color:#0C1F3A !important;
+}
+body.redesign-2027 .site-header .header-consult:not(.header-online-consult):hover{background:#E4C98B !important;border-color:#E4C98B !important;color:#0C1F3A !important}
+body.redesign-2027 .site-header .header-consult.header-online-consult{
+  background:transparent !important;border:1px solid rgba(228,201,139,.7) !important;color:#E4C98B !important;
+}
+body.redesign-2027 .site-header .header-consult.header-online-consult:hover{background:#E4C98B !important;color:#0C1F3A !important}
+body.redesign-2027 .site-header #menu{color:#fff !important}
+body.redesign-2027 main{padding-top:86px}
+
+/* mobile nav panel (opened with ☰) */
+@media (max-width:1100px){
+  body.redesign-2027 .site-header #nav{
+    background:#0C1F3A !important;border-top:1px solid rgba(201,162,75,.35) !important;
+  }
+  body.redesign-2027 .site-header #nav .nav-link{height:auto !important;min-height:52px !important;padding:12px 0 !important;font-size:17px !important}
+  body.redesign-2027 .site-header .nav-item{border-bottom:1px solid rgba(255,255,255,.12) !important}
+  body.redesign-2027 .site-header .nav-submenu,
+  body.redesign-2027 .site-header .nav-item:last-child>.nav-submenu{
+    background:#12294A !important;border:0 !important;border-radius:0 !important;box-shadow:none !important;
+  }
+  body.redesign-2027 .site-header #nav .nav-submenu a{color:#C7D6E6 !important}
+  body.redesign-2027 .site-header .nav-expand{color:#E4C98B !important}
+  body.redesign-2027 .site-header #menu{color:#fff !important;font-size:26px !important}
+}
+
+/* --------------------------------------------------------------------------
+   2. HERO — catalogue cover composition: navy title block over photo band
+   -------------------------------------------------------------------------- */
+body.redesign-2027 .hero-intro{
+  display:flex !important;flex-direction:column !important;
+  overflow:hidden !important;isolation:isolate !important;background:#0C1F3A !important;
+}
+body.redesign-2027 .hero-intro::before{display:none !important}
+body.redesign-2027 .hero-intro > .reference-hero{
+  order:1 !important;position:relative !important;
+  width:100% !important;max-width:none !important;
+  height:auto !important;min-height:0 !important;
+  display:block !important;text-align:left !important;
+  background:#0C1F3A !important;
+  padding:30px 0 28px !important;
+  overflow:hidden !important;isolation:auto !important;
+}
+body.redesign-2027 .hero-intro > .reference-hero::after{display:none !important}
+body.redesign-2027 .hero-intro > .reference-hero::before{
+  content:"" !important;position:absolute !important;top:0;right:0;width:420px;height:100%;
+  pointer-events:none;z-index:0;
+  background:repeating-linear-gradient(135deg,
+    transparent 0 120px,
+    rgba(201,162,75,.45) 120px 121px,
+    transparent 121px 176px,
+    rgba(201,162,75,.22) 176px 177px,
+    transparent 177px 250px);
+  -webkit-mask-image:linear-gradient(215deg,#000 0%,rgba(0,0,0,.55) 45%,transparent 78%);
+  mask-image:linear-gradient(215deg,#000 0%,rgba(0,0,0,.55) 45%,transparent 78%);
+}
+body.redesign-2027 .hero-intro .hero-content{
+  position:relative;z-index:2;
+  max-width:none !important;width:min(var(--rdx-wrap),calc(100% - 96px)) !important;
+  margin:0 auto !important;padding:0 !important;
+  display:grid !important;grid-template-columns:minmax(0,1fr) 250px !important;
+  gap:40px 56px !important;align-items:start !important;
+  transform:none !important;text-align:left !important;
+}
+body.redesign-2027 .rdx-hero-kicker{
+  margin:0 0 10px !important;
+  font-size:11px !important;font-weight:700 !important;letter-spacing:.24em !important;
+  color:#C9A24B !important;
+}
+body.redesign-2027 .rdx-hero-company{
+  display:flex;align-items:baseline;gap:14px;margin:0 0 12px;
+  color:#fff;
+}
+body.redesign-2027 .rdx-hero-company .ko{font-size:21px;font-weight:700;letter-spacing:-.02em;line-height:1.3}
+body.redesign-2027 .rdx-hero-company .en{font-size:10.5px;font-weight:600;letter-spacing:.24em;color:#8FA6BF}
+body.redesign-2027 .hero-intro .reference-hero h1{
+  font-family:var(--rdx-serif) !important;font-weight:700 !important;
+  font-size:clamp(32px,3.4vw,46px) !important;line-height:1.27 !important;
+  letter-spacing:-.025em !important;color:#fff !important;text-shadow:none !important;
+  margin:0 !important;
+}
+body.redesign-2027 .hero-intro .reference-hero h1 em{
+  display:block;font-style:normal;color:#E4C98B;margin-top:4px;
+}
+body.redesign-2027 .hero-intro .reference-hero h1 em::after{
+  content:"";display:block;width:52px;height:2px;background:#C9A24B;margin-top:14px;
+}
+body.redesign-2027 .hero-intro .reference-hero .rdx-hero-sub{
+  font-family:var(--rdx-sans) !important;
+  font-size:17px !important;font-weight:700 !important;line-height:1.5 !important;
+  letter-spacing:-.015em !important;color:#fff !important;
+  text-shadow:none !important;margin:14px 0 0 !important;
+}
+body.redesign-2027 .rdx-hero-lead{
+  max-width:680px;margin:7px 0 0;
+  font-size:13.5px;line-height:1.72;color:#C7D6E6;letter-spacing:-.005em;
+}
+body.redesign-2027 .rdx-hero-chips{
+  list-style:none;display:flex;flex-wrap:wrap;gap:7px;
+  margin:14px 0 0;padding:0;
+}
+body.redesign-2027 .rdx-hero-chips li{
+  padding:6px 14px;border-radius:3px;
+  background:#C9A24B;color:#0C1F3A;
+  font-size:12px;font-weight:700;letter-spacing:.01em;line-height:1.4;
+}
+body.redesign-2027 .hero-intro .corporate-hero-actions{
+  display:flex !important;flex-wrap:wrap;gap:10px !important;margin-top:18px !important;
+}
+body.redesign-2027 .hero-intro .corporate-button{
+  min-height:50px !important;padding:10px 24px !important;
+  font-size:15px !important;font-weight:700 !important;
+}
+body.redesign-2027 .hero-intro .corporate-button.gold{
+  background:#C9A24B !important;border-color:#C9A24B !important;color:#0C1F3A !important;
+}
+body.redesign-2027 .hero-intro .corporate-button.gold:hover{background:#E4C98B !important;border-color:#E4C98B !important}
+body.redesign-2027 .hero-intro .corporate-button.outline-light{
+  background:transparent !important;border:1px solid rgba(228,201,139,.7) !important;color:#E4C98B !important;
+}
+body.redesign-2027 .hero-intro .corporate-button.outline-light:hover{background:#E4C98B !important;color:#0C1F3A !important}
+body.redesign-2027 .hero-intro .hero-scope{
+  margin:12px 0 0 !important;
+  font-size:11px !important;font-weight:600 !important;letter-spacing:.16em !important;
+  color:#8FA6BF !important;text-shadow:none !important;
+}
+/* right-hand side: white logo block + 2027 label (catalogue p.1) */
+body.redesign-2027 .rdx-hero-side{
+  display:flex;flex-direction:column;align-items:flex-end;gap:14px;
+  padding-top:6px;text-align:right;
+}
+body.redesign-2027 .rdx-logo-block{
+  width:166px;padding:10px;background:#fff;border-radius:9px;
+  box-shadow:0 0 0 1px rgba(201,162,75,.6),0 16px 30px rgba(3,12,26,.35);
+}
+body.redesign-2027 .rdx-logo-block img{display:block;width:100%;height:auto}
+body.redesign-2027 .rdx-year{
+  width:100%;margin:2px 0 0;padding-top:12px;border-top:1px solid rgba(228,201,139,.4);
+  font-size:13px;font-weight:700;letter-spacing:.14em;color:#E4C98B;
+}
+body.redesign-2027 .rdx-side-note{
+  margin:0;font-size:11px;line-height:1.75;color:#8FA6BF;letter-spacing:-.005em;word-break:keep-all;
+}
+
+/* photo band below the title block */
+body.redesign-2027 .hero-intro > .hero-slides{
+  order:2 !important;position:relative !important;inset:auto !important;
+  z-index:1 !important;width:100% !important;margin:0 !important;
+  height:clamp(270px,23vw,330px) !important;
+  background:#0C1F3A !important;
+  border-top:1px solid #C9A24B !important;border-bottom:1px solid #C9A24B !important;
+  overflow:hidden !important;
+}
+body.redesign-2027 .hero-intro > .hero-slides::after{display:none !important}
+body.redesign-2027 .hero-intro > .hero-slides .hero-slide{position:absolute !important;inset:0 !important;background-position:center 42% !important;background-size:cover !important}
+body.redesign-2027 .rdx-hero-caption{
+  position:absolute;left:0;right:0;bottom:0;z-index:3;
+  display:flex;justify-content:space-between;align-items:center;gap:16px;
+  padding:16px clamp(24px,4.4vw,76px);
+  background:linear-gradient(180deg,rgba(12,31,58,0) 0%,rgba(12,31,58,.72) 38%,rgba(12,31,58,.9) 100%);
+  border-top:1px solid rgba(201,162,75,.55);
+  color:#fff;
+}
+body.redesign-2027 .rdx-cap-main{font-size:14.5px;font-weight:700;letter-spacing:-.01em;line-height:1.5}
+body.redesign-2027 .rdx-cap-en{font-size:10px;font-weight:600;letter-spacing:.2em;color:#E4C98B;white-space:nowrap}
+body.redesign-2027 .hero-intro .slide-arrow,
+body.redesign-2027 .hero-intro .slide-controls{display:none !important}
+
+/* --------------------------------------------------------------------------
+   3. SHORTCUT CARDS  (3 white cards, gold accent)
+   -------------------------------------------------------------------------- */
+body.redesign-2027 .reference-utility{
+  background:#fff !important;color:var(--rdx-ink) !important;
+  padding:52px 0 68px !important;overflow:visible !important;isolation:auto !important;
+}
+body.redesign-2027 .reference-utility::before,
+body.redesign-2027 .reference-utility::after{display:none !important}
+body.redesign-2027 .reference-utility > .utility-shell{width:min(var(--rdx-wrap),calc(100% - 96px)) !important;max-width:none !important;margin:0 auto !important}
+body.redesign-2027 .utility-cards{
+  display:grid !important;grid-template-columns:repeat(3,minmax(0,1fr)) !important;gap:18px !important;
+}
+body.redesign-2027 .utility-card{
+  display:grid !important;grid-template-columns:52px minmax(0,1fr) !important;align-items:center !important;
+  gap:0 18px !important;padding:24px 22px !important;min-height:108px !important;
+  background:var(--rdx-card) !important;border:1px solid var(--rdx-line) !important;
+  border-top:3px solid var(--rdx-navy) !important;border-radius:2px !important;
+  color:var(--rdx-ink) !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important;
+  box-shadow:none !important;transform:none !important;transition:transform .2s,border-color .2s,box-shadow .2s !important;
+}
+body.redesign-2027 .utility-card:hover,
+body.redesign-2027 .utility-card:focus-visible{
+  transform:translateY(-3px) !important;border-top-color:#C9A24B !important;
+  background:#fff !important;box-shadow:0 16px 30px rgba(12,31,58,.09) !important;
+}
+body.redesign-2027 .utility-symbol{
+  width:48px !important;height:48px !important;grid-row:auto !important;
+  background:#0C1F3A !important;border:0 !important;display:flex !important;align-items:center !important;justify-content:center !important;
+  border-radius:2px !important;flex-shrink:0 !important;margin:0 !important;
+}
+body.redesign-2027 .utility-symbol svg{width:25px !important;height:25px !important;color:#E4C98B !important}
+body.redesign-2027 .utility-card > div{min-width:0 !important}
+body.redesign-2027 .utility-card .utility-label{
+  display:block !important;font-size:9px !important;font-weight:700 !important;
+  letter-spacing:.18em !important;color:#8F6C28 !important;margin:0 0 4px !important;
+}
+body.redesign-2027 .reference-utility .utility-card h3{
+  font-family:var(--rdx-serif) !important;font-size:20px !important;font-weight:700 !important;
+  letter-spacing:-.02em !important;color:var(--rdx-navy) !important;margin:0 !important;white-space:normal !important;line-height:1.35 !important;
+}
+body.redesign-2027 .reference-utility .utility-card p{
+  display:block !important;font-size:12px !important;line-height:1.6 !important;color:var(--rdx-muted) !important;margin:5px 0 0 !important;
+}
+
+/* --------------------------------------------------------------------------
+   4. SECTION HEADERS — 01 / 02 numbering + serif titles + hairline
+   -------------------------------------------------------------------------- */
+body.redesign-2027 .corporate-section-heading,
+body.redesign-2027 .rdx-sechead{
+  display:grid !important;grid-template-columns:minmax(0,1fr) minmax(0,400px) !important;
+  gap:24px 56px !important;align-items:end !important;
+  margin-bottom:40px !important;padding-bottom:26px !important;
+  border-bottom:1px solid var(--rdx-line) !important;
+}
+body.redesign-2027 .corporate-section-heading > div:first-child,
+body.redesign-2027 .rdx-sechead-main{
+  display:flex !important;align-items:center !important;gap:24px !important;min-width:0 !important;
+}
+body.redesign-2027 .corporate-eyebrow[data-rdx-index]{
+  display:flex !important;flex-direction:column !important;align-items:flex-start !important;justify-content:center !important;
+  gap:4px !important;margin:0 !important;padding:2px 22px 2px 0 !important;
+  border-right:1px solid var(--rdx-line) !important;
+  flex:0 0 auto !important;max-width:230px !important;
+  font-family:var(--rdx-sans) !important;font-size:10px !important;font-weight:700 !important;
+  letter-spacing:.18em !important;color:var(--rdx-gold-dk) !important;line-height:1.5 !important;text-align:left !important;
+}
+body.redesign-2027 .corporate-eyebrow[data-rdx-index]::before{
+  content:attr(data-rdx-index) !important;
+  font-family:var(--rdx-serif) !important;font-size:46px !important;font-weight:700 !important;
+  line-height:1 !important;color:var(--rdx-gold) !important;letter-spacing:0 !important;
+}
+body.redesign-2027 .corporate-section-heading h2,
+body.redesign-2027 .rdx-sechead h2,
+body.redesign-2027 .rdx-section-title{
+  font-family:var(--rdx-serif) !important;font-size:clamp(27px,2.8vw,38px) !important;font-weight:700 !important;
+  line-height:1.36 !important;letter-spacing:-.025em !important;color:var(--rdx-navy) !important;margin:0 !important;
+}
+body.redesign-2027 .corporate-section-heading > p,
+body.redesign-2027 .corporate-section-heading > div:last-child > p,
+body.redesign-2027 .rdx-sechead-desc{
+  font-size:14px !important;line-height:1.85 !important;color:var(--rdx-muted) !important;
+  margin:0 !important;max-width:none !important;
+}
+body.redesign-2027 .corporate-section-heading > div:last-child .corporate-text-link{margin-top:12px !important}
+body.redesign-2027 .corporate-text-link{
+  display:inline-flex !important;align-items:center !important;gap:8px !important;
+  min-height:auto !important;padding-bottom:3px !important;margin-top:16px !important;
+  border-bottom:1px solid var(--rdx-gold) !important;
+  font-size:14px !important;font-weight:700 !important;color:var(--rdx-navy) !important;
+}
+body.redesign-2027 .corporate-text-link::after{content:"→";color:var(--rdx-gold-dk);font-weight:700}
+body.redesign-2027 .corporate-text-link:hover{color:var(--rdx-gold-dk) !important}
+
+/* --------------------------------------------------------------------------
+   5. WHY SHINMYEONG — 4 navy strength cards (catalogue p.2)
+   -------------------------------------------------------------------------- */
+body.redesign-2027 .rdx-strengths{padding:76px 0 0;background:#fff}
+body.redesign-2027 .rdx-strengths .corporate-eyebrow{
+  display:flex !important;align-items:baseline !important;gap:14px !important;
+  margin:0 0 12px !important;font-size:12px !important;font-weight:700 !important;
+  letter-spacing:.18em !important;color:var(--rdx-gold-dk) !important;
+}
+body.redesign-2027 .rdx-strengths .corporate-eyebrow::before{
+  content:attr(data-rdx-index);font-family:var(--rdx-serif);font-size:34px;font-weight:700;color:var(--rdx-gold);letter-spacing:0;line-height:1;
+}
+body.redesign-2027 .corporate-strengths{
+  max-width:var(--rdx-wrap) !important;width:calc(100% - 96px) !important;margin:28px auto 0 !important;
+  display:grid !important;grid-template-columns:repeat(4,minmax(0,1fr)) !important;gap:16px !important;
+  border:0 !important;padding:0 !important;background:transparent !important;
+  counter-reset:rdx-str !important;
+}
+body.redesign-2027 .corporate-strengths .company-strength{
+  position:relative !important;display:block !important;
+  background:var(--rdx-navy) !important;color:#fff !important;
+  border:0 !important;border-top:3px solid var(--rdx-gold) !important;border-radius:2px !important;
+  padding:24px 22px 24px !important;text-align:left !important;
+  counter-increment:rdx-str !important;
+}
+body.redesign-2027 .corporate-strengths .company-strength::before{
+  content:"0" counter(rdx-str);
+  display:block;font-family:var(--rdx-serif);font-size:26px;font-weight:700;line-height:1;
+  color:var(--rdx-gold-lt);margin-bottom:26px;
+}
+body.redesign-2027 .corporate-strengths .company-strength::after{
+  content:"";position:absolute;right:18px;top:20px;width:26px;height:26px;
+  background:no-repeat center/contain url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23C9A24B' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'><path d='M3 21V9l7 4V9l7 4V3h4v18H3Zm4-4h1m4 0h1m4 0h1'/></svg>");
+  opacity:.9;
+}
+body.redesign-2027 .corporate-strengths .company-strength:nth-child(2)::after{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23C9A24B' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'><path d='m3 6 9-4 9 4-9 4-9-4Zm0 0v12l9 4 9-4V6M12 10v12'/></svg>")}
+body.redesign-2027 .corporate-strengths .company-strength:nth-child(3)::after{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23C9A24B' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'><path d='m2 12 10-9 10 9M5 10v11h14V10M9 21v-7h6v7'/></svg>")}
+body.redesign-2027 .corporate-strengths .company-strength:nth-child(4)::after{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23C9A24B' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'><path d='m12 2 8 4v6c0 5-8 10-8 10S4 17 4 12V6l8-4Zm-4 10 3 3 5-6'/></svg>")}
+body.redesign-2027 .corporate-strengths svg{display:none !important}
+body.redesign-2027 .corporate-strengths strong{
+  display:block !important;font-family:var(--rdx-serif) !important;
+  font-size:20px !important;font-weight:700 !important;line-height:1.4 !important;color:#fff !important;
+}
+body.redesign-2027 .corporate-strengths span{
+  display:block !important;margin-top:8px !important;font-size:13px !important;line-height:1.7 !important;color:var(--rdx-light) !important;font-weight:400 !important;
+}
+
+/* --------------------------------------------------------------------------
+   6. SERVICES — two image-led cards (catalogue p.3 / p.5 card tone)
+   -------------------------------------------------------------------------- */
+body.redesign-2027 .corporate-services{background:#fff !important}
+body.redesign-2027 .corporate-services .corporate-section{
+  max-width:var(--rdx-wrap) !important;width:calc(100% - 96px) !important;
+  margin:0 auto !important;padding:84px 0 20px !important;
+}
+body.redesign-2027 .corporate-service-cards{display:grid !important;grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:22px !important}
+body.redesign-2027 .corporate-service-card{
+  display:flex !important;flex-direction:column !important;
+  background:#fff !important;border:1px solid var(--rdx-line) !important;border-top:3px solid var(--rdx-navy) !important;
+  border-radius:2px !important;overflow:hidden !important;box-shadow:none !important;
+  transition:transform .22s,border-color .22s,box-shadow .22s !important;
+}
+body.redesign-2027 .corporate-service-card:hover{
+  transform:translateY(-4px) !important;border-top-color:var(--rdx-gold) !important;box-shadow:0 20px 36px rgba(12,31,58,.1) !important;
+}
+body.redesign-2027 .corporate-service-card > img{
+  width:100% !important;height:auto !important;aspect-ratio:16/9 !important;object-fit:cover !important;
+  display:block !important;border-radius:0 !important;transform:none !important;
+}
+body.redesign-2027 .corporate-service-card > div{
+  position:relative !important;inset:auto !important;flex:1 !important;
+  padding:26px 28px 28px !important;background:#fff !important;transform:none !important;
+}
+body.redesign-2027 .corporate-service-card > div > span:first-child{
+  display:inline-block;padding:5px 10px;border-radius:2px;
+  background:var(--rdx-navy);color:var(--rdx-gold-lt);
+  font-size:10px !important;font-weight:700 !important;letter-spacing:.16em !important;line-height:1.4 !important;
+}
+body.redesign-2027 .corporate-service-card h3{
+  font-family:var(--rdx-serif) !important;font-size:25px !important;font-weight:700 !important;
+  color:var(--rdx-navy) !important;letter-spacing:-.025em !important;margin:14px 0 0 !important;line-height:1.4 !important;
+}
+body.redesign-2027 .corporate-service-card p{font-size:14px !important;line-height:1.85 !important;color:var(--rdx-muted) !important;margin:10px 0 0 !important}
+body.redesign-2027 .corporate-service-card .service-link{
+  display:inline-flex !important;align-items:center !important;gap:8px !important;
+  margin-top:18px !important;font-size:13px !important;font-weight:700 !important;color:var(--rdx-gold-dk) !important;opacity:1 !important;
+}
+body.redesign-2027 .corporate-service-card .service-link::after{content:"→"}
+
+/* --------------------------------------------------------------------------
+   7. MATERIALS  (new section mirroring catalogue p.3)
+   -------------------------------------------------------------------------- */
+body.redesign-2027 .rdx-materials{background:var(--rdx-tint);padding:84px 0 76px;border-top:1px solid var(--rdx-line);border-bottom:1px solid var(--rdx-line)}
+body.redesign-2027 .rdx-mat-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+body.redesign-2027 .rdx-mat-card{
+  position:relative;background:#fff;border:1px solid var(--rdx-line);border-radius:2px;
+  padding:16px 18px 18px;
+}
+body.redesign-2027 .rdx-mat-tag{
+  position:absolute;left:26px;top:26px;z-index:2;
+  padding:5px 10px;border-radius:2px;background:var(--rdx-navy);color:var(--rdx-gold-lt);
+  font-size:9.5px;font-weight:700;letter-spacing:.14em;
+}
+body.redesign-2027 .rdx-mat-img{
+  aspect-ratio:4/2.6;background:#fff;border-bottom:1px solid var(--rdx-line-lt);
+  display:flex;align-items:center;justify-content:center;overflow:hidden;
+}
+body.redesign-2027 .rdx-mat-img img{width:100%;height:100%;object-fit:contain}
+body.redesign-2027 .rdx-mat-card h3{
+  font-family:var(--rdx-sans) !important;font-size:19px !important;font-weight:800 !important;
+  color:var(--rdx-navy) !important;letter-spacing:-.02em !important;margin:14px 0 0 !important;line-height:1.4 !important;
+}
+body.redesign-2027 .rdx-mat-en{font-size:10px;font-weight:600;letter-spacing:.16em;color:var(--rdx-faint);margin:3px 0 0}
+body.redesign-2027 .rdx-mat-spec{list-style:none;margin:12px 0 0;padding:12px 0 0;border-top:1px solid var(--rdx-line-lt)}
+body.redesign-2027 .rdx-mat-spec li{font-size:12.5px;line-height:1.75;color:var(--rdx-ink)}
+body.redesign-2027 .rdx-mat-use{margin:12px 0 0;font-size:12.5px;line-height:1.65;color:var(--rdx-ink);font-weight:600}
+body.redesign-2027 .rdx-mat-use span{display:block;font-size:10px;font-weight:700;letter-spacing:.08em;color:var(--rdx-gold-dk);margin-bottom:2px}
+
+body.redesign-2027 .rdx-thermal{
+  margin-top:16px;background:var(--rdx-navy);color:#fff;border-radius:3px;
+  display:grid;grid-template-columns:1.15fr .62fr .78fr;gap:28px;align-items:stretch;
+  padding:30px 32px;position:relative;overflow:hidden;
+  box-shadow:inset 0 0 0 1px rgba(46,77,119,.55);
+}
+body.redesign-2027 .rdx-thermal::after{
+  content:"";position:absolute;top:0;right:0;width:180px;height:120px;pointer-events:none;
+  background:repeating-linear-gradient(135deg,transparent 0 26px,rgba(201,162,75,.4) 26px 27px,transparent 27px 46px,rgba(201,162,75,.2) 46px 47px,transparent 47px 70px);
+  -webkit-mask-image:linear-gradient(215deg,#000,transparent 80%);mask-image:linear-gradient(215deg,#000,transparent 80%);
+}
+body.redesign-2027 .rdx-thermal-kicker{margin:0;font-size:10px;font-weight:700;letter-spacing:.2em;color:var(--rdx-gold-lt)}
+body.redesign-2027 .rdx-thermal-copy h3{
+  font-family:var(--rdx-serif) !important;font-size:30px !important;font-weight:700 !important;
+  color:#fff !important;letter-spacing:-.02em !important;margin:10px 0 0 !important;line-height:1.3 !important;
+}
+body.redesign-2027 .rdx-thermal-sub{margin:8px 0 0;font-size:13px;font-weight:600;color:var(--rdx-gold-lt)}
+body.redesign-2027 .rdx-thermal-sub i{font-style:normal;opacity:.6;margin:0 4px}
+body.redesign-2027 .rdx-thermal-copy ul{
+  list-style:none;margin:16px 0 0;padding:16px 0 0;border-top:1px solid rgba(201,162,75,.4);
+}
+body.redesign-2027 .rdx-thermal-copy li{
+  position:relative;padding-left:13px;font-size:13.5px;line-height:1.85;color:var(--rdx-light-2);
+}
+body.redesign-2027 .rdx-thermal-copy li::before{content:"";position:absolute;left:0;top:10px;width:4px;height:4px;border-radius:50%;background:var(--rdx-gold)}
+body.redesign-2027 .rdx-thermal-callout{
+  display:inline-block;margin:16px 0 0;padding:10px 14px;border-radius:2px;
+  background:var(--rdx-navy-2);border:1px solid var(--rdx-navy-ln);
+  font-size:12.5px;font-weight:700;color:var(--rdx-gold-lt);line-height:1.5;
+}
+body.redesign-2027 .rdx-thermal-size{margin:10px 0 0;font-size:11.5px;color:var(--rdx-gold-lt);letter-spacing:.01em}
+body.redesign-2027 .rdx-thermal-photo{margin:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;z-index:1}
+body.redesign-2027 .rdx-thermal-photo img{
+  width:100%;max-width:230px;height:auto;border-radius:3px;border:1px solid var(--rdx-gold);display:block;
+}
+body.redesign-2027 .rdx-thermal-photo figcaption{margin-top:12px;display:flex;flex-direction:column;gap:2px}
+body.redesign-2027 .rdx-thermal-photo strong{font-size:12.5px;color:#fff;font-weight:700}
+body.redesign-2027 .rdx-thermal-photo span{font-size:11px;color:#9FB7D0}
+body.redesign-2027 .rdx-thermal-photo small{font-size:10.5px;color:#8FA6BF;line-height:1.5;margin-top:2px}
+body.redesign-2027 .rdx-thermal-result{
+  background:var(--rdx-navy-2);border:1px solid var(--rdx-navy-ln);border-radius:3px;
+  padding:18px 20px;z-index:1;
+}
+body.redesign-2027 .rdx-result-kicker{margin:0 0 12px;font-size:10px;font-weight:700;letter-spacing:.2em;color:var(--rdx-gold-lt)}
+body.redesign-2027 .rdx-result-label{font-size:11.5px;font-weight:700;color:var(--rdx-gold-lt);margin:10px 0 2px;letter-spacing:.03em}
+body.redesign-2027 .rdx-thermal-result p{font-size:12.5px;line-height:1.7;color:var(--rdx-light-2);margin:0}
+body.redesign-2027 .rdx-thermal-result p strong{color:#fff}
+body.redesign-2027 .rdx-thermal-result .rdx-result-note{margin-top:12px;padding-top:10px;border-top:1px solid var(--rdx-navy-ln);font-size:10.5px;line-height:1.6;color:#8FA6BF}
+
+body.redesign-2027 .rdx-mat-wide{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px}
+body.redesign-2027 .rdx-mat-wide-card{
+  display:grid;grid-template-columns:minmax(0,46%) minmax(0,1fr);gap:22px;align-items:center;
+  background:#fff;border:1px solid var(--rdx-line);border-radius:2px;padding:16px;
+}
+body.redesign-2027 .rdx-mat-wide-img{border-radius:2px;overflow:hidden;aspect-ratio:4/3;background:#EEF1F4}
+body.redesign-2027 .rdx-mat-wide-img img{width:100%;height:100%;object-fit:cover;display:block}
+body.redesign-2027 .rdx-mat-wide-copy h3{
+  font-family:var(--rdx-serif) !important;font-size:24px !important;font-weight:700 !important;
+  color:var(--rdx-navy) !important;letter-spacing:-.025em !important;margin:0 !important;line-height:1.35 !important;
+}
+body.redesign-2027 .rdx-mat-wide-copy .rdx-mat-en{margin-top:4px}
+body.redesign-2027 .rdx-mat-wide-desc{margin:12px 0 0;font-size:13.5px;line-height:1.8;color:var(--rdx-ink)}
+body.redesign-2027 .rdx-mat-wide-copy .rdx-mat-use{margin-top:14px}
+
+body.redesign-2027 .rdx-reco{
+  margin-top:16px;display:grid;grid-template-columns:150px minmax(0,1fr);gap:24px;align-items:center;
+  background:var(--rdx-gold-pale);border-radius:2px;padding:22px 26px;
+}
+body.redesign-2027 .rdx-reco-title{margin:0;padding-right:22px;border-right:1px solid #E0D2B0;line-height:1.45}
+body.redesign-2027 .rdx-reco-title strong{display:block;font-size:14.5px;font-weight:800;color:var(--rdx-navy)}
+body.redesign-2027 .rdx-reco-title span{display:block;font-size:14.5px;font-weight:800;color:var(--rdx-navy)}
+body.redesign-2027 .rdx-reco-list{margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+body.redesign-2027 .rdx-reco-list dt{font-size:12px;font-weight:700;color:var(--rdx-gold-dk);margin-bottom:3px}
+body.redesign-2027 .rdx-reco-list dd{margin:0;font-size:12.5px;line-height:1.6;color:var(--rdx-ink)}
+body.redesign-2027 .rdx-mat-note{margin:16px 0 0;font-size:11.5px;line-height:1.7;color:var(--rdx-muted)}
+body.redesign-2027 .rdx-mat-note a{font-weight:700;color:var(--rdx-navy);border-bottom:1px solid var(--rdx-gold)}
+
+/* --------------------------------------------------------------------------
+   8. PROJECTS — catalogue case cards (p.5)
+   -------------------------------------------------------------------------- */
+body.redesign-2027 #projects.corporate-projects{
+  background:#fff !important;padding-top:84px !important;padding-bottom:68px !important;
+  max-width:var(--rdx-wrap) !important;width:calc(100% - 96px) !important;
+  margin:0 auto !important;
+}
+body.redesign-2027 .corporate-projects .reference-title.corporate-section-heading{
+  display:grid !important;grid-template-columns:auto minmax(0,1fr) !important;
+  column-gap:24px !important;row-gap:8px !important;align-items:center !important;
+  text-align:left !important;
+}
+body.redesign-2027 .corporate-projects .reference-title .corporate-eyebrow{grid-row:1/3 !important}
+body.redesign-2027 .corporate-projects .reference-title h2{grid-column:2 !important;grid-row:1 !important}
+body.redesign-2027 .corporate-projects .reference-title > p:not(.corporate-eyebrow){
+  grid-column:2 !important;grid-row:2 !important;margin:0 !important;text-align:left !important;
+  font-size:13.5px !important;color:var(--rdx-muted) !important;
+}
+body.redesign-2027.enterprise-site .project-grid article,
+body.redesign-2027.enterprise-site .project-grid article:first-child{
+  position:relative !important;display:block !important;min-height:0 !important;
+  margin:0 !important;padding:12px 12px 20px !important;
+  background:var(--rdx-card) !important;border:1px solid var(--rdx-line) !important;
+  border-radius:2px !important;overflow:hidden !important;isolation:auto !important;
+  align-items:stretch !important;justify-content:flex-start !important;
+}
+body.redesign-2027.enterprise-site .project-grid article::after{display:none !important}
+body.redesign-2027.enterprise-site .project-grid article .project-image,
+body.redesign-2027.enterprise-site .project-grid article:first-child .project-image{
+  position:relative !important;inset:auto !important;z-index:0 !important;
+  width:100% !important;height:auto !important;aspect-ratio:1/1 !important;
+  border-radius:2px !important;overflow:hidden !important;transform:none !important;
+  background-size:cover !important;background-position:center !important;
+}
+body.redesign-2027.enterprise-site .project-grid article:hover .project-image,
+body.redesign-2027.enterprise-site .project-grid article:focus-within .project-image{transform:none !important;filter:none !important}
+body.redesign-2027.enterprise-site .project-grid .project-image > span,
+body.redesign-2027.enterprise-site .project-grid article:first-child .project-image > span{
+  position:absolute !important;left:14px !important;top:14px !important;right:auto !important;bottom:auto !important;
+  margin:0 !important;padding:5px 10px !important;border:0 !important;border-radius:2px !important;
+  background:var(--rdx-gold) !important;color:var(--rdx-navy-d) !important;
+  font-size:10px !important;font-weight:700 !important;letter-spacing:.1em !important;line-height:1.5 !important;
+}
+body.redesign-2027.enterprise-site .project-grid .photo-kind{
+  display:inline-block !important;margin:14px 14px 0 !important;padding:3px 8px !important;
+  border-radius:2px !important;font-size:10.5px !important;line-height:1.6 !important;font-weight:700 !important;
+  letter-spacing:.02em !important;color:var(--rdx-gold-dk) !important;background:var(--rdx-gold-pale) !important;
+}
+body.redesign-2027.enterprise-site .project-grid .photo-kind.is-actual{color:var(--rdx-navy) !important;background:#E4EAF1 !important}
+body.redesign-2027.enterprise-site .project-grid .project-info,
+body.redesign-2027.enterprise-site .project-grid article:first-child .project-info{position:relative !important;margin:8px 14px 0 !important;padding:0 !important}
+body.redesign-2027.enterprise-site .project-grid .project-info h3,
+body.redesign-2027.enterprise-site .project-grid article:first-child h3{
+  font-family:var(--rdx-serif) !important;font-size:23px !important;font-weight:700 !important;
+  color:var(--rdx-navy) !important;letter-spacing:-.025em !important;margin:0 !important;line-height:1.35 !important;
+}
+body.redesign-2027.enterprise-site .project-grid article > p:not(.photo-kind),
+body.redesign-2027.enterprise-site .project-grid article:first-child > p:not(.photo-kind){
+  margin:6px 14px 0 !important;max-width:none !important;font-size:13.5px !important;line-height:1.7 !important;color:var(--rdx-muted) !important;
+}
+body.redesign-2027 .corporate-projects .filters{display:flex !important;flex-wrap:wrap !important;gap:8px !important;margin-bottom:26px !important}
+body.redesign-2027 .corporate-projects .filters button{
+  min-height:40px !important;padding:8px 18px !important;border-radius:2px !important;
+  border:1px solid var(--rdx-line) !important;background:#fff !important;
+  font-size:13px !important;font-weight:600 !important;color:var(--rdx-muted) !important;
+}
+body.redesign-2027 .corporate-projects .filters button.selected{
+  background:var(--rdx-navy) !important;border-color:var(--rdx-navy) !important;color:#fff !important;
+  box-shadow:inset 0 -2px 0 var(--rdx-gold);
+}
+body.redesign-2027 .corporate-projects .filters button:hover{border-color:var(--rdx-gold) !important;color:var(--rdx-navy) !important}
+body.redesign-2027 .project-grid{display:grid !important;grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:20px !important}
+body.redesign-2027 .project-grid article{
+  position:relative !important;background:var(--rdx-card) !important;
+  border:1px solid var(--rdx-line) !important;border-radius:2px !important;
+  padding:12px 12px 20px !important;border-bottom:1px solid var(--rdx-line) !important;
+}
+body.redesign-2027 .project-grid article .project-image{
+  width:100% !important;height:auto !important;aspect-ratio:16/9.2 !important;
+  border-radius:2px !important;overflow:hidden !important;background-size:cover !important;background-position:center !important;
+}
+body.redesign-2027 .project-grid article .project-image > span{
+  left:14px !important;top:14px !important;bottom:auto !important;
+  padding:5px 10px !important;border-radius:2px !important;
+  background:var(--rdx-gold) !important;color:var(--rdx-navy-d) !important;
+  font-size:10px !important;font-weight:700 !important;letter-spacing:.1em !important;
+}
+body.redesign-2027 .project-grid .photo-kind{
+  display:inline-block !important;margin:14px 14px 0 !important;padding:3px 8px !important;
+  font-size:10.5px !important;font-weight:700 !important;letter-spacing:.02em !important;
+  color:var(--rdx-gold-dk) !important;background:var(--rdx-gold-pale) !important;border-radius:2px !important;
+}
+body.redesign-2027 .project-grid .photo-kind.is-actual{color:var(--rdx-navy) !important;background:#E4EAF1 !important}
+body.redesign-2027 .project-grid .project-info{margin:8px 14px 0 !important}
+body.redesign-2027 .project-grid .project-info h3{
+  font-family:var(--rdx-serif) !important;font-size:23px !important;font-weight:700 !important;
+  color:var(--rdx-navy) !important;letter-spacing:-.025em !important;margin:0 !important;line-height:1.35 !important;
+}
+body.redesign-2027 .project-grid article > p:not(.photo-kind){
+  margin:6px 14px 0 !important;font-size:13.5px !important;line-height:1.7 !important;color:var(--rdx-muted) !important;
+}
+body.redesign-2027 .corporate-projects .portfolio-note{
+  display:flex !important;justify-content:space-between !important;align-items:center !important;gap:16px !important;
+  margin-top:22px !important;padding:16px 0 0 !important;border-top:1px solid var(--rdx-line) !important;
+  font-size:13.5px !important;color:var(--rdx-muted) !important;
+}
+body.redesign-2027 .corporate-projects .portfolio-note a{font-weight:700 !important;color:var(--rdx-navy) !important;border-bottom:1px solid var(--rdx-gold) !important}
+body.redesign-2027 .corporate-projects .sample-note{margin-top:8px !important;font-size:11.5px !important;color:var(--rdx-faint) !important}
+
+/* --------------------------------------------------------------------------
+   9. ABOUT — photo gallery + company facts table (catalogue p.1 overview)
+   -------------------------------------------------------------------------- */
+body.redesign-2027 .corporate-overview{
+  background:#fff !important;
+  max-width:var(--rdx-wrap) !important;width:calc(100% - 96px) !important;
+  margin:0 auto !important;padding:72px 0 84px !important;
+  display:grid !important;grid-template-columns:1.02fr 1fr !important;gap:56px !important;align-items:center !important;
+}
+body.redesign-2027 .corporate-overview .factory-photo-gallery{min-height:0 !important;height:auto !important;align-self:center !important}
+body.redesign-2027 .corporate-overview-copy{text-align:left !important}
+body.redesign-2027 .corporate-overview-copy .corporate-eyebrow{justify-content:flex-start !important}
+body.redesign-2027 .corporate-overview-copy .corporate-text-link{margin-left:0 !important}
+body.redesign-2027 .corporate-overview .factory-photo-stage{
+  aspect-ratio:16/10 !important;border-radius:2px !important;overflow:hidden !important;background:#0C1F3A !important;
+  border:1px solid var(--rdx-line) !important;box-shadow:0 0 0 1px rgba(201,162,75,.35) !important;
+}
+body.redesign-2027 .corporate-overview .factory-photo-stage > img{width:100% !important;height:100% !important;object-fit:cover !important}
+body.redesign-2027 .corporate-overview .factory-photo-thumbnails{gap:8px !important;margin-top:10px !important}
+body.redesign-2027 .corporate-overview .factory-photo-thumbnails > button{
+  padding:3px !important;border-radius:2px !important;border:2px solid transparent !important;background:transparent !important;
+}
+body.redesign-2027 .corporate-overview .factory-photo-thumbnails > button[aria-pressed="true"]{border-color:var(--rdx-gold) !important}
+body.redesign-2027 .corporate-overview .factory-photo-thumbnails img{border-radius:0 !important}
+body.redesign-2027 .corporate-overview-copy .corporate-eyebrow[data-rdx-index]{
+  flex-direction:row !important;align-items:baseline !important;gap:14px !important;
+  border-right:0 !important;padding:0 !important;margin:0 0 14px !important;max-width:none !important;
+}
+body.redesign-2027 .corporate-overview-copy h2{
+  font-family:var(--rdx-serif) !important;font-size:clamp(27px,2.8vw,38px) !important;font-weight:700 !important;
+  line-height:1.36 !important;letter-spacing:-.025em !important;color:var(--rdx-navy) !important;margin:0 !important;
+}
+body.redesign-2027 .corporate-overview-copy > p:not(.corporate-eyebrow){font-size:14.5px !important;line-height:1.9 !important;color:var(--rdx-muted) !important;margin:16px 0 0 !important}
+body.redesign-2027 .corporate-overview-copy > .section-lead{font-size:17px !important;font-weight:700 !important;color:var(--rdx-navy) !important;margin-top:18px !important;line-height:1.6 !important}
+body.redesign-2027 .corporate-overview .overview-facts{margin-top:26px !important;border-top:1px solid var(--rdx-navy) !important}
+body.redesign-2027 .corporate-overview .overview-facts > div{
+  display:grid !important;grid-template-columns:96px minmax(0,1fr) !important;gap:16px !important;
+  padding:12px 0 !important;border-bottom:1px solid var(--rdx-line) !important;font-size:13.5px !important;
+}
+body.redesign-2027 .corporate-overview .overview-facts dt{color:var(--rdx-gold-dk) !important;font-weight:700 !important;font-size:12.5px !important}
+body.redesign-2027 .corporate-overview .overview-facts dd{margin:0 !important;color:var(--rdx-ink) !important;font-weight:600 !important;line-height:1.65 !important}
+
+/* --------------------------------------------------------------------------
+   10. HWASEONG FACTORY — full navy band (catalogue p.2 navy card)
+   -------------------------------------------------------------------------- */
+body.redesign-2027 .enterprise-factory{
+  background:var(--rdx-navy) !important;color:#fff !important;
+  display:grid !important;grid-template-columns:1.05fr 1fr !important;
+  min-height:0 !important;overflow:hidden !important;position:relative !important;
+  max-width:var(--rdx-wrap) !important;width:calc(100% - 96px) !important;
+  margin:0 auto !important;border-radius:3px !important;
+}
+body.redesign-2027 .enterprise-factory::after{
+  content:"";position:absolute;right:0;top:0;width:340px;height:160px;pointer-events:none;
+  background:repeating-linear-gradient(135deg,transparent 0 40px,rgba(201,162,75,.42) 40px 41px,transparent 41px 68px,rgba(201,162,75,.22) 68px 69px,transparent 69px 104px);
+  -webkit-mask-image:linear-gradient(215deg,#000,transparent 82%);mask-image:linear-gradient(215deg,#000,transparent 82%);
+}
+body.redesign-2027 .enterprise-factory-visual{position:relative !important;min-width:0 !important;min-height:520px !important;margin:0 !important}
+body.redesign-2027 .enterprise-factory-visual > img{position:absolute !important;inset:0 !important;width:100% !important;height:100% !important;object-fit:cover !important;object-position:center !important}
+body.redesign-2027 .enterprise-factory-visual::after{
+  content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(12,31,58,.15),rgba(12,31,58,.55));pointer-events:none;
+}
+body.redesign-2027 .enterprise-factory-content{
+  display:flex !important;flex-direction:column !important;justify-content:center !important;
+  padding:84px clamp(40px,5vw,92px) 84px !important;min-width:0 !important;
+}
+body.redesign-2027 .enterprise-factory-content .corporate-eyebrow[data-rdx-index]{
+  color:var(--rdx-gold-lt) !important;border-right-color:rgba(228,201,139,.35) !important;margin-bottom:20px !important;
+}
+body.redesign-2027 .enterprise-factory-content .corporate-eyebrow[data-rdx-index]::before{color:var(--rdx-gold-lt) !important}
+body.redesign-2027 .enterprise-factory-content h2{
+  font-family:var(--rdx-serif) !important;font-size:clamp(28px,2.8vw,38px) !important;font-weight:700 !important;
+  color:#fff !important;letter-spacing:-.025em !important;line-height:1.36 !important;margin:0 0 0 0 !important;
+}
+body.redesign-2027.enterprise-site .enterprise-factory .enterprise-factory-content > p:not(.corporate-eyebrow){font-size:14.5px !important;line-height:1.9 !important;color:var(--rdx-light) !important;margin:16px 0 0 !important;font-weight:500 !important}
+body.redesign-2027 .enterprise-factory-points{display:grid !important;grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:22px !important;margin:28px 0 0 !important}
+body.redesign-2027 .enterprise-factory-points > div{border-left:2px solid var(--rdx-gold);padding:2px 0 2px 16px}
+body.redesign-2027 .enterprise-factory-points h3{font-family:var(--rdx-sans) !important;font-size:15px !important;font-weight:700 !important;color:#fff !important;margin:0 0 6px !important;letter-spacing:-.01em !important}
+body.redesign-2027 .enterprise-factory-points p{font-size:12.5px !important;line-height:1.75 !important;color:var(--rdx-light) !important;margin:0 !important}
+body.redesign-2027 .enterprise-factory-content .corporate-button{margin-top:30px !important;align-self:flex-start !important;border-radius:2px !important}
+body.redesign-2027 .enterprise-factory-content .corporate-button.outline-light{
+  background:transparent !important;border:1px solid rgba(228,201,139,.7) !important;color:var(--rdx-gold-lt) !important;
+}
+body.redesign-2027 .enterprise-factory-content .corporate-button.outline-light:hover{background:var(--rdx-gold) !important;color:var(--rdx-navy-d) !important;border-color:var(--rdx-gold) !important}
+
+/* --------------------------------------------------------------------------
+   11. CONSULTATION — 4-step process cards (catalogue p.7 process strip)
+   -------------------------------------------------------------------------- */
+body.redesign-2027 .corporate-consultation{
+  background:#fff !important;padding-top:84px !important;padding-bottom:76px !important;
+  max-width:var(--rdx-wrap) !important;width:calc(100% - 96px) !important;margin:0 auto !important;
+}
+body.redesign-2027 .consultation-steps{
+  display:grid !important;grid-template-columns:repeat(4,minmax(0,1fr)) !important;gap:16px !important;
+  border-top:0 !important;
+}
+body.redesign-2027 .consultation-steps article{
+  position:relative !important;background:var(--rdx-card) !important;border:1px solid var(--rdx-line) !important;
+  border-top:3px solid var(--rdx-gold) !important;border-radius:2px !important;
+  padding:22px 22px 24px !important;margin:0 !important;
+  counter-increment:rdx-step !important;
+}
+body.redesign-2027 .consultation-steps{counter-reset:rdx-step !important}
+body.redesign-2027 .consultation-steps article::before{
+  content:"0" counter(rdx-step);
+  display:block;font-family:var(--rdx-serif);font-size:20px;font-weight:700;color:var(--rdx-gold);line-height:1;margin-bottom:14px;
+}
+body.redesign-2027 .consultation-steps svg{display:none !important}
+body.redesign-2027 .consultation-steps h3{
+  font-family:var(--rdx-sans) !important;font-size:17px !important;font-weight:800 !important;
+  color:var(--rdx-navy) !important;margin:0 0 8px !important;letter-spacing:-.02em !important;line-height:1.45 !important;
+}
+body.redesign-2027 .consultation-steps p{font-size:13px !important;line-height:1.8 !important;color:var(--rdx-muted) !important;margin:0 !important}
+body.redesign-2027 .consultation-bottom{
+  margin-top:20px !important;padding:20px 24px !important;
+  background:var(--rdx-navy) !important;border:0 !important;border-radius:2px !important;
+  display:flex !important;justify-content:space-between !important;align-items:center !important;gap:16px !important;
+}
+body.redesign-2027 .consultation-bottom p{font-size:13.5px !important;color:var(--rdx-light) !important;margin:0 !important}
+body.redesign-2027 .consultation-bottom a{
+  font-size:17px !important;font-weight:700 !important;color:var(--rdx-gold-lt) !important;letter-spacing:-.01em !important;
+}
+
+/* --------------------------------------------------------------------------
+   12. FAQ — navy block with catalogue card list
+   -------------------------------------------------------------------------- */
+body.redesign-2027 .corporate-faq{background:var(--rdx-navy) !important;color:#fff !important;position:relative !important;overflow:hidden !important}
+body.redesign-2027 .corporate-faq::after{display:none !important}
+body.redesign-2027 .corporate-faq > .corporate-section{
+  max-width:var(--rdx-wrap) !important;width:calc(100% - 96px) !important;
+  padding:84px 0 !important;display:grid !important;grid-template-columns:.8fr 1.4fr !important;gap:64px !important;
+  position:relative !important;z-index:1 !important;
+}
+body.redesign-2027 .corporate-faq .corporate-eyebrow[data-rdx-index]{
+  color:var(--rdx-gold-lt) !important;border-right-color:rgba(228,201,139,.35) !important;flex-direction:row !important;align-items:baseline !important;justify-content:flex-start !important;gap:14px !important;border-right:0 !important;padding:0 !important;margin:0 0 16px !important;max-width:none !important;
+}
+body.redesign-2027 .corporate-faq .corporate-eyebrow[data-rdx-index]::before{color:var(--rdx-gold) !important;font-size:40px !important}
+body.redesign-2027 .corporate-faq h2{
+  font-family:var(--rdx-serif) !important;font-size:clamp(27px,2.8vw,38px) !important;font-weight:700 !important;
+  color:#fff !important;letter-spacing:-.025em !important;line-height:1.36 !important;margin:0 !important;
+}
+body.redesign-2027 .corporate-faq .corporate-section > div > p:not(.corporate-eyebrow){font-size:14px !important;line-height:1.9 !important;color:var(--rdx-light) !important;margin-top:16px !important}
+body.redesign-2027 .corporate-faq .corporate-text-link{color:var(--rdx-gold-lt) !important;border-color:var(--rdx-gold) !important}
+body.redesign-2027 .corporate-faq-list details{
+  background:var(--rdx-navy-2) !important;border:1px solid var(--rdx-navy-ln) !important;
+  border-left:3px solid var(--rdx-gold) !important;border-radius:2px !important;margin-bottom:10px !important;
+}
+body.redesign-2027 .corporate-faq-list details:first-child{border-top:1px solid var(--rdx-navy-ln) !important}
+body.redesign-2027 .corporate-faq-list summary{
+  padding:18px 46px 18px 20px !important;font-size:15.5px !important;font-weight:700 !important;color:#fff !important;line-height:1.6 !important;
+}
+body.redesign-2027 .corporate-faq-list summary::after{right:20px !important;top:15px !important;color:var(--rdx-gold-lt) !important;font-size:22px !important}
+body.redesign-2027.enterprise-site .corporate-faq .corporate-faq-list details > p{padding:0 20px 20px !important;font-size:13.5px !important;line-height:1.85 !important;color:var(--rdx-light) !important;margin:0 !important;font-weight:400 !important}
+
+/* --------------------------------------------------------------------------
+   13. SUPPORT — guide & customer centre strip
+   -------------------------------------------------------------------------- */
+body.redesign-2027 .reference-support.corporate-support{
+  background:var(--rdx-tint) !important;padding:68px 0 72px !important;border-top:1px solid var(--rdx-line) !important;
+}
+body.redesign-2027 .corporate-support > .rdx-support-head,
+body.redesign-2027 .corporate-support > .support-inner{width:min(var(--rdx-wrap),calc(100% - 96px)) !important;max-width:none !important;margin:0 auto !important}
+body.redesign-2027 .rdx-support-head{display:flex;align-items:baseline;gap:18px;padding-bottom:22px;margin-bottom:34px !important;border-bottom:1px solid var(--rdx-line)}
+body.redesign-2027 .rdx-support-head .corporate-eyebrow[data-rdx-index]{
+  flex-direction:row !important;align-items:baseline !important;gap:12px !important;border-right:0 !important;padding:0 !important;margin:0 !important;max-width:none !important;
+}
+body.redesign-2027 .rdx-support-head .corporate-eyebrow[data-rdx-index]::before{font-size:38px !important}
+body.redesign-2027 .rdx-support-head h2{
+  font-family:var(--rdx-serif) !important;font-size:26px !important;font-weight:700 !important;color:var(--rdx-navy) !important;letter-spacing:-.025em !important;margin:0 !important;
+}
+body.redesign-2027 .corporate-support .support-inner{display:grid !important;grid-template-columns:repeat(3,minmax(0,1fr)) !important;gap:18px !important;padding:0 !important}
+body.redesign-2027 .corporate-support .support-list > a span:empty,
+body.redesign-2027 .corporate-support .construction-links a span[aria-hidden="true"]{display:none !important}
+body.redesign-2027 .corporate-support .support-inner > div{
+  background:#fff !important;border:1px solid var(--rdx-line) !important;border-top:3px solid var(--rdx-navy) !important;
+  border-radius:2px !important;padding:24px 24px 22px !important;
+}
+body.redesign-2027 .corporate-support .support-heading{
+  font-family:var(--rdx-serif) !important;font-size:17px !important;font-weight:700 !important;color:var(--rdx-navy) !important;margin:0 0 4px !important;
+  display:flex !important;align-items:center !important;gap:10px !important;
+}
+body.redesign-2027 .corporate-support .support-heading::before{content:"";width:11px;height:11px;background:var(--rdx-gold);display:inline-block;flex-shrink:0}
+body.redesign-2027 .corporate-support .support-list > p,
+body.redesign-2027 .corporate-support .support-customer > p{font-size:12.5px !important;line-height:1.8 !important;color:var(--rdx-muted) !important;margin:6px 0 14px !important}
+body.redesign-2027 .corporate-support .support-list > a,
+body.redesign-2027 .corporate-support .construction-links a{
+  display:flex !important;justify-content:space-between !important;align-items:center !important;
+  padding:11px 0 !important;min-height:0 !important;font-size:13.5px !important;line-height:1.6 !important;
+  color:var(--rdx-ink) !important;border-bottom:1px solid var(--rdx-line-lt) !important;font-weight:600 !important;
+}
+body.redesign-2027 .corporate-support .support-list > a::after,
+body.redesign-2027 .corporate-support .construction-links a::after{content:"→";color:var(--rdx-gold-dk);font-weight:700}
+body.redesign-2027 .corporate-support .support-phone{
+  display:inline-block !important;font-family:var(--rdx-serif) !important;font-size:26px !important;font-weight:700 !important;
+  color:var(--rdx-navy) !important;letter-spacing:-.02em !important;margin:2px 0 8px !important;
+}
+body.redesign-2027 .corporate-support .support-customer > div{display:flex !important;gap:8px !important;margin-top:14px !important;flex-wrap:wrap !important}
+body.redesign-2027 .corporate-support .support-customer > div > a{
+  display:inline-flex !important;align-items:center !important;min-height:42px !important;padding:9px 16px !important;
+  border:1px solid var(--rdx-navy) !important;border-radius:2px !important;
+  font-size:13px !important;font-weight:700 !important;color:var(--rdx-navy) !important;
+}
+body.redesign-2027 .corporate-support .support-customer > div > a:hover{background:var(--rdx-navy) !important;color:#fff !important}
+
+/* --------------------------------------------------------------------------
+   14. CONTACT — back cover: deep navy, business card, white info table
+   -------------------------------------------------------------------------- */
+body.redesign-2027 .corporate-contact{
+  background:var(--rdx-navy-d) !important;color:#fff !important;
+  max-width:none !important;width:100% !important;margin:0 !important;
+  padding:88px 0 96px !important;position:relative !important;overflow:hidden !important;
+}
+body.redesign-2027 .corporate-contact::before{
+  content:"";position:absolute;left:0;top:0;width:100%;height:1px;background:linear-gradient(90deg,var(--rdx-gold),rgba(201,162,75,0) 70%);
+}
+body.redesign-2027 .corporate-contact > *{
+  width:min(var(--rdx-wrap),calc(100% - 96px)) !important;max-width:none !important;margin-left:auto !important;margin-right:auto !important;
+}
+body.redesign-2027 .corporate-contact .rdx-contact-eyebrow{
+  display:flex !important;align-items:center !important;gap:14px !important;margin:0 auto 18px !important;
+  font-size:11.5px !important;font-weight:700 !important;letter-spacing:.22em !important;color:var(--rdx-gold-lt) !important;
+}
+body.redesign-2027 .corporate-contact .rdx-contact-eyebrow::before{content:"";width:34px;height:1px;background:var(--rdx-gold)}
+body.redesign-2027 .corporate-contact .heading-row{
+  display:grid !important;grid-template-columns:1.05fr 1fr !important;gap:64px !important;align-items:start !important;
+}
+body.redesign-2027 .corporate-contact h2{
+  font-family:var(--rdx-serif) !important;font-size:clamp(30px,3.2vw,44px) !important;font-weight:700 !important;
+  line-height:1.32 !important;letter-spacing:-.025em !important;color:#fff !important;margin:0 !important;
+}
+body.redesign-2027 .corporate-contact h2 em{font-style:normal;color:var(--rdx-gold-lt)}
+body.redesign-2027 .corporate-contact .contact-actions{display:flex !important;gap:10px !important;margin-top:30px !important;flex-wrap:wrap !important}
+body.redesign-2027 .corporate-contact .contact-actions .button{
+  min-height:54px !important;padding:12px 28px !important;border-radius:2px !important;
+  display:inline-flex !important;align-items:center !important;gap:10px !important;
+  font-size:15px !important;font-weight:700 !important;
+}
+body.redesign-2027 .corporate-contact .contact-actions .button:not(.button-light){
+  background:var(--rdx-gold) !important;border:1px solid var(--rdx-gold) !important;color:var(--rdx-navy-d) !important;
+}
+body.redesign-2027 .corporate-contact .contact-actions .button:not(.button-light):hover{background:var(--rdx-gold-lt) !important;border-color:var(--rdx-gold-lt) !important}
+body.redesign-2027 .corporate-contact .contact-actions .button-light{
+  background:transparent !important;border:1px solid rgba(228,201,139,.7) !important;color:var(--rdx-gold-lt) !important;
+}
+body.redesign-2027 .corporate-contact .contact-actions .button-light:hover{background:var(--rdx-gold-lt) !important;color:var(--rdx-navy-d) !important}
+body.redesign-2027 .corporate-contact .contact-area-note{
+  margin:22px 0 0 !important;font-size:13.5px !important;line-height:1.85 !important;color:var(--rdx-light) !important;letter-spacing:-.005em !important;
+}
+body.redesign-2027 .rdx-bizcard{
+  margin:30px 0 0 !important;max-width:440px !important;padding:0 !important;background:none !important;border:0 !important;border-radius:0 !important;
+}
+body.redesign-2027 .rdx-bizcard img{
+  display:block;width:100%;height:auto;border-radius:5px;
+  box-shadow:0 0 0 1px rgba(201,162,75,.6),0 22px 44px rgba(0,0,0,.4);
+}
+body.redesign-2027 .rdx-bizcard figcaption{
+  margin-top:11px;font-size:10.5px;font-weight:700;letter-spacing:.18em;color:#8FA6BF;
+}
+body.redesign-2027 .corporate-contact .contact-info{
+  width:100% !important;background:#fff !important;color:var(--rdx-ink) !important;
+  border:0 !important;border-radius:3px !important;padding:30px 32px 26px !important;
+  box-shadow:0 0 0 1px rgba(201,162,75,.5) !important;
+}
+body.redesign-2027 .corporate-contact .contact-info h3{
+  font-family:var(--rdx-serif) !important;font-size:19px !important;font-weight:700 !important;color:var(--rdx-navy) !important;
+  margin:0 0 16px !important;padding-bottom:14px !important;border-bottom:1px solid var(--rdx-line) !important;
+  display:flex !important;align-items:center !important;gap:12px !important;letter-spacing:-.02em !important;
+}
+body.redesign-2027 .corporate-contact .contact-info h3::before{content:"";width:4px;height:18px;background:var(--rdx-gold);display:inline-block}
+body.redesign-2027 .corporate-contact .contact-list > div{
+  display:grid !important;grid-template-columns:76px minmax(0,1fr) !important;gap:14px !important;
+  padding:11px 0 !important;border-bottom:1px solid var(--rdx-line) !important;font-size:13.5px !important;
+}
+body.redesign-2027 .corporate-contact .contact-list > div > dt{
+  color:var(--rdx-gold-dk) !important;font-weight:700 !important;font-size:12px !important;letter-spacing:.02em !important;
+}
+body.redesign-2027 .corporate-contact .contact-list > div > dd{margin:0 !important;color:var(--rdx-ink) !important;font-weight:600 !important;line-height:1.65 !important;white-space:normal !important}
+body.redesign-2027 .corporate-contact .contact-list a{color:var(--rdx-navy) !important;font-weight:700 !important;border-bottom:1px solid var(--rdx-gold-pale) !important}
+body.redesign-2027 .corporate-contact .contact-list a:hover{border-bottom-color:var(--rdx-gold) !important}
+body.redesign-2027 .corporate-contact .location-link{
+  display:inline-flex !important;align-items:center !important;gap:8px !important;
+  margin-top:18px !important;min-height:44px !important;
+  font-size:13px !important;font-weight:700 !important;color:var(--rdx-navy) !important;
+  border-bottom:1px solid var(--rdx-gold) !important;padding-bottom:2px !important;
+}
+body.redesign-2027 .corporate-contact .location-link::after{content:"→";color:var(--rdx-gold-dk)}
+
+/* --------------------------------------------------------------------------
+   15. FOOTER
+   -------------------------------------------------------------------------- */
+body.redesign-2027 .site-footer{
+  background:#091628 !important;color:var(--rdx-light) !important;
+  padding:46px max(32px,calc((100vw - var(--rdx-wrap))/2)) 34px !important;
+  border-top:1px solid rgba(201,162,75,.4) !important;
+}
+body.redesign-2027 .site-footer .brand-symbol{background:#fff;border-radius:4px;padding:3px 4px;box-sizing:border-box;width:34px !important;height:42px !important}
+body.redesign-2027 .site-footer .brand>span{color:#fff !important;font-weight:700 !important}
+body.redesign-2027 .site-footer .brand small{color:var(--rdx-gold) !important;letter-spacing:.14em !important}
+body.redesign-2027 .site-footer .footer-top{border-bottom:1px solid rgba(255,255,255,.12) !important}
+body.redesign-2027 .site-footer .footer-top-link{color:var(--rdx-gold-lt) !important}
+body.redesign-2027 .site-footer .corporate-footer-nav a{color:var(--rdx-light) !important;font-size:13.5px !important}
+body.redesign-2027 .site-footer .corporate-footer-nav a:hover{color:var(--rdx-gold-lt) !important}
+body.redesign-2027 .site-footer .footer-details{color:#8FA6BF !important}
+body.redesign-2027 .site-footer .footer-details a{color:var(--rdx-gold-lt) !important}
+body.redesign-2027 .site-footer .footer-bottom{color:#7C8DA3 !important;border-top:1px solid rgba(255,255,255,.08) !important}
+body.redesign-2027 .site-footer .footer-owner-entry{color:#7C8DA3 !important}
+
+/* --------------------------------------------------------------------------
+   16. FLOATING DOCK
+   -------------------------------------------------------------------------- */
+body.redesign-2027 .contact-dock .dock-call{
+  background:var(--rdx-gold) !important;color:var(--rdx-navy-d) !important;border:0 !important;border-radius:2px !important;box-shadow:0 10px 24px rgba(12,31,58,.28) !important;
+}
+body.redesign-2027 .contact-dock .dock-call:hover{background:var(--rdx-gold-lt) !important}
+body.redesign-2027 .contact-dock .dock-top{
+  background:var(--rdx-navy-d) !important;color:var(--rdx-gold-lt) !important;border:1px solid rgba(201,162,75,.55) !important;border-radius:2px !important;box-shadow:none !important;
+}
+body.redesign-2027 .contact-dock .dock-top:hover{background:var(--rdx-navy) !important}
+
+/* --------------------------------------------------------------------------
+   17. RESPONSIVE
+   -------------------------------------------------------------------------- */
+@media (max-width:1100px){
+  body.redesign-2027 .hero-intro .hero-content{grid-template-columns:minmax(0,1fr) 190px !important;gap:32px !important}
+  body.redesign-2027 .rdx-logo-block{width:160px}
+  body.redesign-2027 .rdx-mat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  body.redesign-2027 .rdx-thermal{grid-template-columns:1fr .7fr;gap:24px}
+  body.redesign-2027 .rdx-thermal-result{grid-column:1/-1}
+  body.redesign-2027 .rdx-reco{grid-template-columns:1fr;gap:14px}
+  body.redesign-2027 .rdx-reco-title{border-right:0;padding-right:0;display:flex;gap:6px}
+  body.redesign-2027 .rdx-reco-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+  body.redesign-2027 .corporate-faq > .corporate-section{grid-template-columns:1fr !important;gap:32px !important}
+  body.redesign-2027 .enterprise-factory{grid-template-columns:1fr !important}
+  body.redesign-2027 .enterprise-factory-visual{min-height:300px !important}
+  body.redesign-2027 .corporate-contact .heading-row{grid-template-columns:1fr !important;gap:36px !important}
+}
+@media (max-width:900px){
+  body.redesign-2027 .rdx-wrap,
+  body.redesign-2027 .reference-utility > .utility-shell,
+  body.redesign-2027 .corporate-services .corporate-section,
+  body.redesign-2027 .corporate-overview,
+  body.redesign-2027 .corporate-faq > .corporate-section,
+  body.redesign-2027 .corporate-support > .support-inner,
+  body.redesign-2027 .corporate-contact > *{width:calc(100% - 40px) !important}
+  body.redesign-2027 #projects.corporate-projects,
+  body.redesign-2027 .enterprise-factory,
+  body.redesign-2027 .corporate-consultation,
+  body.redesign-2027 .corporate-support > .rdx-support-head,
+  body.redesign-2027 .corporate-support > .support-inner{width:calc(100% - 40px) !important}
+  body.redesign-2027 .corporate-strengths{width:calc(100% - 40px) !important;grid-template-columns:repeat(2,minmax(0,1fr)) !important}
+  body.redesign-2027 .corporate-services .corporate-service-cards{grid-template-columns:1fr !important}
+  body.redesign-2027 .rdx-mat-wide{grid-template-columns:1fr}
+  body.redesign-2027 .project-grid{grid-template-columns:1fr !important}
+  body.redesign-2027 .corporate-overview{grid-template-columns:1fr !important;gap:32px !important}
+  body.redesign-2027 .consultation-steps{grid-template-columns:repeat(2,minmax(0,1fr)) !important}
+  body.redesign-2027 .corporate-support .support-inner{grid-template-columns:1fr !important}
+  body.redesign-2027 .utility-cards{grid-template-columns:1fr !important}
+  body.redesign-2027 .corporate-section-heading,
+  body.redesign-2027 .rdx-sechead{grid-template-columns:1fr !important;gap:14px !important}
+}
+@media (max-width:760px){
+  body.redesign-2027 main{padding-top:76px}
+  body.redesign-2027{padding-bottom:0 !important}
+  body.redesign-2027 .hero-intro{padding:0 !important}
+  body.redesign-2027 .hero-intro .rdx-hero-kicker{margin:0 0 10px !important}
+  body.redesign-2027 .rdx-btn-long{display:none}
+  body.redesign-2027 .site-header,
+  body.redesign-2027.enterprise-home .site-header,
+  body.redesign-2027.enterprise-home.is-scrolled .site-header,
+  body.redesign-2027 .site-header:hover{height:76px !important;padding:0 20px !important}
+  body.redesign-2027 .hero-intro > .reference-hero{padding:24px 0 24px !important}
+  body.redesign-2027 .rdx-hero-side{display:none !important}
+  body.redesign-2027 .hero-intro .hero-content{grid-template-columns:1fr !important;gap:22px !important;width:calc(100% - 40px) !important}
+  body.redesign-2027 .rdx-hero-kicker{font-size:10px !important;letter-spacing:.18em !important;margin-bottom:12px !important}
+  body.redesign-2027 .rdx-hero-company{gap:10px;margin-bottom:14px}
+  body.redesign-2027 .rdx-hero-company .ko{font-size:16px}
+  body.redesign-2027 .rdx-hero-company .en{font-size:8.5px;letter-spacing:.18em}
+  body.redesign-2027 .hero-intro .reference-hero h1{font-size:27px !important;line-height:1.32 !important}
+  body.redesign-2027 .hero-intro .reference-hero h1 em::after{margin-top:16px;width:44px}
+  body.redesign-2027 .hero-intro .reference-hero .rdx-hero-sub{font-size:15px !important;margin-top:14px !important}
+  body.redesign-2027 .rdx-hero-lead{font-size:12.5px;line-height:1.8;margin-top:8px}
+  body.redesign-2027 .rdx-hero-chips{gap:6px;margin-top:16px}
+  body.redesign-2027 .rdx-hero-chips li{font-size:11px;padding:6px 11px}
+  body.redesign-2027 .hero-intro .corporate-hero-actions{margin-top:20px !important}
+  body.redesign-2027 .hero-intro .corporate-button{min-height:48px !important;padding:10px 12px !important;font-size:13.5px !important;flex:1 1 calc(50% - 5px);justify-content:center;white-space:nowrap}
+  body.redesign-2027 .hero-intro .hero-scope{font-size:9.5px !important;letter-spacing:.1em !important;margin-top:16px !important}
+  body.redesign-2027 .rdx-hero-side{flex-direction:row;align-items:center;justify-content:flex-start;gap:14px;padding-top:0;text-align:left}
+  body.redesign-2027 .rdx-logo-block{width:76px;padding:6px;border-radius:6px}
+  body.redesign-2027 .rdx-year{width:auto;margin:0;padding:0;border-top:0;font-size:11.5px;letter-spacing:.1em}
+  body.redesign-2027 .rdx-side-note{display:none}
+  body.redesign-2027 .hero-intro > .hero-slides{height:210px !important}
+  body.redesign-2027 .rdx-hero-caption{padding:10px 20px;gap:8px;flex-direction:column;align-items:flex-start;border-top:0;background:linear-gradient(180deg,rgba(12,31,58,0) 0%,rgba(12,31,58,.8) 40%,rgba(12,31,58,.94) 100%)}
+  body.redesign-2027 .rdx-cap-main{font-size:11.5px;font-weight:700}
+  body.redesign-2027 .rdx-cap-en{font-size:8.5px;letter-spacing:.14em}
+  body.redesign-2027 .reference-utility{padding:32px 0 44px !important}
+  body.redesign-2027 .utility-card{padding:18px 16px !important;min-height:0 !important;grid-template-columns:44px minmax(0,1fr) !important;gap:0 14px !important}
+  body.redesign-2027 .utility-symbol{width:42px !important;height:42px !important}
+  body.redesign-2027 .reference-utility .utility-card h3{font-size:18px !important}
+  body.redesign-2027 .rdx-strengths{padding:44px 0 0}
+  body.redesign-2027 .corporate-section-heading,
+  body.redesign-2027 .rdx-sechead{padding-bottom:18px !important;margin-bottom:24px !important}
+  body.redesign-2027 .corporate-section-heading > div:first-child,
+  body.redesign-2027 .rdx-sechead-main{flex-direction:column !important;align-items:flex-start !important;gap:10px !important}
+  body.redesign-2027 .corporate-eyebrow[data-rdx-index]{flex-direction:row !important;align-items:baseline !important;justify-content:flex-start !important;gap:10px !important;padding:0 !important;border-right:0 !important;max-width:none !important;font-size:9px !important;letter-spacing:.14em !important}
+  body.redesign-2027 .corporate-eyebrow[data-rdx-index]::before{font-size:30px !important}
+  body.redesign-2027 .corporate-projects .reference-title.corporate-section-heading{display:flex !important;flex-direction:column !important;align-items:flex-start !important;gap:10px !important}
+  body.redesign-2027 .corporate-projects .reference-title h2,
+  body.redesign-2027 .corporate-projects .reference-title > p:not(.corporate-eyebrow){width:100% !important}
+  body.redesign-2027 .corporate-section-heading h2,
+  body.redesign-2027 .rdx-sechead h2,
+  body.redesign-2027 .rdx-section-title{font-size:23px !important}
+  body.redesign-2027 .corporate-strengths{gap:10px !important}
+  body.redesign-2027 .corporate-strengths .company-strength{padding:18px 16px !important}
+  body.redesign-2027 .corporate-strengths .company-strength::before{font-size:20px;margin-bottom:16px}
+  body.redesign-2027 .corporate-strengths .company-strength::after{width:22px;height:22px;right:12px;top:14px}
+  body.redesign-2027 .corporate-strengths strong{font-size:16.5px !important}
+  body.redesign-2027 .corporate-strengths span{font-size:11.5px !important}
+  body.redesign-2027 .corporate-services .corporate-section{padding:44px 0 8px !important}
+  body.redesign-2027 .corporate-service-card > div{padding:20px 20px 22px !important}
+  body.redesign-2027 .corporate-service-card h3{font-size:21px !important}
+  body.redesign-2027 .corporate-service-card p{font-size:13px !important}
+  body.redesign-2027 .rdx-materials{padding:44px 0 40px}
+  body.redesign-2027 .rdx-mat-grid{grid-template-columns:1fr;gap:10px}
+  body.redesign-2027 .rdx-mat-card{padding:12px 14px 16px}
+  body.redesign-2027 .rdx-mat-img{height:118px;aspect-ratio:auto}
+  body.redesign-2027 .rdx-mat-card h3{font-size:18px !important;margin-top:10px !important}
+  body.redesign-2027 .rdx-mat-spec{margin-top:8px;padding-top:8px}
+  body.redesign-2027 .rdx-mat-tag{left:20px;top:20px}
+  body.redesign-2027 .rdx-thermal{grid-template-columns:1fr;padding:22px 20px;gap:18px}
+  body.redesign-2027 .rdx-thermal-copy h3{font-size:24px !important}
+  body.redesign-2027 .rdx-mat-wide-card{grid-template-columns:1fr;gap:14px;padding:12px}
+  body.redesign-2027 .rdx-mat-wide-copy{padding:4px 6px 8px}
+  body.redesign-2027 .rdx-reco{padding:18px 18px}
+  body.redesign-2027 .rdx-reco-list{grid-template-columns:1fr;gap:10px}
+  body.redesign-2027 .corporate-projects{padding-top:44px !important;padding-bottom:44px !important}
+  body.redesign-2027 .corporate-projects .portfolio-note{flex-direction:column;align-items:flex-start;gap:8px}
+  body.redesign-2027 .corporate-overview{padding:44px 0 48px !important}
+  body.redesign-2027 .enterprise-factory-content{padding:40px 20px 44px !important}
+  body.redesign-2027 .enterprise-factory-points{gap:14px}
+  body.redesign-2027 .corporate-consultation{padding-top:44px !important;padding-bottom:44px !important}
+  body.redesign-2027 .consultation-steps{gap:10px !important}
+  body.redesign-2027 .consultation-bottom{flex-direction:column;align-items:flex-start;gap:6px}
+  body.redesign-2027 .corporate-faq > .corporate-section{padding:44px 0 !important}
+  body.redesign-2027 .reference-support.corporate-support{padding:40px 0 44px !important}
+  body.redesign-2027 .rdx-support-head{flex-wrap:wrap;gap:6px 14px;margin-bottom:22px !important}
+  body.redesign-2027 .rdx-support-head h2{font-size:21px !important}
+  body.redesign-2027 .corporate-contact{padding:48px 0 56px !important}
+  body.redesign-2027 .corporate-contact h2{font-size:27px !important}
+  body.redesign-2027 .corporate-contact .contact-actions .button{min-height:50px !important;font-size:14px !important;flex:1 1 auto;justify-content:center}
+  body.redesign-2027 .rdx-bizcard{max-width:320px !important;margin-top:22px !important}
+  body.redesign-2027 .corporate-contact .contact-info{padding:22px 20px 20px !important}
+  body.redesign-2027 .site-footer{padding:34px 20px 92px !important}
+}
+@media (max-width:520px){
+  body.redesign-2027 .corporate-strengths{grid-template-columns:1fr 1fr !important}
+  body.redesign-2027 .consultation-steps{grid-template-columns:1fr !important}
+  body.redesign-2027 .rdx-mat-grid{grid-template-columns:1fr !important}
+  body.redesign-2027 .hero-intro .reference-hero h1{font-size:26px !important}
+}

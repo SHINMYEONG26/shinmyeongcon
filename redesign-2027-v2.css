@@ -1,0 +1,1356 @@
+/* ==========================================================================
+   SHINMYEONG CONSTRUCTION — 2027 REDESIGN v2 · "HIGH-END EDITORIAL" LAYER
+   Local preview only (branch: redesign/catalog-concept). Loaded right after
+   redesign-2027.css, so every rule here refines the v1 catalogue concept into
+   a luxury architectural / metal-exterior brand tone.
+
+   Palette (v2 tokens)
+     MIDNIGHT  #0B192E  (deep navy)   NAVY-2   #12263F (raised navy)
+     STONE     #F5F2EA  (warm off-white)   STONE-2  #ECE7DB
+     PAPER     #FFFFFF
+     CHAMPAGNE #C4A46A  (gold)        CHAMPAGNE-LT #DDC697   CHAMPAGNE-DK #7B6335
+     INK       #1A2029  BODY #4F5661  FAINT #7E858F  HAIR rgba(26,32,41,.14)
+
+   Type: Noto Serif KR 400 (display, airy rhythm) + Noto Serif KR 600 (titles)
+         Pretendard (UI / body), wide-tracked EN micro labels
+   ========================================================================== */
+
+body.redesign-2027{
+  --v2-midnight:#0B192E; --v2-navy:#0E2036; --v2-navy-2:#12263F; --v2-navy-3:#172E4A;
+  --v2-stone:#F5F2EA; --v2-stone-2:#ECE7DB; --v2-paper:#FFFFFF;
+  --v2-gold:#C4A46A; --v2-gold-lt:#DDC697; --v2-gold-dk:#7B6335; --v2-gold-line:rgba(196,164,106,.45);
+  --v2-ink:#1A2029; --v2-body:#4F5661; --v2-faint:#7E858F; --v2-hair:rgba(26,32,41,.14); --v2-hair-soft:rgba(26,32,41,.08);
+  --v2-on-dark:#F3EFE6; --v2-on-dark-muted:#A9B6C6; --v2-on-dark-hair:rgba(255,255,255,.14);
+  --rdx-navy-d:#0B192E; --rdx-navy:#0E2036; --rdx-gold:#C4A46A; --rdx-gold-lt:#DDC697; --rdx-gold-dk:#7B6335;
+  --rdx-tint:#F5F2EA; --rdx-line:rgba(26,32,41,.14); --rdx-light:#C7D2DF;
+  --rdx-serif:"Noto Serif KR","Nanum Myeongjo",serif;
+  --rdx-sans:"Pretendard Variable",Pretendard,"Noto Sans KR","Malgun Gothic",sans-serif;
+  background:#fff !important;
+}
+body.redesign-2027 ::selection{background:#C4A46A;color:#0B192E}
+
+/* --------------------------------------------------------------------------
+   1. HEADER — slim 76px midnight bar, 1px champagne hairline, quiet CTAs
+   -------------------------------------------------------------------------- */
+body.redesign-2027 .site-header,
+body.redesign-2027.enterprise-home .site-header,
+body.redesign-2027.enterprise-home.is-scrolled .site-header,
+body.redesign-2027 .site-header:hover,
+body.redesign-2027 .site-header:focus-within,
+body.redesign-2027.enterprise-home .site-header:hover,
+body.redesign-2027.enterprise-home .site-header:focus-within{
+  position:fixed !important;
+  height:76px !important;
+  padding:0 clamp(24px,4.4vw,76px) !important;
+  background:#0B192E !important;
+  color:#fff !important;
+  border-bottom:1px solid rgba(196,164,106,.24) !important;
+  box-shadow:none !important;
+  -webkit-backdrop-filter:none !important; backdrop-filter:none !important;
+}
+body.redesign-2027 main{padding-top:76px}
+body.redesign-2027 .site-header .brand{color:#F5F2EA !important;gap:12px !important}
+/* monochrome champagne-white mark, no white plate */
+body.redesign-2027 .site-header .brand-symbol{
+  width:30px !important;height:34px !important;
+  background:transparent !important;border:0 !important;border-radius:0 !important;padding:0 !important;
+  box-shadow:none !important;
+  filter:brightness(0) invert(1);opacity:.88;
+  object-fit:contain !important;
+}
+body.redesign-2027 .site-header .brand>span{
+  color:#F7F3EA !important;font-family:var(--rdx-serif) !important;font-weight:600 !important;
+  font-size:19px !important;letter-spacing:.005em !important;line-height:1.25 !important;
+}
+body.redesign-2027 .site-header .brand .brand-prefix{font-size:.62em !important;font-weight:400 !important;letter-spacing:.08em !important;opacity:.82}
+body.redesign-2027 .site-header .brand small{
+  color:#C4A46A !important;letter-spacing:.3em !important;font-family:var(--rdx-sans) !important;
+  font-size:8.5px !important;font-weight:600 !important;margin-top:3px !important;
+}
+body.redesign-2027 .site-header .nav-item{flex:0 0 auto !important}
+body.redesign-2027 .site-header #nav{gap:6px !important}
+body.redesign-2027 .site-header #nav .nav-link,
+body.redesign-2027 .site-header #nav .nav-link:after{color:rgba(240,236,226,.86) !important}
+body.redesign-2027 .site-header #nav .nav-link{
+  height:76px !important;padding:0 18px !important;
+  font-family:var(--rdx-sans) !important;font-size:14.5px !important;font-weight:500 !important;letter-spacing:.03em !important;
+}
+body.redesign-2027 .site-header #nav .nav-link:hover,
+body.redesign-2027 .site-header #nav .nav-link:focus-visible,
+body.redesign-2027 .site-header #nav .nav-link[aria-current="page"]{color:#fff !important}
+body.redesign-2027 .site-header #nav .nav-item.is-open .nav-link{color:#DDC697 !important}
+body.redesign-2027 .site-header #nav .nav-link::after{background:#C4A46A !important;height:1px !important;bottom:18px !important}
+body.redesign-2027 .site-header .nav-expand{color:rgba(221,198,151,.8) !important}
+body.redesign-2027 .site-header .nav-submenu,
+body.redesign-2027 .site-header .nav-item:last-child>.nav-submenu{
+  border:0 !important;border-top:1px solid #C4A46A !important;
+  background:#FBF9F4 !important;border-radius:0 !important;box-shadow:0 26px 48px rgba(5,12,24,.22) !important;
+}
+body.redesign-2027 .site-header #nav .nav-submenu a{color:#1A2029 !important;font-size:13.5px !important;font-weight:500 !important}
+body.redesign-2027 .site-header #nav .nav-submenu a:hover{background:#F5F2EA !important;color:#7B6335 !important}
+
+body.redesign-2027 .site-header .header-consult-actions{gap:18px !important}
+body.redesign-2027 .site-header .header-consult{
+  border-radius:0 !important;font-size:12.5px !important;font-weight:600 !important;
+  letter-spacing:.08em !important;padding:10px 18px !important;
+}
+body.redesign-2027 .site-header .header-consult:not(.header-online-consult){
+  background:transparent !important;border:1px solid rgba(196,164,106,.55) !important;color:#E8D6AA !important;
+}
+body.redesign-2027 .site-header .header-consult:not(.header-online-consult):hover{
+  background:rgba(196,164,106,.14) !important;border-color:#C4A46A !important;color:#F7E9C8 !important;
+}
+body.redesign-2027 .site-header .header-consult.header-online-consult{
+  background:transparent !important;border:0 !important;border-bottom:1px solid rgba(196,164,106,.5) !important;
+  color:#E8D6AA !important;padding:7px 2px !important;border-radius:0 !important;letter-spacing:.06em !important;
+}
+body.redesign-2027 .site-header .header-consult.header-online-consult:hover{background:transparent !important;color:#fff !important;border-bottom-color:#DDC697 !important}
+body.redesign-2027 .site-header #menu{color:#F3EFE6 !important}
+
+@media (max-width:1100px){
+  body.redesign-2027 .site-header #nav{
+    background:#0B192E !important;border-top:1px solid rgba(196,164,106,.3) !important;
+  }
+  body.redesign-2027 .site-header #nav .nav-link{height:auto !important;min-height:54px !important;padding:12px 0 !important;font-size:16px !important}
+  body.redesign-2027 .site-header .nav-item{border-bottom:1px solid rgba(255,255,255,.1) !important}
+  body.redesign-2027 .site-header .nav-submenu,
+  body.redesign-2027 .site-header .nav-item:last-child>.nav-submenu{
+    background:#0F2239 !important;border:0 !important;border-radius:0 !important;box-shadow:none !important;
+  }
+  body.redesign-2027 .site-header #nav .nav-submenu a{color:#C7D2DF !important}
+  body.redesign-2027 .site-header .nav-expand{color:#DDC697 !important}
+  body.redesign-2027 .site-header #menu{color:#F3EFE6 !important;font-size:24px !important}
+}
+
+/* --------------------------------------------------------------------------
+   2. HERO — full-bleed architectural photo + midnight scrim, editorial copy
+   -------------------------------------------------------------------------- */
+body.redesign-2027 .hero-intro{
+  position:relative !important;display:block !important;border-radius:0 !important;
+  overflow:hidden !important;isolation:isolate !important;background:#0B192E !important;
+}
+body.redesign-2027 .hero-intro::before{display:none !important}
+body.redesign-2027 .hero-intro::after{
+  content:"" !important;position:absolute !important;inset:0 !important;z-index:1 !important;pointer-events:none !important;
+  background:
+    linear-gradient(90deg,rgba(8,18,33,.97) 0%,rgba(8,18,33,.92) 24%,rgba(8,18,33,.68) 44%,rgba(8,18,33,.22) 66%,rgba(8,18,33,.04) 100%),
+    linear-gradient(180deg,rgba(8,18,33,.62) 0%,rgba(8,18,33,0) 24%,rgba(8,18,33,0) 58%,rgba(8,18,33,.9) 100%) !important;
+}
+body.redesign-2027 .hero-intro > .hero-slides{
+  position:absolute !important;inset:0 !important;order:0 !important;z-index:0 !important;
+  width:100% !important;height:100% !important;margin:0 !important;
+  background:#0B192E !important;border:0 !important;overflow:hidden !important;
+}
+body.redesign-2027 .hero-intro > .hero-slides::after{display:none !important}
+body.redesign-2027 .hero-intro > .hero-slides .hero-slide{
+  position:absolute !important;inset:0 !important;
+  background-position:62% 40% !important;background-size:cover !important;
+}
+body.redesign-2027 .hero-intro > .reference-hero{
+  position:relative !important;z-index:2 !important;order:0 !important;
+  width:100% !important;max-width:none !important;height:auto !important;
+  min-height:calc(100vh - 76px) !important;min-height:calc(100svh - 76px) !important;
+  display:flex !important;align-items:flex-end !important;justify-content:center !important;
+  background:transparent !important;padding:0 !important;text-align:left !important;
+  overflow:visible !important;isolation:auto !important;
+}
+body.redesign-2027 .hero-intro > .reference-hero::before,
+body.redesign-2027 .hero-intro > .reference-hero::after{display:none !important}
+body.redesign-2027 .hero-intro .hero-content{
+  position:relative !important;z-index:2 !important;
+  width:min(var(--rdx-wrap),calc(100% - 96px)) !important;max-width:none !important;
+  margin:0 auto !important;padding:170px 0 30px !important;
+  display:flex !important;flex-direction:column !important;align-items:stretch !important;justify-content:flex-end !important;
+  gap:0 !important;transform:none !important;text-align:left !important;
+}
+body.redesign-2027 .rdx-hero-copy{max-width:760px}
+body.redesign-2027 .rdx-hero-kicker{
+  display:flex !important;align-items:center !important;gap:16px !important;
+  margin:0 0 30px !important;padding:0 !important;
+  font-family:var(--rdx-sans) !important;font-size:10.5px !important;font-weight:600 !important;
+  letter-spacing:.3em !important;color:#DDC697 !important;line-height:1.4 !important;
+}
+body.redesign-2027 .rdx-hero-kicker::before{content:"" !important;display:inline-block !important;width:38px;height:1px;background:#C4A46A;opacity:.9}
+body.redesign-2027 .hero-intro .reference-hero h1{
+  font-family:var(--rdx-serif) !important;font-weight:400 !important;
+  font-size:clamp(34px,3.9vw,56px) !important;line-height:1.46 !important;
+  letter-spacing:-.015em !important;color:#FAF7F0 !important;text-shadow:0 2px 30px rgba(3,9,18,.35) !important;
+  margin:0 !important;
+}
+body.redesign-2027 .hero-intro .reference-hero h1 em{display:block;font-style:normal;color:#DDC697;margin-top:4px}
+body.redesign-2027 .hero-intro .reference-hero h1 em::after{display:none !important}
+body.redesign-2027 .hero-intro .reference-hero .rdx-hero-sub{
+  font-family:var(--rdx-sans) !important;
+  font-size:16.5px !important;font-weight:500 !important;line-height:1.7 !important;
+  letter-spacing:.01em !important;color:rgba(250,247,240,.92) !important;
+  text-shadow:0 1px 16px rgba(3,9,18,.4) !important;margin:30px 0 0 !important;
+}
+body.redesign-2027 .rdx-hero-lead{
+  max-width:570px;margin:12px 0 0 !important;
+  font-size:13px !important;line-height:1.9 !important;color:rgba(208,219,232,.78) !important;letter-spacing:.005em !important;
+}
+body.redesign-2027 .hero-intro .corporate-hero-actions{
+  display:flex !important;align-items:center !important;flex-wrap:wrap !important;gap:0 !important;margin-top:38px !important;
+}
+body.redesign-2027 .hero-intro .corporate-button.gold{
+  min-height:54px !important;height:54px !important;padding:0 32px !important;border-radius:0 !important;
+  background:#C4A46A !important;border:1px solid #C4A46A !important;color:#0B192E !important;
+  font-size:14px !important;font-weight:600 !important;letter-spacing:.03em !important;
+  display:inline-flex !important;align-items:center !important;justify-content:center !important;
+  transition:background .25s,border-color .25s,color .25s !important;
+}
+body.redesign-2027 .hero-intro .corporate-button.gold:hover{background:#DDC697 !important;border-color:#DDC697 !important;color:#0B192E !important}
+body.redesign-2027 .hero-intro .corporate-button.outline-light{
+  min-height:0 !important;height:auto !important;padding:0 2px 7px !important;margin-left:26px !important;
+  background:transparent !important;border:0 !important;border-bottom:1px solid rgba(221,198,151,.65) !important;
+  border-radius:0 !important;color:#EBD9B0 !important;
+  font-size:14.5px !important;font-weight:500 !important;letter-spacing:.04em !important;
+  display:inline-flex !important;align-items:center !important;gap:8px !important;
+  transition:color .25s,border-color .25s !important;
+}
+body.redesign-2027 .hero-intro .corporate-button.outline-light::after{content:"→";font-size:13px;color:#C4A46A}
+body.redesign-2027 .hero-intro .corporate-button.outline-light:hover{background:transparent !important;color:#fff !important;border-bottom-color:#DDC697 !important}
+
+/* caption / edition line anchored at the hero foot */
+body.redesign-2027 .rdx-hero-foot{
+  display:flex !important;align-items:baseline !important;gap:22px !important;
+  margin-top:64px !important;padding-top:18px !important;
+  border-top:1px solid rgba(221,198,151,.24) !important;
+  color:rgba(250,247,240,.84) !important;
+}
+body.redesign-2027 .rdx-hero-foot .rdx-cap-edition{
+  font-family:var(--rdx-sans);font-size:10px;font-weight:600;letter-spacing:.3em;color:#C4A46A;white-space:nowrap;
+}
+body.redesign-2027 .rdx-hero-foot .rdx-cap-main{
+  font-size:12.5px !important;font-weight:500 !important;letter-spacing:.005em !important;line-height:1.6 !important;
+  color:rgba(250,247,240,.84) !important;
+}
+body.redesign-2027 .rdx-hero-foot .rdx-cap-en{
+  margin-left:auto;font-family:var(--rdx-sans);font-size:9.5px;font-weight:600;letter-spacing:.3em;color:#C4A46A;white-space:nowrap;
+}
+/* vertical edition marker on the right edge of the hero (desktop only) */
+body.redesign-2027 .rdx-hero-mark{
+  position:absolute !important;right:0;top:150px;z-index:3;max-height:calc(100% - 300px);overflow:hidden;
+  writing-mode:vertical-rl;text-orientation:mixed;
+  margin:0;padding-right:16px;border-right:1px solid rgba(221,198,151,.4);
+  font-family:var(--rdx-sans);font-size:9.5px;font-weight:600;letter-spacing:.34em;color:rgba(221,198,151,.8);text-transform:uppercase;
+}
+body.redesign-2027 .hero-intro .slide-arrow,
+body.redesign-2027 .hero-intro .slide-controls{display:none !important}
+
+/* --------------------------------------------------------------------------
+   3. SHORTCUT ROW — three open columns separated by hairlines (no boxes)
+   -------------------------------------------------------------------------- */
+body.redesign-2027 .reference-utility{
+  background:#fff !important;color:var(--v2-ink) !important;
+  padding:0 !important;overflow:visible !important;isolation:auto !important;
+}
+body.redesign-2027 .reference-utility::before,
+body.redesign-2027 .reference-utility::after{display:none !important}
+body.redesign-2027 .reference-utility > .utility-shell{
+  width:min(var(--rdx-wrap),calc(100% - 96px)) !important;max-width:none !important;margin:0 auto !important;
+}
+body.redesign-2027 .utility-cards{
+  display:grid !important;grid-template-columns:repeat(3,minmax(0,1fr)) !important;gap:0 !important;
+  border-bottom:1px solid var(--v2-hair) !important;
+}
+body.redesign-2027 .utility-card{
+  display:grid !important;grid-template-columns:46px minmax(0,1fr) !important;align-items:center !important;
+  gap:0 20px !important;padding:42px 36px !important;min-height:0 !important;margin:0 !important;
+  background:transparent !important;border:0 !important;border-left:1px solid var(--v2-hair) !important;
+  border-radius:0 !important;color:var(--v2-ink) !important;
+  -webkit-backdrop-filter:none !important;backdrop-filter:none !important;
+  box-shadow:none !important;transform:none !important;
+  transition:background .3s !important;
+}
+body.redesign-2027 .utility-card:first-child{border-left:0 !important;padding-left:0 !important}
+body.redesign-2027 .utility-card:last-child{padding-right:0 !important}
+body.redesign-2027 .utility-card:hover,
+body.redesign-2027 .utility-card:focus-visible{background:rgba(245,242,234,.65) !important;box-shadow:none !important;transform:none !important}
+body.redesign-2027 .utility-card:first-child:hover,
+body.redesign-2027 .utility-card:first-child:focus-visible{padding-left:20px !important;margin-left:-20px !important}
+body.redesign-2027 .utility-symbol{
+  width:46px !important;height:46px !important;grid-row:auto !important;margin:0 !important;
+  background:transparent !important;border:1px solid rgba(196,164,106,.55) !important;border-radius:50% !important;
+  display:flex !important;align-items:center !important;justify-content:center !important;flex-shrink:0 !important;
+}
+body.redesign-2027 .utility-symbol svg{width:20px !important;height:20px !important;color:#B08C4F !important}
+body.redesign-2027 .utility-card > div{min-width:0 !important}
+body.redesign-2027 .utility-card .utility-label{
+  display:block !important;font-size:9px !important;font-weight:600 !important;
+  letter-spacing:.28em !important;color:#8A6D3B !important;margin:0 0 7px !important;
+}
+body.redesign-2027 .reference-utility .utility-card h3{
+  font-family:var(--rdx-serif) !important;font-size:22px !important;font-weight:600 !important;
+  letter-spacing:-.01em !important;color:#0B192E !important;margin:0 !important;white-space:normal !important;line-height:1.4 !important;
+  transition:color .25s !important;
+}
+body.redesign-2027 .utility-card:hover h3{color:#7B6335 !important}
+body.redesign-2027 .reference-utility .utility-card p{
+  display:block !important;font-size:12.5px !important;line-height:1.7 !important;color:#5C636E !important;margin:7px 0 0 !important;
+}
+
+/* --------------------------------------------------------------------------
+   4. SECTION HEADS — small champagne index + wide-tracked EN label over airy serif
+   -------------------------------------------------------------------------- */
+body.redesign-2027 .corporate-section-heading,
+body.redesign-2027 .rdx-sechead{
+  display:grid !important;grid-template-columns:minmax(0,1fr) minmax(0,380px) !important;
+  gap:24px 64px !important;align-items:end !important;
+  margin-bottom:54px !important;padding-bottom:30px !important;
+  border-bottom:1px solid var(--v2-hair) !important;
+}
+body.redesign-2027 .corporate-section-heading > div:first-child,
+body.redesign-2027 .rdx-sechead-main{
+  display:flex !important;flex-direction:column !important;align-items:flex-start !important;gap:16px !important;min-width:0 !important;
+}
+body.redesign-2027 .corporate-eyebrow[data-rdx-index]{
+  display:inline-flex !important;flex-direction:row !important;align-items:baseline !important;justify-content:flex-start !important;
+  gap:14px !important;margin:0 !important;padding:0 !important;border:0 !important;max-width:none !important;
+  font-family:var(--rdx-sans) !important;font-size:10.5px !important;font-weight:600 !important;
+  letter-spacing:.3em !important;color:#8A6D3B !important;line-height:1.4 !important;text-align:left !important;
+}
+body.redesign-2027 .corporate-eyebrow[data-rdx-index]::before{
+  content:attr(data-rdx-index) !important;
+  font-family:var(--rdx-serif) !important;font-size:22px !important;font-weight:400 !important;
+  line-height:1 !important;color:#C4A46A !important;letter-spacing:.02em !important;
+}
+body.redesign-2027 .corporate-section-heading h2,
+body.redesign-2027 .rdx-sechead h2,
+body.redesign-2027 .rdx-section-title{
+  font-family:var(--rdx-serif) !important;font-size:clamp(27px,2.6vw,38px) !important;font-weight:400 !important;
+  line-height:1.5 !important;letter-spacing:-.02em !important;color:#0B192E !important;margin:0 !important;
+}
+body.redesign-2027 .corporate-section-heading > p,
+body.redesign-2027 .corporate-section-heading > div:last-child > p,
+body.redesign-2027 .rdx-sechead-desc{
+  font-size:14px !important;line-height:1.95 !important;color:#5C636E !important;
+  margin:0 !important;max-width:none !important;
+}
+body.redesign-2027 .corporate-text-link{
+  display:inline-flex !important;align-items:center !important;gap:8px !important;
+  min-height:auto !important;padding-bottom:5px !important;margin-top:16px !important;
+  border-bottom:1px solid var(--v2-gold) !important;
+  font-size:13px !important;font-weight:600 !important;letter-spacing:.04em !important;color:#0B192E !important;
+}
+body.redesign-2027 .corporate-text-link::after{content:"→";color:#8A6D3B;font-weight:400}
+body.redesign-2027 .corporate-text-link:hover{color:#7B6335 !important}
+
+/* --------------------------------------------------------------------------
+   5. 01 STRENGTHS — warm stone band, editorial index bar with vertical hairlines
+   -------------------------------------------------------------------------- */
+body.redesign-2027 .rdx-strengths{padding:100px 0 0 !important;background:var(--v2-stone) !important}
+body.redesign-2027 .rdx-strengths .rdx-wrap{display:flex !important;flex-direction:column !important;align-items:flex-start !important}
+body.redesign-2027 .rdx-strengths .corporate-eyebrow{
+  display:inline-flex !important;flex-direction:row !important;align-items:baseline !important;gap:14px !important;
+  margin:0 0 16px !important;font-family:var(--rdx-sans) !important;font-size:10.5px !important;font-weight:600 !important;
+  letter-spacing:.3em !important;color:#8A6D3B !important;
+}
+body.redesign-2027 .rdx-strengths .corporate-eyebrow::before{
+  content:attr(data-rdx-index);font-family:var(--rdx-serif);font-size:22px;font-weight:400;color:#C4A46A;letter-spacing:.02em;line-height:1;
+}
+body.redesign-2027 .rdx-strengths .rdx-section-title{
+  font-family:var(--rdx-serif) !important;font-size:clamp(27px,2.6vw,38px) !important;font-weight:400 !important;
+  line-height:1.5 !important;letter-spacing:-.02em !important;color:#0B192E !important;margin:0 !important;
+}
+body.redesign-2027 .corporate-strengths{
+  max-width:var(--rdx-wrap) !important;width:calc(100% - 96px) !important;margin:52px auto 0 !important;
+  display:grid !important;grid-template-columns:repeat(4,minmax(0,1fr)) !important;gap:0 !important;
+  border:0 !important;padding:0 0 100px !important;background:transparent !important;
+  counter-reset:rdx-str !important;
+}
+body.redesign-2027 .corporate-strengths .company-strength{
+  position:relative !important;display:block !important;
+  background:transparent !important;color:var(--v2-ink) !important;
+  border:0 !important;border-left:1px solid rgba(26,32,41,.16) !important;border-radius:0 !important;
+  padding:6px 30px 0 32px !important;text-align:left !important;
+  counter-increment:rdx-str !important;
+}
+body.redesign-2027 .corporate-strengths .company-strength:first-child{border-left:0 !important;padding-left:0 !important}
+body.redesign-2027 .corporate-strengths .company-strength::before{
+  content:"0" counter(rdx-str);
+  display:block;font-family:var(--rdx-serif);font-size:42px;font-weight:400;line-height:1;
+  color:#C4A46A;margin-bottom:24px;letter-spacing:-.01em;
+}
+body.redesign-2027 .corporate-strengths .company-strength::after{display:none !important}
+body.redesign-2027 .corporate-strengths svg{display:none !important}
+body.redesign-2027 .corporate-strengths strong{
+  display:block !important;font-family:var(--rdx-serif) !important;
+  font-size:21px !important;font-weight:600 !important;line-height:1.45 !important;color:#0B192E !important;letter-spacing:-.01em !important;
+}
+body.redesign-2027 .corporate-strengths span{
+  display:block !important;margin-top:10px !important;font-size:13px !important;line-height:1.85 !important;color:#5C636E !important;font-weight:400 !important;
+}
+
+/* --------------------------------------------------------------------------
+   6. 02 SERVICES — white editorial features: large image, hairline, serif title
+   -------------------------------------------------------------------------- */
+body.redesign-2027 .corporate-services{background:#fff !important}
+body.redesign-2027 .corporate-services .corporate-section{
+  max-width:var(--rdx-wrap) !important;width:calc(100% - 96px) !important;
+  margin:0 auto !important;padding:104px 0 24px !important;
+}
+body.redesign-2027 .corporate-service-cards{display:grid !important;grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:44px !important}
+body.redesign-2027 .corporate-service-card{
+  display:flex !important;flex-direction:column !important;
+  background:transparent !important;border:0 !important;border-radius:0 !important;
+  overflow:hidden !important;box-shadow:none !important;transform:none !important;
+  transition:none !important;
+}
+body.redesign-2027 .corporate-service-card:hover{transform:none !important;box-shadow:none !important;border:0 !important}
+body.redesign-2027 .corporate-service-card > img{
+  width:100% !important;height:auto !important;aspect-ratio:16/10 !important;object-fit:cover !important;
+  display:block !important;border-radius:0 !important;
+  transform:scale(1.001) !important;transition:transform 1.2s cubic-bezier(.2,.6,.2,1) !important;
+}
+body.redesign-2027 .corporate-service-card:hover > img,
+body.redesign-2027 .corporate-service-card:focus-visible > img{transform:scale(1.045) !important}
+body.redesign-2027 .corporate-service-card > div{
+  position:relative !important;inset:auto !important;flex:1 !important;
+  padding:26px 0 0 !important;background:transparent !important;transform:none !important;
+  border-top:1px solid var(--v2-hair) !important;
+}
+body.redesign-2027 .corporate-service-card > div > span:first-child{
+  display:inline-block;padding:0 !important;border-radius:0;background:transparent !important;
+  color:#8A6D3B !important;font-size:10px !important;font-weight:600 !important;letter-spacing:.3em !important;line-height:1.4 !important;
+}
+body.redesign-2027 .corporate-service-card h3{
+  font-family:var(--rdx-serif) !important;font-size:28px !important;font-weight:600 !important;
+  color:#0B192E !important;letter-spacing:-.015em !important;margin:12px 0 0 !important;line-height:1.42 !important;
+  transition:color .25s !important;
+}
+body.redesign-2027 .corporate-service-card:hover h3{color:#7B6335 !important}
+body.redesign-2027 .corporate-service-card p{font-size:14.5px !important;line-height:1.95 !important;color:#4F5661 !important;margin:12px 0 0 !important;max-width:520px}
+body.redesign-2027 .corporate-service-card .service-link{
+  display:inline-flex !important;align-items:center !important;gap:8px !important;width:fit-content !important;
+  margin-top:24px !important;padding-bottom:5px !important;border-bottom:1px solid var(--v2-gold) !important;
+  font-size:12.5px !important;font-weight:600 !important;letter-spacing:.06em !important;color:#8A6D3B !important;opacity:1 !important;
+}
+body.redesign-2027 .corporate-service-card .service-link::after{content:"→"}
+
+/* --------------------------------------------------------------------------
+   7. 03 MATERIALS — warm stone band, open swatch cards, midnight thermal feature
+   -------------------------------------------------------------------------- */
+body.redesign-2027 .rdx-materials{
+  background:var(--v2-stone) !important;padding:104px 0 96px !important;
+  border-top:0 !important;border-bottom:0 !important;
+}
+body.redesign-2027 .rdx-mat-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px}
+body.redesign-2027 .rdx-mat-card{
+  position:relative;background:transparent;border:0;border-radius:0;padding:0;
+}
+body.redesign-2027 .rdx-mat-tag{
+  position:static;display:block;padding:0;margin:0 0 12px;
+  border-radius:0;background:transparent;color:#8A6D3B;
+  font-size:10px;font-weight:600;letter-spacing:.28em;line-height:1.4;
+}
+body.redesign-2027 .rdx-mat-img{
+  aspect-ratio:4/2.7;background:#fff;border:1px solid rgba(26,32,41,.12);
+  display:flex;align-items:center;justify-content:center;overflow:hidden;
+}
+body.redesign-2027 .rdx-mat-img img{width:100%;height:100%;object-fit:contain}
+body.redesign-2027 .rdx-mat-card h3{
+  font-family:var(--rdx-serif) !important;font-size:22px !important;font-weight:600 !important;
+  color:#0B192E !important;letter-spacing:-.015em !important;margin:20px 0 0 !important;line-height:1.4 !important;
+}
+body.redesign-2027 .rdx-mat-en{font-size:9.5px;font-weight:600;letter-spacing:.26em;color:#8A9098;margin:4px 0 0}
+body.redesign-2027 .rdx-mat-spec{list-style:none;margin:14px 0 0;padding:14px 0 0;border-top:1px solid var(--v2-hair)}
+body.redesign-2027 .rdx-mat-spec li{font-size:12.5px;line-height:1.9;color:#3F4650}
+body.redesign-2027 .rdx-mat-use{margin:12px 0 0;font-size:12.5px;line-height:1.7;color:#1A2029;font-weight:400}
+body.redesign-2027 .rdx-mat-use span{display:block;font-size:9.5px;font-weight:600;letter-spacing:.24em;color:#8A6D3B;margin-bottom:3px}
+
+body.redesign-2027 .rdx-thermal{
+  margin-top:30px;background:#0B192E;color:#fff;border-radius:0;
+  display:grid;grid-template-columns:1.15fr .6fr .78fr;gap:38px;align-items:stretch;
+  padding:42px 46px;position:relative;overflow:hidden;
+  box-shadow:none;border:0;
+}
+body.redesign-2027 .rdx-thermal::after{display:none}
+body.redesign-2027 .rdx-thermal-kicker{margin:0;font-size:10px;font-weight:600;letter-spacing:.3em;color:#C4A46A}
+body.redesign-2027 .rdx-thermal-copy h3{
+  font-family:var(--rdx-serif) !important;font-size:32px !important;font-weight:400 !important;
+  color:#FAF7F0 !important;letter-spacing:-.015em !important;margin:12px 0 0 !important;line-height:1.35 !important;
+}
+body.redesign-2027 .rdx-thermal-sub{margin:10px 0 0;font-size:13px;font-weight:500;color:#DDC697}
+body.redesign-2027 .rdx-thermal-sub i{font-style:normal;opacity:.5;margin:0 6px}
+body.redesign-2027 .rdx-thermal-copy ul{
+  list-style:none;margin:20px 0 0;padding:20px 0 0;border-top:1px solid rgba(255,255,255,.14);
+}
+body.redesign-2027 .rdx-thermal-copy li{
+  position:relative;padding-left:14px;font-size:13.5px;line-height:1.95;color:#C3CEDA;
+}
+body.redesign-2027 .rdx-thermal-copy li::before{content:"";position:absolute;left:0;top:11px;width:4px;height:4px;border-radius:50%;background:#C4A46A}
+body.redesign-2027 .rdx-thermal-callout{
+  display:inline-block;margin:18px 0 0;padding:10px 16px;border-radius:0;
+  background:rgba(196,164,106,.1);border:1px solid rgba(196,164,106,.42);
+  font-size:12.5px;font-weight:500;color:#E7D5AB;line-height:1.6;
+}
+body.redesign-2027 .rdx-thermal-size{margin:12px 0 0;font-size:11.5px;color:#8FA0B4;letter-spacing:.02em}
+body.redesign-2027 .rdx-thermal-photo{margin:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;z-index:1}
+body.redesign-2027 .rdx-thermal-photo img{
+  width:100%;max-width:228px;height:auto;border-radius:0;border:1px solid rgba(196,164,106,.55);display:block;
+}
+body.redesign-2027 .rdx-thermal-photo figcaption{margin-top:14px;display:flex;flex-direction:column;gap:3px}
+body.redesign-2027 .rdx-thermal-photo strong{font-size:12.5px;color:#FAF7F0;font-weight:600}
+body.redesign-2027 .rdx-thermal-photo span{font-size:11px;color:#9BAABD}
+body.redesign-2027 .rdx-thermal-photo small{font-size:10.5px;color:#8391A4;line-height:1.55;margin-top:2px}
+body.redesign-2027 .rdx-thermal-result{
+  background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.12);border-radius:0;
+  padding:22px 24px;z-index:1;
+}
+body.redesign-2027 .rdx-result-kicker{margin:0 0 14px;font-size:10px;font-weight:600;letter-spacing:.3em;color:#C4A46A}
+body.redesign-2027 .rdx-result-label{font-size:10.5px;font-weight:600;color:#C4A46A;margin:12px 0 3px;letter-spacing:.16em}
+body.redesign-2027 .rdx-thermal-result p{font-size:12.5px;line-height:1.8;color:#C3CEDA;margin:0}
+body.redesign-2027 .rdx-thermal-result p strong{color:#FAF7F0}
+body.redesign-2027 .rdx-thermal-result .rdx-result-note{margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,.12);font-size:10.5px;line-height:1.65;color:#8391A4}
+
+body.redesign-2027 .rdx-mat-wide{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px;margin-top:34px}
+body.redesign-2027 .rdx-mat-wide-card{
+  display:grid;grid-template-columns:minmax(0,46%) minmax(0,1fr);gap:26px;align-items:center;
+  background:transparent;border:0;border-top:1px solid var(--v2-hair);border-bottom:1px solid var(--v2-hair);
+  border-radius:0;padding:26px 0;
+}
+body.redesign-2027 .rdx-mat-wide-img{border-radius:0;overflow:hidden;aspect-ratio:4/3;background:#E9E4D8}
+body.redesign-2027 .rdx-mat-wide-img img{width:100%;height:100%;object-fit:cover;display:block}
+body.redesign-2027 .rdx-mat-wide-copy h3{
+  font-family:var(--rdx-serif) !important;font-size:25px !important;font-weight:600 !important;
+  color:#0B192E !important;letter-spacing:-.015em !important;margin:0 !important;line-height:1.35 !important;
+}
+body.redesign-2027 .rdx-mat-wide-copy .rdx-mat-en{margin-top:5px}
+body.redesign-2027 .rdx-mat-wide-desc{margin:14px 0 0;font-size:13.5px;line-height:1.95;color:#4F5661}
+body.redesign-2027 .rdx-mat-wide-copy .rdx-mat-use{margin-top:16px}
+
+body.redesign-2027 .rdx-reco{
+  margin-top:30px;display:grid;grid-template-columns:190px minmax(0,1fr);gap:28px;align-items:center;
+  background:transparent;border-radius:0;border-top:1px solid rgba(26,32,41,.22);border-bottom:1px solid rgba(26,32,41,.22);
+  padding:26px 0;
+}
+body.redesign-2027 .rdx-reco-title{margin:0;padding-right:24px;border-right:1px solid var(--v2-hair);line-height:1.5}
+body.redesign-2027 .rdx-reco-title strong{display:block;font-family:var(--rdx-serif);font-size:16px;font-weight:600;color:#0B192E}
+body.redesign-2027 .rdx-reco-title span{display:block;font-size:10px;font-weight:600;letter-spacing:.24em;color:#8A6D3B;margin-top:4px}
+body.redesign-2027 .rdx-reco-list{margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+body.redesign-2027 .rdx-reco-list dt{font-size:10.5px;font-weight:600;letter-spacing:.14em;color:#8A6D3B;margin-bottom:5px}
+body.redesign-2027 .rdx-reco-list dd{margin:0;font-size:12.5px;line-height:1.7;color:#1A2029}
+body.redesign-2027 .rdx-mat-note{margin:18px 0 0;font-size:11.5px;line-height:1.75;color:#6A717B}
+body.redesign-2027 .rdx-mat-note a{font-weight:600;color:#0B192E;border-bottom:1px solid var(--v2-gold)}
+
+/* --------------------------------------------------------------------------
+   8. 04 PROJECTS — portfolio gallery (v2 grid) + stage filter modal
+   -------------------------------------------------------------------------- */
+body.redesign-2027 #projects.corporate-projects{
+  background:#fff !important;padding-top:104px !important;padding-bottom:92px !important;
+  max-width:var(--rdx-wrap) !important;width:calc(100% - 96px) !important;margin:0 auto !important;
+}
+body.redesign-2027 .corporate-projects .reference-title.corporate-section-heading{
+  display:flex !important;flex-direction:column !important;align-items:flex-start !important;
+  gap:16px !important;text-align:left !important;
+}
+body.redesign-2027 .corporate-projects .reference-title .corporate-eyebrow{grid-row:auto !important}
+body.redesign-2027 .corporate-projects .reference-title h2{grid-column:auto !important;grid-row:auto !important}
+body.redesign-2027 .corporate-projects .reference-title > p:not(.corporate-eyebrow){
+  grid-column:auto !important;grid-row:auto !important;margin:0 !important;text-align:left !important;
+  font-size:14px !important;line-height:1.95 !important;color:#5C636E !important;
+}
+/* the v1 static cards + legacy panel stay in the DOM (scripts untouched) but are replaced by the v2 gallery */
+body.redesign-2027 .corporate-projects .project-grid{display:none !important}
+body.redesign-2027 .corporate-projects .project-saved-panel{display:none !important}
+body.redesign-2027 .corporate-projects .sample-note{display:none !important}
+
+body.redesign-2027 .corporate-projects .filters{
+  display:flex !important;flex-wrap:wrap !important;gap:0 36px !important;
+  margin:0 0 14px !important;padding:0 !important;border:0 !important;
+}
+body.redesign-2027 .corporate-projects .filters button{
+  min-height:0 !important;height:auto !important;padding:0 2px 15px !important;
+  border:0 !important;border-bottom:1px solid transparent !important;border-radius:0 !important;
+  background:transparent !important;box-shadow:none !important;
+  font-family:var(--rdx-sans) !important;font-size:14.5px !important;font-weight:500 !important;letter-spacing:.02em !important;
+  color:#6A717B !important;transition:color .2s,border-color .2s !important;
+}
+body.redesign-2027 .corporate-projects .filters button.selected{
+  background:transparent !important;color:#0B192E !important;font-weight:600 !important;
+  border-bottom-color:#C4A46A !important;box-shadow:none !important;
+}
+body.redesign-2027 .corporate-projects .filters button:hover{color:#0B192E !important;border-bottom-color:rgba(196,164,106,.55) !important}
+
+body.redesign-2027 .rdxv2-gallery-status{
+  margin:0 0 34px;padding-top:16px;border-top:1px solid rgba(26,32,41,.1);
+  font-family:var(--rdx-sans);font-size:12px;letter-spacing:.04em;color:#7E858F;
+}
+body.redesign-2027 .rdxv2-gallery-status strong{font-weight:600;color:#0B192E}
+body.redesign-2027 .rdxv2-gallery{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px 30px;
+}
+body.redesign-2027 .rdxv2-gallery[hidden]{display:none}
+body.redesign-2027 .rdxv2-card{
+  display:flex;flex-direction:column;align-items:stretch;width:100%;margin:0;padding:0;
+  appearance:none;-webkit-appearance:none;border:0;background:transparent;
+  font:inherit;color:inherit;text-align:left;cursor:pointer;
+}
+body.redesign-2027 .rdxv2-card-media{
+  position:relative;display:block;overflow:hidden;aspect-ratio:4/3;background:#0B192E;
+}
+body.redesign-2027 .rdxv2-card-media img{
+  display:block;width:100%;height:100%;object-fit:cover;
+  transform:scale(1.001);transition:transform 1.2s cubic-bezier(.2,.6,.2,1);
+  filter:saturate(.94) contrast(1.02);
+}
+body.redesign-2027 .rdxv2-card:hover .rdxv2-card-media img,
+body.redesign-2027 .rdxv2-card:focus-visible .rdxv2-card-media img{transform:scale(1.055)}
+body.redesign-2027 .rdxv2-card-media::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(11,25,46,0) 58%,rgba(11,25,46,.5) 100%);
+}
+body.redesign-2027 .rdxv2-card-badge{
+  position:absolute;left:0;top:0;z-index:2;display:inline-flex;align-items:center;gap:8px;
+  padding:10px 15px;background:rgba(11,25,46,.78);color:#E7D5AB;
+  -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);
+  border-right:1px solid rgba(196,164,106,.55);border-bottom:1px solid rgba(196,164,106,.55);
+  font-family:var(--rdx-sans);font-size:10px;font-weight:600;letter-spacing:.22em;line-height:1.3;
+}
+body.redesign-2027 .rdxv2-card-body{display:block;padding:20px 0 0;margin-top:0;border-top:1px solid rgba(26,32,41,.16)}
+body.redesign-2027 .rdxv2-card-cat{
+  display:block;font-family:var(--rdx-sans);font-size:9.5px;font-weight:600;letter-spacing:.28em;color:#8A6D3B;margin-bottom:8px;
+}
+body.redesign-2027 .rdxv2-card-title{
+  position:relative;display:inline-block;font-family:var(--rdx-serif);font-size:21px;font-weight:600;
+  line-height:1.45;letter-spacing:-.015em;color:#0B192E;transition:color .25s;
+}
+body.redesign-2027 .rdxv2-card-title::after{
+  content:"";position:absolute;left:0;bottom:-4px;height:1px;width:0;background:#C4A46A;
+  transition:width .5s cubic-bezier(.2,.6,.2,1);
+}
+body.redesign-2027 .rdxv2-card:hover .rdxv2-card-title::after,
+body.redesign-2027 .rdxv2-card:focus-visible .rdxv2-card-title::after{width:100%}
+body.redesign-2027 .rdxv2-card-meta{
+  display:flex;flex-wrap:wrap;align-items:center;gap:9px;margin-top:12px;
+  font-family:var(--rdx-sans);font-size:11.5px;letter-spacing:.05em;color:#7E858F;line-height:1.6;
+}
+body.redesign-2027 .rdxv2-card-meta .d{display:inline-block;width:3px;height:3px;border-radius:50%;background:#C4A46A}
+body.redesign-2027 .rdxv2-card-stages{font-style:normal;font-weight:600;color:#8A6D3B;letter-spacing:.08em}
+body.redesign-2027 .rdxv2-gallery-more{
+  display:flex;width:fit-content;align-items:center;justify-content:center;gap:10px;
+  margin:52px auto 0;padding:15px 40px;min-height:50px;
+  appearance:none;-webkit-appearance:none;background:transparent;border:1px solid rgba(11,25,46,.28);border-radius:0;
+  font-family:var(--rdx-sans);font-size:12.5px;font-weight:600;letter-spacing:.14em;color:#0B192E;cursor:pointer;
+  transition:border-color .25s,color .25s,background .25s;
+}
+body.redesign-2027 .rdxv2-gallery-more:hover{border-color:#C4A46A;color:#7B6335;background:rgba(245,242,234,.6)}
+body.redesign-2027 .rdxv2-gallery-more[hidden]{display:none}
+body.redesign-2027 .rdxv2-gallery-more::after{content:"＋";font-weight:400;color:#8A6D3B}
+body.redesign-2027 .rdxv2-gallery-empty{
+  grid-column:1/-1;padding:48px 0;text-align:center;font-family:var(--rdx-sans);font-size:14px;color:#7E858F;
+}
+
+body.redesign-2027 .corporate-projects .portfolio-note{
+  display:flex !important;justify-content:space-between !important;align-items:center !important;gap:16px !important;
+  margin-top:44px !important;padding:20px 0 0 !important;border-top:1px solid var(--v2-hair) !important;
+  font-size:13.5px !important;color:#5C636E !important;
+}
+body.redesign-2027 .corporate-projects .portfolio-note a{font-weight:600 !important;color:#0B192E !important;border-bottom:1px solid var(--v2-gold) !important;padding-bottom:3px}
+
+/* legacy grid (only used as fallback when photo data fails to load) */
+body.redesign-2027 .project-grid{display:grid !important;grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:20px !important}
+body.redesign-2027 .corporate-projects.rdxv2-fallback .project-grid article{
+  position:relative !important;display:block !important;margin:0 !important;padding:0 0 20px !important;
+  background:transparent !important;border:0 !important;border-top:1px solid var(--v2-hair) !important;border-radius:0 !important;
+  overflow:hidden !important;
+}
+body.redesign-2027 .corporate-projects.rdxv2-fallback .project-grid article .project-image{
+  position:relative !important;width:100% !important;height:auto !important;aspect-ratio:16/9.6 !important;
+  border-radius:0 !important;overflow:hidden !important;background-size:cover !important;background-position:center !important;
+}
+body.redesign-2027 .corporate-projects.rdxv2-fallback .corporate-projects .project-grid .photo-kind{display:none !important}
+
+/* --------------------------------------------------------------------------
+   9. 05 ABOUT — warm stone full-bleed band, photo + hairline facts
+   -------------------------------------------------------------------------- */
+body.redesign-2027 .corporate-overview{
+  background:var(--v2-stone) !important;
+  max-width:none !important;width:100% !important;margin:0 !important;
+  padding:104px max(48px,calc((100% - var(--rdx-wrap))/2)) !important;
+  display:grid !important;grid-template-columns:1.02fr 1fr !important;gap:68px !important;align-items:center !important;
+}
+body.redesign-2027 .corporate-overview .factory-photo-gallery{min-height:0 !important;height:auto !important;align-self:center !important}
+body.redesign-2027 .corporate-overview-copy{text-align:left !important}
+body.redesign-2027 .corporate-overview .factory-photo-stage{
+  aspect-ratio:16/10 !important;border-radius:0 !important;overflow:hidden !important;background:#0B192E !important;
+  border:0 !important;box-shadow:none !important;
+}
+body.redesign-2027 .corporate-overview .factory-photo-stage > img{width:100% !important;height:100% !important;object-fit:cover !important}
+body.redesign-2027 .corporate-overview .factory-photo-thumbnails{gap:10px !important;margin-top:14px !important}
+body.redesign-2027 .corporate-overview .factory-photo-thumbnails > button{
+  padding:0 !important;border:0 !important;border-bottom:2px solid transparent !important;border-radius:0 !important;background:transparent !important;
+  opacity:.55;transition:opacity .25s,border-color .25s !important;
+}
+body.redesign-2027 .corporate-overview .factory-photo-thumbnails > button[aria-pressed="true"]{border-bottom-color:#C4A46A !important;opacity:1}
+body.redesign-2027 .corporate-overview .factory-photo-thumbnails > button:hover{opacity:1}
+body.redesign-2027 .corporate-overview .factory-photo-thumbnails img{border-radius:0 !important}
+body.redesign-2027 .corporate-overview-copy .corporate-eyebrow[data-rdx-index]{
+  display:inline-flex !important;flex-direction:row !important;align-items:baseline !important;gap:14px !important;
+  border:0 !important;padding:0 !important;margin:0 0 18px !important;max-width:none !important;
+  font-size:10.5px !important;letter-spacing:.3em !important;color:#8A6D3B !important;
+}
+body.redesign-2027 .corporate-overview-copy .corporate-eyebrow[data-rdx-index]::before{font-size:22px !important;color:#C4A46A !important}
+body.redesign-2027 .corporate-overview-copy h2{
+  font-family:var(--rdx-serif) !important;font-size:clamp(27px,2.6vw,38px) !important;font-weight:400 !important;
+  line-height:1.5 !important;letter-spacing:-.02em !important;color:#0B192E !important;margin:0 !important;
+}
+body.redesign-2027 .corporate-overview-copy > p:not(.corporate-eyebrow){font-size:14.5px !important;line-height:1.95 !important;color:#4F5661 !important;margin:18px 0 0 !important}
+body.redesign-2027 .corporate-overview-copy > .section-lead{font-size:18px !important;font-weight:500 !important;color:#0B192E !important;margin-top:22px !important;line-height:1.65 !important}
+body.redesign-2027 .corporate-overview .overview-facts{margin-top:32px !important;border-top:1px solid #0B192E !important}
+body.redesign-2027 .corporate-overview .overview-facts > div{
+  display:grid !important;grid-template-columns:104px minmax(0,1fr) !important;gap:16px !important;
+  padding:14px 0 !important;border-bottom:1px solid rgba(26,32,41,.14) !important;font-size:13.5px !important;
+}
+body.redesign-2027 .corporate-overview .overview-facts dt{color:#8A6D3B !important;font-weight:600 !important;font-size:11px !important;letter-spacing:.14em !important;padding-top:2px}
+body.redesign-2027 .corporate-overview .overview-facts dd{margin:0 !important;color:#1A2029 !important;font-weight:500 !important;line-height:1.7 !important}
+
+/* --------------------------------------------------------------------------
+   10. 06 HWASEONG FACTORY — full-bleed midnight band, edge-to-edge photo
+   -------------------------------------------------------------------------- */
+body.redesign-2027 .enterprise-factory{
+  background:#0B192E !important;color:#fff !important;
+  display:grid !important;grid-template-columns:1.05fr 1fr !important;
+  min-height:640px !important;overflow:hidden !important;position:relative !important;
+  max-width:none !important;width:100% !important;margin:0 !important;
+  border-radius:0 !important;border:0 !important;
+}
+body.redesign-2027 .enterprise-factory::after{display:none !important}
+body.redesign-2027 .enterprise-factory-visual{position:relative !important;min-width:0 !important;min-height:640px !important;margin:0 !important}
+body.redesign-2027 .enterprise-factory-visual > img{position:absolute !important;inset:0 !important;width:100% !important;height:100% !important;object-fit:cover !important;object-position:center !important;border-radius:0 !important}
+body.redesign-2027 .enterprise-factory-visual::after{
+  content:"" !important;position:absolute !important;inset:0 !important;pointer-events:none !important;
+  background:linear-gradient(90deg,rgba(11,25,46,.05) 55%,rgba(11,25,46,.62) 100%) !important;
+}
+body.redesign-2027 .enterprise-factory-content{
+  display:flex !important;flex-direction:column !important;justify-content:center !important;
+  padding:112px clamp(48px,6vw,120px) 112px clamp(44px,5vw,96px) !important;min-width:0 !important;
+}
+body.redesign-2027 .enterprise-factory-content .corporate-eyebrow[data-rdx-index]{
+  color:#C4A46A !important;border:0 !important;margin-bottom:22px !important;
+}
+body.redesign-2027 .enterprise-factory-content .corporate-eyebrow[data-rdx-index]::before{color:#C4A46A !important}
+body.redesign-2027 .enterprise-factory-content h2{
+  font-family:var(--rdx-serif) !important;font-size:clamp(28px,2.6vw,38px) !important;font-weight:400 !important;
+  color:#FAF7F0 !important;letter-spacing:-.02em !important;line-height:1.5 !important;margin:0 0 0 0 !important;
+}
+body.redesign-2027.enterprise-site .enterprise-factory .enterprise-factory-content > p:not(.corporate-eyebrow){
+  font-size:14.5px !important;line-height:1.95 !important;color:#B9C5D4 !important;margin:20px 0 0 !important;font-weight:400 !important;max-width:520px;
+}
+body.redesign-2027 .enterprise-factory-points{display:grid !important;grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:26px !important;margin:34px 0 0 !important}
+body.redesign-2027 .enterprise-factory-points > div{border-left:1px solid rgba(196,164,106,.55) !important;padding:2px 0 2px 20px}
+body.redesign-2027 .enterprise-factory-points h3{font-family:var(--rdx-sans) !important;font-size:13px !important;font-weight:600 !important;letter-spacing:.16em !important;color:#DDC697 !important;margin:0 0 8px !important}
+body.redesign-2027 .enterprise-factory-points p{font-size:12.5px !important;line-height:1.85 !important;color:#9FB0C3 !important;margin:0 !important}
+body.redesign-2027 .enterprise-factory-content .corporate-button{
+  margin-top:38px !important;align-self:flex-start !important;border-radius:0 !important;
+  min-height:50px !important;padding:0 30px !important;display:inline-flex !important;align-items:center !important;
+  font-size:13px !important;font-weight:600 !important;letter-spacing:.1em !important;
+}
+body.redesign-2027 .enterprise-factory-content .corporate-button.outline-light{
+  background:transparent !important;border:1px solid rgba(196,164,106,.6) !important;color:#E7D5AB !important;
+}
+body.redesign-2027 .enterprise-factory-content .corporate-button.outline-light:hover{
+  background:#C4A46A !important;color:#0B192E !important;border-color:#C4A46A !important;
+}
+
+/* --------------------------------------------------------------------------
+   11. 07 CONSULTATION — white, 4 open steps with vertical hairlines
+   -------------------------------------------------------------------------- */
+body.redesign-2027 .corporate-consultation{
+  background:#fff !important;padding-top:104px !important;padding-bottom:96px !important;
+  max-width:var(--rdx-wrap) !important;width:calc(100% - 96px) !important;margin:0 auto !important;
+}
+body.redesign-2027 .consultation-steps{
+  display:grid !important;grid-template-columns:repeat(4,minmax(0,1fr)) !important;gap:0 !important;
+  border-top:0 !important;counter-reset:rdx-step !important;
+}
+body.redesign-2027 .consultation-steps article{
+  position:relative !important;background:transparent !important;border:0 !important;
+  border-left:1px solid var(--v2-hair) !important;border-radius:0 !important;
+  padding:6px 30px 0 32px !important;margin:0 !important;
+  counter-increment:rdx-step !important;
+}
+body.redesign-2027 .consultation-steps article:first-child{border-left:0 !important;padding-left:0 !important}
+body.redesign-2027 .consultation-steps article::before{
+  content:"0" counter(rdx-step);
+  display:block;font-family:var(--rdx-serif);font-size:36px;font-weight:400;color:#C4A46A;line-height:1;margin-bottom:22px;
+}
+body.redesign-2027 .consultation-steps svg{display:none !important}
+body.redesign-2027 .consultation-steps h3{
+  font-family:var(--rdx-serif) !important;font-size:20px !important;font-weight:600 !important;
+  color:#0B192E !important;margin:0 0 10px !important;letter-spacing:-.01em !important;line-height:1.5 !important;
+}
+body.redesign-2027 .consultation-steps p{font-size:13px !important;line-height:1.9 !important;color:#5C636E !important;margin:0 !important}
+body.redesign-2027 .consultation-bottom{
+  margin-top:56px !important;padding:24px 0 0 !important;
+  background:transparent !important;border:0 !important;border-top:1px solid var(--v2-hair) !important;border-radius:0 !important;
+  display:flex !important;justify-content:space-between !important;align-items:baseline !important;gap:16px !important;
+}
+body.redesign-2027 .consultation-bottom p{font-size:13px !important;color:#5C636E !important;margin:0 !important}
+body.redesign-2027 .consultation-bottom a{
+  font-family:var(--rdx-serif) !important;font-size:21px !important;font-weight:600 !important;color:#0B192E !important;letter-spacing:-.01em !important;
+  border-bottom:1px solid var(--v2-gold) !important;padding-bottom:5px !important;
+}
+body.redesign-2027 .consultation-bottom a::after{content:" →";color:#8A6D3B}
+
+/* --------------------------------------------------------------------------
+   12. 08 FAQ — midnight band, hairline accordion (no card boxes)
+   -------------------------------------------------------------------------- */
+body.redesign-2027 .corporate-faq{background:#0B192E !important;color:#fff !important;position:relative !important;overflow:hidden !important}
+body.redesign-2027 .corporate-faq::after{display:none !important}
+body.redesign-2027 .corporate-faq > .corporate-section{
+  max-width:var(--rdx-wrap) !important;width:calc(100% - 96px) !important;
+  padding:104px 0 !important;display:grid !important;grid-template-columns:.78fr 1.4fr !important;gap:72px !important;
+  position:relative !important;z-index:1 !important;
+}
+body.redesign-2027 .corporate-faq .corporate-eyebrow[data-rdx-index]{
+  color:#C4A46A !important;border:0 !important;margin:0 0 18px !important;font-size:10.5px !important;letter-spacing:.3em !important;
+}
+body.redesign-2027 .corporate-faq .corporate-eyebrow[data-rdx-index]::before{color:#C4A46A !important;font-size:22px !important}
+body.redesign-2027 .corporate-faq h2{
+  font-family:var(--rdx-serif) !important;font-size:clamp(27px,2.6vw,38px) !important;font-weight:400 !important;
+  color:#FAF7F0 !important;letter-spacing:-.02em !important;line-height:1.5 !important;margin:0 !important;
+}
+body.redesign-2027 .corporate-faq .corporate-section > div > p:not(.corporate-eyebrow){font-size:14px !important;line-height:1.95 !important;color:#A9B6C6 !important;margin-top:18px !important}
+body.redesign-2027 .corporate-faq .corporate-text-link{color:#E7D5AB !important;border-color:rgba(196,164,106,.6) !important}
+body.redesign-2027 .corporate-faq-list details{
+  background:transparent !important;border:0 !important;border-bottom:1px solid rgba(255,255,255,.14) !important;
+  border-left:0 !important;border-radius:0 !important;margin:0 !important;
+}
+body.redesign-2027 .corporate-faq-list details:first-child{border-top:1px solid rgba(255,255,255,.22) !important}
+body.redesign-2027 .corporate-faq-list summary{
+  padding:22px 52px 22px 0 !important;font-size:16px !important;font-weight:500 !important;color:#F3EFE6 !important;line-height:1.65 !important;
+  letter-spacing:-.005em !important;
+}
+body.redesign-2027 .corporate-faq-list summary::after{right:2px !important;top:19px !important;color:#C4A46A !important;font-size:22px !important;font-weight:300 !important}
+body.redesign-2027.enterprise-site .corporate-faq .corporate-faq-list details > p{
+  padding:0 52px 26px 0 !important;font-size:13.5px !important;line-height:1.95 !important;color:#A9B6C6 !important;margin:0 !important;font-weight:400 !important;
+}
+
+/* --------------------------------------------------------------------------
+   13. 09 SUPPORT — warm stone band, open columns (no cards)
+   -------------------------------------------------------------------------- */
+body.redesign-2027 .reference-support.corporate-support{
+  background:var(--v2-stone) !important;padding:100px 0 104px !important;border-top:0 !important;
+}
+body.redesign-2027 .corporate-support > .rdx-support-head,
+body.redesign-2027 .corporate-support > .support-inner{width:min(var(--rdx-wrap),calc(100% - 96px)) !important;max-width:none !important;margin:0 auto !important}
+body.redesign-2027 .rdx-support-head{
+  display:flex;align-items:baseline;gap:22px;padding-bottom:26px;margin-bottom:44px !important;border-bottom:1px solid rgba(26,32,41,.16);
+}
+body.redesign-2027 .rdx-support-head .corporate-eyebrow[data-rdx-index]{
+  flex-direction:row !important;align-items:baseline !important;gap:14px !important;border:0 !important;padding:0 !important;margin:0 !important;max-width:none !important;
+  font-size:10.5px !important;letter-spacing:.3em !important;color:#8A6D3B !important;
+}
+body.redesign-2027 .rdx-support-head .corporate-eyebrow[data-rdx-index]::before{font-size:22px !important;color:#C4A46A !important}
+body.redesign-2027 .rdx-support-head h2{
+  font-family:var(--rdx-serif) !important;font-size:26px !important;font-weight:400 !important;color:#0B192E !important;letter-spacing:-.015em !important;margin:0 !important;
+}
+body.redesign-2027 .corporate-support .support-inner{
+  display:grid !important;grid-template-columns:repeat(3,minmax(0,1fr)) !important;gap:0 !important;padding:0 !important;
+}
+body.redesign-2027 .corporate-support .support-list > a span:empty,
+body.redesign-2027 .corporate-support .construction-links a span[aria-hidden="true"]{display:none !important}
+body.redesign-2027 .corporate-support .support-inner > div{
+  background:transparent !important;border:0 !important;border-left:1px solid rgba(26,32,41,.16) !important;
+  border-radius:0 !important;padding:4px 34px 0 34px !important;
+}
+body.redesign-2027 .corporate-support .support-inner > div:first-child{border-left:0 !important;padding-left:0 !important}
+body.redesign-2027 .corporate-support .support-inner > div:last-child{padding-right:0 !important}
+body.redesign-2027 .corporate-support .support-heading{
+  font-family:var(--rdx-serif) !important;font-size:20px !important;font-weight:600 !important;color:#0B192E !important;margin:0 0 4px !important;
+  display:flex !important;align-items:center !important;gap:12px !important;letter-spacing:-.01em !important;
+}
+body.redesign-2027 .corporate-support .support-heading::before{content:"";width:22px;height:1px;background:#C4A46A;display:inline-block;flex-shrink:0}
+body.redesign-2027 .corporate-support .support-list > p,
+body.redesign-2027 .corporate-support .support-customer > p{font-size:12.5px !important;line-height:1.9 !important;color:#6A717B !important;margin:10px 0 18px !important}
+body.redesign-2027 .corporate-support .support-list > a,
+body.redesign-2027 .corporate-support .construction-links a{
+  display:flex !important;justify-content:space-between !important;align-items:center !important;
+  padding:13px 0 !important;min-height:0 !important;font-size:14px !important;line-height:1.6 !important;
+  color:#1A2029 !important;border-bottom:1px solid rgba(26,32,41,.14) !important;font-weight:500 !important;
+}
+body.redesign-2027 .corporate-support .support-list > a::after,
+body.redesign-2027 .corporate-support .construction-links a::after{content:"→";color:#8A6D3B;font-weight:400}
+body.redesign-2027 .corporate-support .support-phone{
+  display:inline-block !important;font-family:var(--rdx-serif) !important;font-size:32px !important;font-weight:400 !important;
+  color:#0B192E !important;letter-spacing:-.01em !important;margin:6px 0 10px !important;
+}
+body.redesign-2027 .corporate-support .support-customer > div{display:flex !important;gap:10px !important;margin-top:16px !important;flex-wrap:wrap !important}
+body.redesign-2027 .corporate-support .support-customer > div > a{
+  display:inline-flex !important;align-items:center !important;min-height:42px !important;padding:9px 18px !important;
+  border:1px solid rgba(11,25,46,.35) !important;border-radius:0 !important;
+  font-size:12.5px !important;font-weight:600 !important;letter-spacing:.06em !important;color:#0B192E !important;
+}
+body.redesign-2027 .corporate-support .support-customer > div > a:hover{background:#0B192E !important;color:#F3EFE6 !important;border-color:#0B192E !important}
+
+/* --------------------------------------------------------------------------
+   14. CONTACT — back cover: midnight, champagne CTA, business card, dark info list
+   -------------------------------------------------------------------------- */
+body.redesign-2027 .corporate-contact{
+  background:#0B192E !important;color:#fff !important;
+  max-width:none !important;width:100% !important;margin:0 !important;
+  padding:112px 0 120px !important;position:relative !important;overflow:hidden !important;
+}
+body.redesign-2027 .corporate-contact::before{
+  content:"";position:absolute;left:0;top:0;width:100%;height:1px;
+  background:linear-gradient(90deg,rgba(196,164,106,.85),rgba(196,164,106,0) 72%);
+}
+body.redesign-2027 .corporate-contact > *{
+  width:min(var(--rdx-wrap),calc(100% - 96px)) !important;max-width:none !important;margin-left:auto !important;margin-right:auto !important;
+}
+body.redesign-2027 .corporate-contact .rdx-contact-eyebrow{
+  display:flex !important;align-items:center !important;gap:16px !important;margin:0 auto 22px !important;
+  font-family:var(--rdx-sans) !important;font-size:10.5px !important;font-weight:600 !important;letter-spacing:.3em !important;color:#C4A46A !important;
+}
+body.redesign-2027 .corporate-contact .rdx-contact-eyebrow::before{content:"";width:38px;height:1px;background:#C4A46A}
+body.redesign-2027 .corporate-contact .heading-row{
+  display:grid !important;grid-template-columns:1.05fr 1fr !important;gap:72px !important;align-items:start !important;
+}
+body.redesign-2027 .corporate-contact h2{
+  font-family:var(--rdx-serif) !important;font-size:clamp(30px,3.1vw,44px) !important;font-weight:400 !important;
+  line-height:1.46 !important;letter-spacing:-.02em !important;color:#FAF7F0 !important;margin:0 !important;
+}
+body.redesign-2027 .corporate-contact h2 em{font-style:normal;color:#DDC697}
+body.redesign-2027 .corporate-contact .contact-actions{
+  display:flex !important;align-items:center !important;gap:0 !important;margin-top:38px !important;flex-wrap:wrap !important;
+}
+body.redesign-2027 .corporate-contact .contact-actions .button{
+  min-height:54px !important;padding:0 34px !important;border-radius:0 !important;
+  display:inline-flex !important;align-items:center !important;justify-content:center !important;gap:10px !important;
+  font-size:14px !important;font-weight:600 !important;letter-spacing:.04em !important;transition:background .25s,color .25s,border-color .25s !important;
+}
+body.redesign-2027 .corporate-contact .contact-actions .button:not(.button-light){
+  background:transparent !important;border:1px solid #C4A46A !important;color:#EBD9B0 !important;
+}
+body.redesign-2027 .corporate-contact .contact-actions .button:not(.button-light):hover{background:#C4A46A !important;border-color:#C4A46A !important;color:#0B192E !important}
+body.redesign-2027 .corporate-contact .contact-actions .button-light{
+  min-height:0 !important;padding:0 2px 7px !important;margin-left:26px !important;
+  background:transparent !important;border:0 !important;border-bottom:1px solid rgba(196,164,106,.55) !important;color:#EBD9B0 !important;
+  font-weight:500 !important;letter-spacing:.04em !important;
+}
+body.redesign-2027 .corporate-contact .contact-actions .button-light::after{content:"→";color:#C4A46A;font-size:13px}
+body.redesign-2027 .corporate-contact .contact-actions .button-light:hover{background:transparent !important;color:#fff !important;border-bottom-color:#DDC697 !important}
+body.redesign-2027 .corporate-contact .contact-area-note{
+  margin:26px 0 0 !important;font-size:13.5px !important;line-height:1.95 !important;color:#A9B6C6 !important;letter-spacing:0 !important;
+}
+body.redesign-2027 .rdx-bizcard{
+  margin:44px 0 0 !important;max-width:420px !important;padding:0 !important;background:none !important;border:0 !important;border-radius:0 !important;
+}
+body.redesign-2027 .rdx-bizcard img{
+  display:block;width:100%;height:auto;border-radius:0;
+  box-shadow:0 30px 60px rgba(0,0,0,.45),0 0 0 1px rgba(196,164,106,.45);
+}
+body.redesign-2027 .rdx-bizcard figcaption{
+  margin-top:16px;font-size:10px;font-weight:600;letter-spacing:.3em;color:rgba(196,164,106,.85);
+}
+body.redesign-2027 .corporate-contact .contact-info{
+  width:100% !important;background:transparent !important;color:#F3EFE6 !important;
+  border:0 !important;border-radius:0 !important;padding:0 !important;
+  box-shadow:none !important;
+}
+body.redesign-2027 .corporate-contact .contact-info h3{
+  font-family:var(--rdx-serif) !important;font-size:22px !important;font-weight:400 !important;color:#FAF7F0 !important;
+  margin:0 0 6px !important;padding-bottom:20px !important;border-bottom:1px solid rgba(196,164,106,.45) !important;
+  display:flex !important;align-items:center !important;gap:14px !important;letter-spacing:-.01em !important;
+}
+body.redesign-2027 .corporate-contact .contact-info h3::before{content:"" !important;width:22px !important;height:1px !important;background:#C4A46A !important;display:inline-block !important}
+body.redesign-2027 .corporate-contact .contact-list > div{
+  display:grid !important;grid-template-columns:96px minmax(0,1fr) !important;gap:16px !important;
+  padding:16px 0 !important;border-bottom:1px solid rgba(255,255,255,.12) !important;font-size:14px !important;
+}
+body.redesign-2027 .corporate-contact .contact-list > div > dt{
+  color:#C4A46A !important;font-weight:600 !important;font-size:10.5px !important;letter-spacing:.22em !important;padding-top:3px !important;
+}
+body.redesign-2027 .corporate-contact .contact-list > div > dd{
+  margin:0 !important;color:#F1EDE3 !important;font-weight:400 !important;line-height:1.75 !important;white-space:normal !important;
+}
+body.redesign-2027 .corporate-contact .contact-list a{
+  color:#F6EFDD !important;font-weight:500 !important;border-bottom:1px solid rgba(196,164,106,.5) !important;padding-bottom:2px !important;
+}
+body.redesign-2027 .corporate-contact .contact-list a:hover{border-bottom-color:#DDC697 !important}
+body.redesign-2027 .corporate-contact .location-link{
+  display:inline-flex !important;align-items:center !important;gap:8px !important;
+  margin-top:26px !important;min-height:0 !important;padding-bottom:5px !important;
+  font-size:12.5px !important;font-weight:500 !important;letter-spacing:.06em !important;color:#E7D5AB !important;
+  border-bottom:1px solid rgba(196,164,106,.55) !important;
+}
+body.redesign-2027 .corporate-contact .location-link::after{content:"→";color:#C4A46A}
+
+/* --------------------------------------------------------------------------
+   15. FOOTER — deepest midnight hairline
+   -------------------------------------------------------------------------- */
+body.redesign-2027 .site-footer{
+  background:#081322 !important;color:#8FA0B4 !important;
+  padding:56px max(32px,calc((100vw - var(--rdx-wrap))/2)) 40px !important;
+  border-top:1px solid rgba(196,164,106,.22) !important;
+}
+body.redesign-2027 .site-footer .brand-symbol{
+  width:26px !important;height:30px !important;background:transparent !important;border-radius:0 !important;padding:0 !important;box-sizing:border-box;
+  filter:brightness(0) invert(1);opacity:.75;object-fit:contain !important;
+}
+body.redesign-2027 .site-footer .brand>span{color:#F3EFE6 !important;font-family:var(--rdx-serif) !important;font-weight:600 !important;font-size:18px !important;letter-spacing:.01em !important}
+body.redesign-2027 .site-footer .brand small{color:#C4A46A !important;letter-spacing:.3em !important;font-size:8px !important;font-weight:600 !important}
+body.redesign-2027 .site-footer .footer-top{border-bottom:1px solid rgba(255,255,255,.1) !important}
+body.redesign-2027 .site-footer .footer-top-link{color:#DDC697 !important;font-size:11.5px !important;letter-spacing:.1em !important}
+body.redesign-2027 .site-footer .corporate-footer-nav a{color:#B9C5D4 !important;font-size:13px !important;letter-spacing:.02em !important}
+body.redesign-2027 .site-footer .corporate-footer-nav a:hover{color:#DDC697 !important}
+body.redesign-2027 .site-footer .footer-details{color:#7F8EA1 !important;font-size:12px !important}
+body.redesign-2027 .site-footer .footer-details a{color:#C4A46A !important}
+body.redesign-2027 .site-footer .footer-bottom{color:#5F6E82 !important;border-top:1px solid rgba(255,255,255,.07) !important;font-size:11px !important;letter-spacing:.04em !important}
+body.redesign-2027 .site-footer .footer-owner-entry{color:#5F6E82 !important}
+
+/* --------------------------------------------------------------------------
+   16. FLOATING DOCK — quiet midnight + champagne (desktop squares / mobile slim bar)
+   -------------------------------------------------------------------------- */
+body.redesign-2027 .contact-dock{gap:8px !important}
+body.redesign-2027 .contact-dock .dock-call{
+  background:#0B192E !important;color:#E7D5AB !important;
+  border:1px solid rgba(196,164,106,.6) !important;border-radius:0 !important;
+  box-shadow:0 14px 30px rgba(5,12,24,.3) !important;
+}
+body.redesign-2027 .contact-dock .dock-call:hover{background:#13293F !important;color:#F7E9C8 !important}
+body.redesign-2027 .contact-dock .dock-top{
+  background:rgba(11,25,46,.94) !important;color:#C4A46A !important;
+  border:1px solid rgba(196,164,106,.38) !important;border-radius:0 !important;box-shadow:none !important;
+}
+body.redesign-2027 .contact-dock .dock-top:hover{background:#13293F !important}
+
+/* --------------------------------------------------------------------------
+   17. MODAL — 시공사례 상세 라이트박스 (전체 / 시공 전 / 시공 중 / 시공 후)
+   -------------------------------------------------------------------------- */
+body.rdxv2-modal-open{overflow:hidden !important}
+body.redesign-2027 .rdxv2-modal{
+  position:fixed;inset:0;z-index:300;display:flex;align-items:center;justify-content:center;
+  padding:28px;font-family:var(--rdx-sans);
+}
+body.redesign-2027 .rdxv2-modal[hidden]{display:none !important}
+body.redesign-2027 .rdxv2-modal-backdrop{position:absolute;inset:0;background:rgba(4,10,20,.84);-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px)}
+body.redesign-2027 .rdxv2-modal-dialog{
+  position:relative;z-index:1;display:flex;flex-direction:column;width:min(1140px,100%);max-height:calc(100vh - 56px);
+  background:#0B192E;color:#F3EFE6;border:1px solid rgba(196,164,106,.34);
+  box-shadow:0 44px 120px rgba(0,0,0,.62);outline:none;
+}
+body.redesign-2027 .rdxv2-modal-head{display:flex;align-items:flex-end;gap:24px;padding:30px 40px 22px;flex-shrink:0}
+body.redesign-2027 .rdxv2-modal-eyebrow{margin:0 0 10px;font-size:10px;font-weight:600;letter-spacing:.3em;color:#C4A46A;line-height:1.4}
+body.redesign-2027 .rdxv2-modal-title{margin:0;font-family:var(--rdx-serif);font-size:26px;font-weight:600;letter-spacing:-.01em;color:#FAF7F0;line-height:1.35}
+body.redesign-2027 .rdxv2-modal-meta{margin-left:auto;display:flex;align-items:baseline;gap:16px;padding-bottom:4px;font-size:11.5px;letter-spacing:.1em;color:#8FA0B4;white-space:nowrap}
+body.redesign-2027 .rdxv2-modal-meta b{font-weight:500;color:#C3CEDA}
+body.redesign-2027 .rdxv2-modal-close{
+  flex:0 0 auto;width:40px;height:40px;margin-left:6px;padding:0;border:1px solid rgba(255,255,255,.22);border-radius:50%;
+  background:transparent;color:#E7D5AB;font-size:15px;line-height:1;cursor:pointer;transition:border-color .2s,color .2s,background .2s;
+}
+body.redesign-2027 .rdxv2-modal-close:hover{border-color:#C4A46A;color:#fff;background:rgba(196,164,106,.12)}
+body.redesign-2027 .rdxv2-modal-close:focus{outline:none}
+body.redesign-2027 .rdxv2-modal-close:focus-visible{outline:1px solid #C4A46A;outline-offset:3px}
+body.redesign-2027 .rdxv2-modal-tabs{
+  display:flex;gap:38px;padding:0 40px;border-bottom:1px solid rgba(255,255,255,.12);flex-shrink:0;overflow:visible;
+}
+body.redesign-2027 .rdxv2-modal-tabs::-webkit-scrollbar{display:none}
+body.redesign-2027 .rdxv2-modal-tab{
+  position:relative;flex:0 0 auto;display:inline-flex;align-items:baseline;gap:7px;
+  padding:6px 0 16px;margin:0;border:0;background:transparent;cursor:pointer;
+  font-family:var(--rdx-sans);font-size:14px;font-weight:500;letter-spacing:.03em;color:#8FA0B4;white-space:nowrap;
+  transition:color .2s;
+}
+body.redesign-2027 .rdxv2-modal-tab::after{
+  content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:#C4A46A;opacity:0;
+  transition:opacity .2s;
+}
+body.redesign-2027 .rdxv2-modal-tab .n{font-size:10.5px;font-weight:500;letter-spacing:.08em;color:#6F7F93;transition:color .2s}
+body.redesign-2027 .rdxv2-modal-tab:hover:not([disabled]){color:#EBD9B0}
+body.redesign-2027 .rdxv2-modal-tab[aria-selected="true"]{color:#EBD9B0;font-weight:600}
+body.redesign-2027 .rdxv2-modal-tab[aria-selected="true"]::after{opacity:1}
+body.redesign-2027 .rdxv2-modal-tab[aria-selected="true"] .n{color:#C4A46A}
+body.redesign-2027 .rdxv2-modal-tab[disabled]{color:rgba(143,160,180,.36);cursor:default}
+body.redesign-2027 .rdxv2-modal-tab[disabled] .n{color:rgba(143,160,180,.3)}
+body.redesign-2027 .rdxv2-modal-tab:focus{outline:none}
+body.redesign-2027 .rdxv2-modal-tab:focus-visible{outline:1px solid #C4A46A;outline-offset:3px}
+body.redesign-2027 .rdxv2-modal-body{
+  position:relative;flex:1 1 auto;min-height:0;display:flex;align-items:center;justify-content:center;
+  background:#07111F;
+}
+body.redesign-2027 .rdxv2-modal-figure{position:relative;margin:0;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:26px 78px 0}
+body.redesign-2027 .rdxv2-modal-figure img{
+  display:block;max-width:100%;max-height:calc(100vh - 400px);width:auto;height:auto;object-fit:contain;
+  background:#07111F;user-select:none;-webkit-user-drag:none;
+}
+body.redesign-2027 .rdxv2-modal-caption{
+  display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;
+  padding:16px 0 18px;min-height:54px;font-size:13px;letter-spacing:.01em;color:#C3CEDA;line-height:1.6;text-align:center;
+}
+body.redesign-2027 .rdxv2-modal-stage{
+  display:inline-flex;align-items:center;padding:4px 11px;border:1px solid rgba(196,164,106,.6);
+  font-size:10.5px;font-weight:600;letter-spacing:.16em;color:#E7D5AB;white-space:nowrap;
+}
+body.redesign-2027 .rdxv2-modal-stage[hidden]{display:none}
+body.redesign-2027 .rdxv2-modal-pager{
+  position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:46px;height:46px;padding:0;
+  display:flex;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,.24);border-radius:50%;
+  background:rgba(11,25,46,.62);color:#E7D5AB;font-size:20px;line-height:1;cursor:pointer;transition:border-color .2s,background .2s,opacity .2s;
+}
+body.redesign-2027 .rdxv2-modal-pager:hover{border-color:#C4A46A;background:rgba(19,41,63,.9);color:#fff}
+body.redesign-2027 .rdxv2-modal-pager[disabled]{opacity:.25;cursor:default}
+body.redesign-2027 .rdxv2-modal-prev{left:20px}
+body.redesign-2027 .rdxv2-modal-next{right:20px}
+body.redesign-2027 .rdxv2-modal-thumbs{
+  display:flex;gap:8px;padding:14px 40px 24px;flex-shrink:0;overflow-x:auto;scrollbar-width:none;
+  border-top:1px solid rgba(255,255,255,.1);
+}
+body.redesign-2027 .rdxv2-modal-thumbs::-webkit-scrollbar{display:none}
+body.redesign-2027 .rdxv2-thumb{
+  position:relative;flex:0 0 auto;width:86px;height:58px;padding:0;border:1px solid transparent;background:#07111F;
+  overflow:hidden;cursor:pointer;opacity:.5;transition:opacity .2s,border-color .2s;
+}
+body.redesign-2027 .rdxv2-thumb img{display:block;width:100%;height:100%;object-fit:cover}
+body.redesign-2027 .rdxv2-thumb:hover{opacity:.9}
+body.redesign-2027 .rdxv2-thumb[aria-current="true"]{opacity:1;border-color:#C4A46A}
+body.redesign-2027 .rdxv2-thumb .rdxv2-thumb-stage{
+  position:absolute;left:0;bottom:0;padding:2px 5px;background:rgba(11,25,46,.82);color:#DDC697;
+  font-size:8.5px;font-weight:600;letter-spacing:.08em;line-height:1.4;
+}
+body.redesign-2027 .rdxv2-modal-thumbs-empty{padding:6px 0;font-size:12px;color:#7F8EA1}
+
+/* --------------------------------------------------------------------------
+   18. RESPONSIVE
+   -------------------------------------------------------------------------- */
+@media (max-width:1100px){
+  body.redesign-2027 .hero-intro .hero-content{padding:150px 0 30px !important}
+  body.redesign-2027 .rdx-mat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  body.redesign-2027 .rdx-thermal{grid-template-columns:1fr .7fr;gap:28px}
+  body.redesign-2027 .rdx-thermal-result{grid-column:1/-1}
+  body.redesign-2027 .rdx-reco{grid-template-columns:1fr;gap:14px}
+  body.redesign-2027 .rdx-reco-title{border-right:0;padding-right:0;display:flex;gap:8px;align-items:baseline}
+  body.redesign-2027 .rdx-reco-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+  body.redesign-2027 .corporate-faq > .corporate-section{grid-template-columns:1fr !important;gap:36px !important}
+  body.redesign-2027 .enterprise-factory{grid-template-columns:1fr !important}
+  body.redesign-2027 .enterprise-factory-visual{min-height:340px !important}
+  body.redesign-2027 .enterprise-factory-content{padding:64px 48px 72px !important}
+  body.redesign-2027 .corporate-contact .heading-row{grid-template-columns:1fr !important;gap:44px !important}
+  body.redesign-2027 .rdxv2-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:900px){
+  body.redesign-2027 .rdx-hero-mark{display:none !important}
+  body.redesign-2027 .rdx-wrap,
+  body.redesign-2027 .reference-utility > .utility-shell,
+  body.redesign-2027 .corporate-services .corporate-section,
+  body.redesign-2027 .corporate-faq > .corporate-section,
+  body.redesign-2027 .corporate-support > .support-inner,
+  body.redesign-2027 .corporate-contact > *{width:calc(100% - 40px) !important}
+  body.redesign-2027 #projects.corporate-projects,
+  body.redesign-2027 .corporate-consultation,
+  body.redesign-2027 .corporate-support > .rdx-support-head,
+  body.redesign-2027 .corporate-support > .support-inner{width:calc(100% - 40px) !important}
+  body.redesign-2027 .corporate-strengths{width:calc(100% - 40px) !important;grid-template-columns:repeat(2,minmax(0,1fr)) !important;row-gap:44px !important}
+  body.redesign-2027 .corporate-strengths .company-strength:nth-child(3){border-left:0 !important;padding-left:0 !important}
+  body.redesign-2027 .corporate-service-cards{grid-template-columns:1fr !important;gap:52px !important}
+  body.redesign-2027 .rdx-mat-wide{grid-template-columns:1fr}
+  body.redesign-2027 .corporate-overview{grid-template-columns:1fr !important;gap:36px !important;padding:64px 20px !important}
+  body.redesign-2027 .consultation-steps{grid-template-columns:repeat(2,minmax(0,1fr)) !important;row-gap:44px !important}
+  body.redesign-2027 .consultation-steps article:nth-child(3){border-left:0 !important;padding-left:0 !important}
+  body.redesign-2027 .corporate-support .support-inner{grid-template-columns:1fr !important;gap:44px !important}
+  body.redesign-2027 .corporate-support .support-inner > div{border-left:0 !important;padding:0 !important}
+  body.redesign-2027 .utility-cards{grid-template-columns:1fr !important}
+  body.redesign-2027 .utility-card{border-left:0 !important;border-top:1px solid var(--v2-hair) !important;padding:28px 0 !important}
+  body.redesign-2027 .utility-card:first-child{border-top:0 !important}
+  body.redesign-2027 .corporate-section-heading,
+  body.redesign-2027 .rdx-sechead{grid-template-columns:1fr !important;gap:16px !important}
+  body.redesign-2027 .corporate-overview .factory-photo-stage{aspect-ratio:16/10 !important}
+}
+@media (max-width:760px){
+  body.redesign-2027 main{padding-top:64px}
+  body.redesign-2027{padding-bottom:calc(58px + env(safe-area-inset-bottom,0px)) !important}
+  body.redesign-2027 .site-header,
+  body.redesign-2027.enterprise-home .site-header,
+  body.redesign-2027.enterprise-home.is-scrolled .site-header,
+  body.redesign-2027 .site-header:hover{height:64px !important;padding:0 20px !important}
+  body.redesign-2027 .site-header .brand-symbol{width:24px !important;height:28px !important}
+  body.redesign-2027 .site-header .brand>span{font-size:17px !important}
+  body.redesign-2027 .site-header .brand small{font-size:7px !important;letter-spacing:.22em !important}
+
+  /* hero */
+  body.redesign-2027 .hero-intro::after{
+    background:
+      linear-gradient(180deg,rgba(8,18,33,.78) 0%,rgba(8,18,33,.52) 26%,rgba(8,18,33,.7) 52%,rgba(8,18,33,.94) 82%,rgba(8,18,33,.99) 100%) !important;
+  }
+  body.redesign-2027 .hero-intro > .hero-slides .hero-slide{background-position:52% 30% !important}
+  body.redesign-2027 .hero-intro > .reference-hero{min-height:calc(100svh - 64px) !important}
+  body.redesign-2027 .hero-intro .hero-content{width:calc(100% - 40px) !important;padding:112px 0 92px !important}
+  body.redesign-2027 .rdx-hero-kicker{font-size:7.6px !important;letter-spacing:.16em !important;gap:10px !important;margin-bottom:22px !important;white-space:nowrap !important}
+  body.redesign-2027 .rdx-hero-kicker::before{width:20px;flex:0 0 auto}
+  body.redesign-2027 .hero-intro .reference-hero h1{font-size:29px !important;line-height:1.46 !important}
+  body.redesign-2027 .hero-intro .reference-hero .rdx-hero-sub{font-size:14px !important;margin-top:22px !important;line-height:1.65 !important}
+  body.redesign-2027 .rdx-hero-lead{font-size:12px !important;line-height:1.85 !important;margin-top:10px !important}
+  body.redesign-2027 .hero-intro .corporate-hero-actions{flex-direction:column !important;align-items:flex-start !important;margin-top:30px !important}
+  body.redesign-2027 .hero-intro .corporate-button.gold{width:100% !important;height:52px !important;min-height:52px !important;font-size:14px !important;padding:0 12px !important}
+  body.redesign-2027 .rdx-btn-long{display:none}
+  body.redesign-2027 .hero-intro .corporate-button.outline-light{margin-left:0 !important;margin-top:20px !important;font-size:13.5px !important}
+  body.redesign-2027 .rdx-hero-foot{margin-top:40px !important;padding-top:14px !important;flex-wrap:wrap !important;gap:8px 14px !important}
+  body.redesign-2027 .rdx-hero-foot .rdx-cap-edition{font-size:8.5px !important;letter-spacing:.24em !important}
+  body.redesign-2027 .rdx-hero-foot .rdx-cap-main{font-size:11px !important;width:100%;order:3}
+  body.redesign-2027 .rdx-hero-foot .rdx-cap-en{font-size:8.5px !important;letter-spacing:.2em !important}
+
+  /* shortcut row */
+  body.redesign-2027 .utility-card{padding:22px 0 !important;grid-template-columns:40px minmax(0,1fr) !important;gap:0 16px !important}
+  body.redesign-2027 .utility-symbol{width:40px !important;height:40px !important}
+  body.redesign-2027 .utility-symbol svg{width:17px !important;height:17px !important}
+  body.redesign-2027 .reference-utility .utility-card h3{font-size:19px !important}
+  body.redesign-2027 .reference-utility .utility-card p{font-size:12px !important}
+
+  /* section heads */
+  body.redesign-2027 .corporate-section-heading,
+  body.redesign-2027 .rdx-sechead{padding-bottom:20px !important;margin-bottom:30px !important}
+  body.redesign-2027 .corporate-section-heading > div:first-child,
+  body.redesign-2027 .rdx-sechead-main{gap:12px !important}
+  body.redesign-2027 .corporate-eyebrow[data-rdx-index]{font-size:9px !important;letter-spacing:.2em !important;gap:10px !important}
+  body.redesign-2027 .corporate-eyebrow[data-rdx-index]::before{font-size:18px !important}
+  body.redesign-2027 .corporate-section-heading h2,
+  body.redesign-2027 .rdx-sechead h2,
+  body.redesign-2027 .rdx-section-title{font-size:24px !important;line-height:1.45 !important}
+  body.redesign-2027 .corporate-section-heading > p,
+  body.redesign-2027 .corporate-section-heading > div:last-child > p,
+  body.redesign-2027 .rdx-sechead-desc{font-size:13px !important;line-height:1.85 !important}
+
+  /* 01 strengths */
+  body.redesign-2027 .rdx-strengths{padding:56px 0 0 !important}
+  body.redesign-2027 .rdx-strengths .corporate-eyebrow{font-size:9px !important;letter-spacing:.2em !important;margin-bottom:12px !important}
+  body.redesign-2027 .rdx-strengths .corporate-eyebrow::before{font-size:18px !important}
+  body.redesign-2027 .corporate-strengths{margin-top:30px !important;padding-bottom:56px !important;gap:34px 0 !important}
+  body.redesign-2027 .corporate-strengths .company-strength{padding:4px 16px 0 18px !important}
+  body.redesign-2027 .corporate-strengths .company-strength:nth-child(odd){border-left:0 !important;padding-left:0 !important}
+  body.redesign-2027 .corporate-strengths .company-strength::before{font-size:28px;margin-bottom:12px}
+  body.redesign-2027 .corporate-strengths strong{font-size:17px !important}
+  body.redesign-2027 .corporate-strengths span{font-size:11.5px !important;margin-top:6px !important;line-height:1.7 !important}
+
+  /* 02 services */
+  body.redesign-2027 .corporate-services .corporate-section{padding:56px 0 8px !important}
+  body.redesign-2027 .corporate-service-card > div{padding-top:18px !important}
+  body.redesign-2027 .corporate-service-card h3{font-size:22px !important}
+  body.redesign-2027 .corporate-service-card p{font-size:13px !important;line-height:1.85 !important}
+
+  /* 03 materials */
+  body.redesign-2027 .rdx-materials{padding:56px 0 52px !important}
+  body.redesign-2027 .rdx-mat-grid{grid-template-columns:1fr;gap:30px}
+  body.redesign-2027 .rdx-mat-img{aspect-ratio:4/2.5 !important;height:auto !important}
+  body.redesign-2027 .rdx-mat-card h3{font-size:20px !important;margin-top:14px !important}
+  body.redesign-2027 .rdx-thermal{grid-template-columns:1fr;padding:26px 20px;gap:22px}
+  body.redesign-2027 .rdx-thermal-copy h3{font-size:25px !important}
+  body.redesign-2027 .rdx-mat-wide{gap:26px;margin-top:26px}
+  body.redesign-2027 .rdx-mat-wide-card{grid-template-columns:1fr;gap:14px;padding:18px 0}
+  body.redesign-2027 .rdx-mat-wide-copy h3{font-size:21px !important}
+  body.redesign-2027 .rdx-reco{padding:20px 0;grid-template-columns:1fr;gap:14px}
+  body.redesign-2027 .rdx-reco-list{grid-template-columns:1fr 1fr;gap:14px}
+
+  /* 04 projects */
+  body.redesign-2027 #projects.corporate-projects{padding-top:56px !important;padding-bottom:52px !important}
+  body.redesign-2027 .corporate-projects .filters{gap:0 24px !important}
+  body.redesign-2027 .corporate-projects .filters button{font-size:13.5px !important;padding-bottom:12px !important}
+  body.redesign-2027 .rdxv2-gallery-status{margin-bottom:24px;padding-top:12px;font-size:11px}
+  body.redesign-2027 .rdxv2-gallery{grid-template-columns:1fr;gap:36px}
+  body.redesign-2027 .rdxv2-card-body{padding-top:16px}
+  body.redesign-2027 .rdxv2-card-title{font-size:19px}
+  body.redesign-2027 .rdxv2-gallery-more{margin-top:36px;width:100%}
+  body.redesign-2027 .corporate-projects .portfolio-note{flex-direction:column;align-items:flex-start;gap:10px;margin-top:32px !important}
+
+  /* 05 about */
+  body.redesign-2027 .corporate-overview{padding:56px 20px !important;gap:30px !important}
+  body.redesign-2027 .corporate-overview-copy h2{font-size:24px !important}
+  body.redesign-2027 .corporate-overview-copy > .section-lead{font-size:16px !important;margin-top:16px !important}
+  body.redesign-2027 .corporate-overview-copy > p:not(.corporate-eyebrow){font-size:13.5px !important}
+  body.redesign-2027 .corporate-overview .overview-facts > div{grid-template-columns:72px minmax(0,1fr) !important;gap:12px !important}
+
+  /* 06 factory */
+  body.redesign-2027 .enterprise-factory{min-height:0 !important}
+  body.redesign-2027 .enterprise-factory-visual{min-height:240px !important}
+  body.redesign-2027 .enterprise-factory-content{padding:44px 20px 50px !important}
+  body.redesign-2027 .enterprise-factory-content h2{font-size:24px !important}
+  body.redesign-2027 .enterprise-factory-points{gap:16px !important;margin-top:26px !important}
+  body.redesign-2027 .enterprise-factory-points > div{padding-left:14px !important}
+  body.redesign-2027 .enterprise-factory-content .corporate-button{margin-top:28px !important}
+
+  /* 07 consultation */
+  body.redesign-2027 .corporate-consultation{padding-top:56px !important;padding-bottom:56px !important}
+  body.redesign-2027 .consultation-steps{gap:28px 0 !important}
+  body.redesign-2027 .consultation-steps article{padding:2px 14px 0 16px !important}
+  body.redesign-2027 .consultation-steps article:nth-child(odd){border-left:0 !important;padding-left:0 !important}
+  body.redesign-2027 .consultation-steps article::before{font-size:26px;margin-bottom:12px}
+  body.redesign-2027 .consultation-steps h3{font-size:16.5px !important}
+  body.redesign-2027 .consultation-steps p{font-size:12.5px !important}
+  body.redesign-2027 .consultation-bottom{flex-direction:column;align-items:flex-start;gap:12px;margin-top:36px !important}
+  body.redesign-2027 .consultation-bottom a{font-size:18px !important}
+
+  /* 08 faq */
+  body.redesign-2027 .corporate-faq > .corporate-section{padding:56px 0 !important;gap:26px !important}
+  body.redesign-2027 .corporate-faq h2{font-size:24px !important}
+  body.redesign-2027 .corporate-faq-list summary{font-size:14.5px !important;padding:18px 40px 18px 0 !important}
+  body.redesign-2027.enterprise-site .corporate-faq .corporate-faq-list details > p{font-size:13px !important;padding-right:8px !important}
+
+  /* 09 support */
+  body.redesign-2027 .reference-support.corporate-support{padding:52px 0 56px !important}
+  body.redesign-2027 .rdx-support-head{flex-wrap:wrap;gap:6px 14px;margin-bottom:28px !important;padding-bottom:18px}
+  body.redesign-2027 .rdx-support-head h2{font-size:21px !important}
+  body.redesign-2027 .corporate-support .support-inner{gap:34px !important}
+  body.redesign-2027 .corporate-support .support-phone{font-size:28px !important}
+  body.redesign-2027 .corporate-support .construction-links{grid-template-columns:1fr !important;grid-template-rows:none !important;grid-auto-flow:row !important;display:grid !important}
+
+  /* contact */
+  body.redesign-2027 .corporate-contact{padding:60px 0 64px !important}
+  body.redesign-2027 .corporate-contact h2{font-size:27px !important}
+  body.redesign-2027 .corporate-contact .contact-actions{margin-top:28px !important}
+  body.redesign-2027 .corporate-contact .contact-actions .button:not(.button-light){width:100% !important}
+  body.redesign-2027 .corporate-contact .contact-actions .button-light{margin-left:0 !important;margin-top:18px !important}
+  body.redesign-2027 .rdx-bizcard{max-width:320px !important;margin-top:32px !important}
+  body.redesign-2027 .corporate-contact .contact-list > div{grid-template-columns:76px minmax(0,1fr) !important;gap:12px !important;padding:14px 0 !important}
+  body.redesign-2027 .corporate-contact .contact-info h3{font-size:19px !important}
+
+  /* footer */
+  body.redesign-2027 .site-footer{padding:36px 20px 40px !important}
+
+  /* dock — slim midnight + champagne bar */
+  body.redesign-2027 .contact-dock{
+    height:calc(58px + env(safe-area-inset-bottom,0px)) !important;gap:0 !important;
+    padding-bottom:env(safe-area-inset-bottom,0px) !important;
+    background:#0B192E !important;border-top:0 !important;
+    box-shadow:0 -1px 0 rgba(196,164,106,.4),0 -14px 30px rgba(5,12,24,.22) !important;
+  }
+  body.redesign-2027 .contact-dock .dock-call{
+    height:58px !important;min-height:58px !important;background:transparent !important;color:#EBD9B0 !important;
+    border:0 !important;border-radius:0 !important;box-shadow:none !important;gap:10px !important;font-size:14px !important;
+  }
+  body.redesign-2027 .contact-dock .dock-call svg{width:19px !important;height:19px !important;color:#C4A46A !important}
+  body.redesign-2027 .contact-dock .dock-call strong{font-size:15px !important;font-weight:600 !important;letter-spacing:.02em !important}
+  body.redesign-2027 .contact-dock .dock-top{
+    height:58px !important;min-height:58px !important;width:72px !important;min-width:72px !important;
+    background:transparent !important;color:#C4A46A !important;border:0 !important;
+    border-left:1px solid rgba(196,164,106,.3) !important;border-radius:0 !important;
+    font-size:10px !important;letter-spacing:.08em !important;
+  }
+
+  /* modal */
+  body.redesign-2027 .rdxv2-modal{padding:0;align-items:center}
+  body.redesign-2027 .rdxv2-modal-dialog{width:100%;height:auto;max-height:100vh;border:0}
+  body.redesign-2027 .rdxv2-modal-tabs{overflow-x:auto;scrollbar-width:none}
+  body.redesign-2027 .rdxv2-modal-tab::after{bottom:0}
+  body.redesign-2027 .rdxv2-modal-head{padding:18px 20px 14px;gap:12px;align-items:flex-start}
+  body.redesign-2027 .rdxv2-modal-eyebrow{font-size:8.5px;letter-spacing:.22em;margin-bottom:6px}
+  body.redesign-2027 .rdxv2-modal-title{font-size:19px}
+  body.redesign-2027 .rdxv2-modal-meta{margin-left:0;flex-direction:column;align-items:flex-end;gap:2px;font-size:10px;letter-spacing:.06em}
+  body.redesign-2027 .rdxv2-modal-close{width:36px;height:36px;font-size:14px;margin-left:0}
+  body.redesign-2027 .rdxv2-modal-tabs{gap:24px;padding:0 20px}
+  body.redesign-2027 .rdxv2-modal-tab{font-size:13px;padding:4px 0 13px}
+  body.redesign-2027 .rdxv2-modal-figure{padding:14px 14px 0}
+  body.redesign-2027 .rdxv2-modal-figure img{max-height:44vh}
+  body.redesign-2027 .rdxv2-modal-caption{padding:12px 0 14px;font-size:12px;min-height:46px}
+  body.redesign-2027 .rdxv2-modal-pager{width:38px;height:38px;font-size:17px}
+  body.redesign-2027 .rdxv2-modal-prev{left:8px}
+  body.redesign-2027 .rdxv2-modal-next{right:8px}
+  body.redesign-2027 .rdxv2-modal-thumbs{padding:12px 20px calc(16px + env(safe-area-inset-bottom,0px));margin-top:auto}
+  body.redesign-2027 .rdxv2-thumb{width:68px;height:48px}
+}
+@media (max-width:520px){
+  body.redesign-2027 .corporate-strengths{grid-template-columns:1fr 1fr !important}
+  body.redesign-2027 .consultation-steps{grid-template-columns:1fr !important}
+  body.redesign-2027 .consultation-steps article{border-left:0 !important;padding-left:0 !important;border-bottom:1px solid var(--v2-hair) !important;padding-bottom:22px !important}
+  body.redesign-2027 .hero-intro .reference-hero h1{font-size:27px !important}
+}
