@@ -90,8 +90,8 @@
       if (s) counts[s] += 1;
       return Object.assign({}, p, { rdxStage: s });
     });
-    // 카드 대표 사진: 표지(홍보 합성 컷)를 제외한 첫 실제 현장 사진, 없으면 표지
-    const cardPhoto = orig.find(p => !p.isCover) || orig[0];
+    // 카드 대표 사진: 사진관리에서 "대표로 지정"한 대표 사진(isCover) 우선 표시, 없으면 첫 사진
+    const cardPhoto = orig.find(p => p.isCover) || orig[0];
     // 모달 안 사진 순서: 전 → 중 → 후 → 태그 없음 (같은 단계는 사진 순번 순)
     const photos = orig.slice().sort((a, b) => {
       const sa = STAGE_ORDER[a.rdxStage || 'none'], sb = STAGE_ORDER[b.rdxStage || 'none'];

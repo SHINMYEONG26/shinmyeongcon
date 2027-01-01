@@ -68,7 +68,8 @@
       if (s) counts[s] += 1;
       return Object.assign({}, p, { rdxStage: s });
     });
-    const cardPhoto = orig.find(p => !p.isCover) || orig[0];
+    // 카드 대표 사진: 사진관리에서 "대표로 지정"한 대표 사진(isCover) 우선 표시, 없으면 첫 사진
+    const cardPhoto = orig.find(p => p.isCover) || orig[0];
     const photos = orig.slice().sort((a, b) => {
       const sa = STAGE_ORDER[a.rdxStage || 'none'], sb = STAGE_ORDER[b.rdxStage || 'none'];
       if (sa !== sb) return sa - sb;
